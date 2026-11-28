@@ -1,99 +1,104 @@
-# Проверка и воспроизведение
+# Verification and reproduction
 
-[← К оглавлению](README.md)
+**English** · [Русский](ru/REPRODUCE.md)
 
-Всё, на чём построен отчёт, лежит в этом пакете: воркфлоу каждого задания, сырые выходы (PNG, латенты, видео), тайминги и память каждого шага, логи серверов, код стенда, таблицы анализа. Ни одно утверждение не нужно принимать на веру: его можно проверить по данным пакета (уровни 1–3 ниже, без GPU и без моделей) или запустить заново (уровень 4).
+[← Back to contents](README.md)
 
-- [Структура пакета](#структура-пакета)
-- [Уровень 1. Целостность данных](#уровень-1-целостность-данных)
-- [Уровень 2. Главное утверждение: Next == city96](#уровень-2-главное-утверждение-next--city96)
-- [Уровень 3. Числа из отчёта](#уровень-3-числа-из-отчёта)
-- [Уровень 4. Повторить прогон](#уровень-4-повторить-прогон)
-- [Как найти данные за любой строкой отчёта](#как-найти-данные-за-любой-строкой-отчёта)
-- [Сравнить новый форк](#сравнить-новый-форк)
-- [Проверить исправления на своей установке Next](#проверить-исправления-на-своей-установке-next)
+Everything the report is built on is in this package: the workflow of every job, the raw outputs (PNG, latents, videos), the timing and memory of every step, server logs, the harness code, the analysis tables. No claim has to be taken on trust: it can be checked against the data in the package (levels 1–3 below, no GPU and no models needed) or rerun (level 4).
 
-## Структура пакета
+- [Package layout](#package-layout)
+- [Level 1. Data integrity](#level-1-data-integrity)
+- [Level 2. The main claim: Next == city96](#level-2-the-main-claim-next--city96)
+- [Level 3. The numbers in the report](#level-3-the-numbers-in-the-report)
+- [Level 4. Rerun a job](#level-4-rerun-a-job)
+- [How to find the data behind any line of the report](#how-to-find-the-data-behind-any-line-of-the-report)
+- [Compare a new fork](#compare-a-new-fork)
+- [Test the fixes on your own Next install](#test-the-fixes-on-your-own-next-install)
+
+## Package layout
 
 ```
-README.md, METHODOLOGY.md, MODELS.md, SUITES.md, RESULTS.md, ISSUES.md, CLAIMS.md, REPRODUCE.md
-models.tsv                    все 119 файлов моделей: размер, sha256, источник, сьюты
-patches/                      два патча к Next (git am)
-CHECKSUMS.sha256              sha256 каждого файла пакета
-verify/                       скрипты проверки (только stdlib + Pillow)
-  verify_outputs.py           уровень 1: выходы против sha256 из result.json, воркфлоу против job.json, CHECKSUMS
-  verify_claims.py            уровень 2: Next против city96 по пикселям и тензорам, пересчёт 268/269 и 91/91
-  verify_numbers.py           уровень 3: каждое число из «Ключевых цифр» README из result.json
-  verify_tables.py            уровень 3: каждая ячейка таблиц скорости, памяти, микробенчмарка RESULTS
-  verify_quality.py           уровень 3: таблицы качества (PSNR заново по пикселям)
-  verify_forks.py             уровень 2: утверждения о форках, детерминизме, HDD
-  run_all.sh                  все проверки разом
-workflows/<сьют>/<группа>/<задание>.json
-                              API-воркфлоу каждого из 2482 заданий, ровно то, что ушло в ComfyUI
-                              (открывается в ComfyUI: перетащить файл в окно)
-workflows/INDEX.tsv           одна строка на задание: пак, SHA, окружение, флаги, env, статус, время, пути
-harness/                      код стенда, которым всё запускалось и анализировалось
-  config.json                 паки (репозиторий + SHA), окружения, версии ComfyUI — пути машины теста
-  workflows.py                построение воркфлоу по официальным шаблонам
-  make_suites.py, suites/     генерация и сами наборы заданий (41 сьют)
-  run_suite.py                запуск: сервер на группу, вытеснение page cache, HTTP API, мониторинг
-  helper_nodes/               вспомогательные узлы стенда (кондиционирование и латенты в файл и из файла)
-  metrics.py, condload.py     метрики и загрузка сохранённого кондиционирования
+README.md, METHODOLOGY.md, MODELS.md, SUITES.md, RESULTS.md, ISSUES.md, CLAIMS.md, REPRODUCE.md, LICENSE.md
+ru/                           the same documents in Russian
+models.tsv                    all 119 model files: size, sha256, source, suites
+patches/                      two patches to Next (git am)
+CHECKSUMS.sha256              sha256 of every file of the package
+verify/                       verification scripts (stdlib + numpy + Pillow only)
+  verify_outputs.py           level 1: outputs against the sha256 in result.json, workflows against job.json, CHECKSUMS
+  verify_claims.py            level 2: Next against city96 by pixels and tensors, recomputes 268/269 and 91/91
+  verify_forks.py             level 2: claims about the forks, determinism, HDD
+  verify_numbers.py           level 3: every number of the README "Key numbers" table from result.json
+  verify_tables.py            level 3: every cell of the speed, memory and microbenchmark tables in RESULTS
+  verify_quality.py           level 3: the quality tables (PSNR recomputed from pixels)
+  run_all.sh                  all checks at once
+  fetch_data.sh               downloads the binary outputs from Hugging Face into a GitHub checkout
+workflows/<suite>/<group>/<job>.json
+                              the API workflow of each of the 2482 jobs, exactly what was sent to ComfyUI
+                              (opens in ComfyUI: drag the file into the window)
+workflows/INDEX.tsv           one line per job: pack, SHA, environment, flags, env vars, status, time, paths
+harness/                      the harness code that ran and analysed everything
+  config.json                 packs (repository + SHA), environments, ComfyUI versions — paths of the test machine
+  workflows.py                workflow builders that follow the official templates
+  make_suites.py, suites/     suite generator and the suites themselves (41)
+  run_suite.py                runner: one server per group, page-cache eviction, HTTP API, monitoring
+  helper_nodes/               helper nodes of the bench (conditioning and latents to and from files)
+  metrics.py, condload.py     metrics and loading of saved conditioning
   analyze.py, analyze_hdd.py, analyze2.py, microbench_dequant.py
-  chain*.sh, run_all.sh       порядок, в котором сьюты реально запускались
+  chain*.sh, run_all.sh       the order in which the suites were actually run
 data/
-  runs/<сьют>/<группа>/group.json                 окружение, пак, флаги группы
-  runs/<сьют>/<группа>/server.log, monitor.csv    полный лог ComfyUI и мониторинг раз в 250 мс
-  runs/<сьют>/<группа>/<задание>/job.json         API-воркфлоу + параметры + SHA пака и ComfyUI + флаги + env
-  runs/<сьют>/<группа>/<задание>/result.json      статус, ошибка, время каждого шага, пики памяти, sha256 выходов
-  runs/<сьют>/<группа>/outputs/<задание>/         PNG, .latent (как их сохранил ComfyUI)
-  runs/<сьют>/_run_suite.py, _workflows.py        снимок кода стенда на момент запуска сьюта
-  runs/<сьют>/_old_*, runs_archive/               прогоны с ошибками стенда (см. ISSUES.md), в анализе не участвуют
-  condcache/                  кондиционирование энкодеров по пакам (.pt), латенты MiniMax
-  reports/                    таблицы анализа: jobs.csv, compare_*.csv, hdd.md|json, s16_20.md|json, s20d_enc.json,
+  runs/<suite>/<group>/group.json                 environment, pack, flags of the group
+  runs/<suite>/<group>/server.log, monitor.csv    full ComfyUI log and monitoring every 250 ms
+  runs/<suite>/<group>/<job>/job.json             API workflow + parameters + pack and ComfyUI SHA + flags + env
+  runs/<suite>/<group>/<job>/result.json          status, error, time of every step, memory peaks, sha256 of outputs
+  runs/<suite>/<group>/outputs/<job>/             PNG, .latent (as ComfyUI saved them)
+  runs/<suite>/_run_suite.py, _workflows.py       snapshot of the harness code when the suite was run
+  runs/<suite>/_old_*, runs_archive/              runs hit by test bench errors (see ISSUES.md), excluded from the analysis
+  runs/metadata.jsonl                             one row per PNG for the Hugging Face Dataset Viewer
+  condcache/                  text-encoder conditioning per pack (.pt), MiniMax latents
+  reports/                    analysis tables: jobs.csv, compare_*.csv, hdd.md|json, s16_20.md|json, s20d_enc.json,
                               microbench/, pytest_next_E*.xml
-  pytest_next/                прогоны pytest Next (E1, E2, E1 + патч 0001)
-  videos/                     MP4 со звуком (LTX-2.5, MiniMax H3, Wan, HunyuanVideo 1.5)
-  envs/                       pip freeze и версии каждого окружения
-  manifests/                  sha256 и источники моделей первого круга
+  pytest_next/                Next pytest runs (E1, E2, E1 + patch 0001)
+  videos/                     MP4 with audio (LTX-2.5, MiniMax H3, Wan, HunyuanVideo 1.5)
+  envs/                       pip freeze and versions of each environment
+  manifests/                  sha256 and sources of the first-round models
 ```
 
-Файлов моделей в пакете нет: это около 400 ГБ чужих весов. Вместо них в [MODELS.md](MODELS.md) и `models.tsv` для каждого файла указаны источник и sha256.
+There are no model files in the package: that would be about 400 GB of third-party weights. Instead, [MODELS.md](MODELS.md) and `models.tsv` give the source and sha256 of every file.
 
-В логах и `job.json` встречаются абсолютные пути машины теста (`/mnt/nvme-data/gguf-bench/…`, `/home/<user>/gguf-bench-venvs/…`). Они оставлены как есть, потому что это и есть запись прогона.
+Logs and `job.json` contain absolute paths of the test machine (`/mnt/nvme-data/gguf-bench/…`, `/home/<user>/gguf-bench-venvs/…`). They are kept as they are, because they are the record of the run.
 
-## Уровень 1. Целостность данных
+## Level 1. Data integrity
 
 ```bash
-python3 verify/verify_outputs.py              # секунды
-python3 verify/verify_outputs.py --checksums  # плюс sha256 всех ~6 ГБ пакета
+python3 verify/verify_outputs.py              # seconds
+python3 verify/verify_outputs.py --checksums  # plus sha256 of all ~6 GB of the package
 ```
 
-**Что проверяется.**
-- `run_suite.py` записывает sha256 каждого выходного файла в `result.json` сразу после завершения задания. Скрипт заново считает sha256 всех 4674 выходов и сверяет с записью. Так видно, что ни одна картинка и ни один латент не подменены после прогона.
-- Каждый файл в `workflows/` совпадает с API-воркфлоу в `job.json`.
+**What is checked.**
+- `run_suite.py` writes the sha256 of every output file into `result.json` right after the job finishes. The script recomputes the sha256 of all 4674 outputs and compares them with that record. This shows that no image and no latent was replaced after the run.
+- Every file in `workflows/` equals the API workflow in `job.json`.
 
-Ожидаемый вывод:
+Expected output:
 
 ```
 result.json checked: 2478; output files checked: 4674; workflows checked: 2482
 OK
 ```
 
-## Уровень 2. Главное утверждение: Next == city96
+## Level 2. The main claim: Next == city96
 
 ```bash
 pip install pillow
-python3 verify/verify_claims.py           # сводка по сьютам, ~25 с
-python3 verify/verify_claims.py --list    # каждая пара с вердиктом
+python3 verify/verify_claims.py           # summary per suite, ~25 s
+python3 verify/verify_claims.py --list    # every pair with its verdict
 ```
 
-Скрипт не пользуется ни отчётом, ни кодом анализа стенда:
-- берёт группу Next и группу city96 с одинаковым суффиксом в одном сьюте (`next__r1` ↔ `city96__r1`, `next_h` ↔ `city96_h`, …) и одно и то же задание;
-- PNG сравнивает по пикселям (метаданные PNG не учитываются: там встроенный воркфлоу с именами узлов пака);
-- `.latent` сравнивает по сырым байтам каждого тензора, собственным парсером safetensors.
+The script uses neither the report nor the bench's analysis code:
+- it takes a Next group and a city96 group with the same suffix in one suite (`next__r1` ↔ `city96__r1`, `next_h` ↔ `city96_h`, …) and the same job;
+- it compares PNGs by pixels (PNG metadata is ignored: it holds the embedded workflow with the pack's node names);
+- it compares `.latent` files by the raw bytes of every tensor, with its own safetensors parser.
 
-Ожидаемый итог:
+Expected result:
 
 ```
 == Round 1 (suites 01-11): Next vs city96
@@ -102,80 +107,78 @@ TOTAL                           268    286    268 / 269
 TOTAL                            91    110     91 / 91
 ```
 
-Все 18 расхождений первого круга, кроме одного, — IQ1/IQ2/IQ3. Исключение — Z-Image Q8_0 Z4, оно не воспроизвелось ([ISSUES N6](ISSUES.md#n6-единичное-невоспроизводимое-расхождение)). Все 19 расхождений второго круга — IQ1/IQ2/IQ3 ([почему](RESULTS.md#12-почему-расходятся-iq1iq2iq3)). Скрипт печатает имя каждого расходящегося задания.
+All 18 differences of the first round but one are IQ1/IQ2/IQ3. The exception is Z-Image Q8_0 Z4, which did not reproduce ([ISSUES N6](ISSUES.md#n6-a-single-non-reproducible-mismatch)). All 19 differences of the second round are IQ1/IQ2/IQ3 ([why](RESULTS.md#12-why-iq1iq2iq3-differ)). The script prints the name of every differing job.
 
-## Уровень 3. Числа из отчёта
+`verify_forks.py` checks the same way the identity claims about the forks, the determinism of Nif00 and NewBie, HDD == NVMe and the output of patch 0001 (41 claims).
+
+## Level 3. The numbers in the report
 
 ```bash
-python3 verify/verify_numbers.py
+python3 verify/verify_numbers.py    # the README "Key numbers" table
+python3 verify/verify_tables.py     # every cell of the speed, memory and microbenchmark tables of RESULTS (541 checks)
+python3 verify/verify_quality.py    # PSNR against bf16 from pixels, SSIM/LPIPS from the analysis tables (97 checks)
+bash verify/run_all.sh              # all checks at once
 ```
 
-```bash
-python3 verify/verify_tables.py     # каждая ячейка таблиц скорости, памяти и микробенчмарка RESULTS (541 проверка)
-python3 verify/verify_quality.py    # PSNR против bf16 заново по пикселям, SSIM/LPIPS из таблиц анализа (97 проверок)
-python3 verify/verify_forks.py      # утверждения о форках, детерминизме, HDD == NVMe (41 утверждение)
-bash verify/run_all.sh              # все проверки разом
-```
+- `verify_numbers.py` recomputes from `result.json` every number of the [README](README.md#key-numbers) "Key numbers" table and prints it next to the printed value with ✓/✗.
+- `verify_tables.py` and `verify_quality.py` do the same for the tables of [RESULTS.md](RESULTS.md). Every check carries its section number. The verdict `ok` means the value equals the printed one after rounding to the same precision.
+- Definitions (warm step, full time, sampling, GiB): [methodology](METHODOLOGY.md#metrics).
 
-- `verify_numbers.py` пересчитывает из `result.json` каждое число таблицы «Ключевые цифры» в [README](README.md#ключевые-цифры) и печатает рядом значение из отчёта и ✓/✗.
-- `verify_tables.py` и `verify_quality.py` делают то же для таблиц [RESULTS.md](RESULTS.md). Номер раздела стоит у каждой проверки. Вердикт `ok` означает, что значение совпадает с напечатанным после округления до той же точности.
-- Определения (тёплый шаг, полное время, сэмплинг, ГиБ) — в [методике](METHODOLOGY.md#метрики).
-
-Все остальные таблицы [RESULTS.md](RESULTS.md) построены скриптами анализа из `harness/`, и их можно пересобрать из данных пакета в отдельную папку, а потом сравнить с поставленными в `data/reports/`:
+All the other tables of [RESULTS.md](RESULTS.md) were built by the analysis scripts in `harness/`; they can be rebuilt from the package data into a separate folder and compared with the ones in `data/reports/`:
 
 ```bash
-# нужен venv с pandas, numpy, torch (CPU достаточно), lpips, scikit-image, pillow, safetensors
+# needs a venv with pandas, numpy, torch (CPU is enough), lpips, scikit-image, pillow, safetensors
 cd harness
 export GGUF_BENCH_ROOT=$PWD/../data GGUF_BENCH_REPORTS=/tmp/regen LPIPS_DEVICE=cpu
-python analyze_hdd.py                          # -> /tmp/regen/hdd.md|json      (секунды)
-python analyze2.py                             # -> /tmp/regen/s16_20.md|json   (LPIPS на CPU, десятки минут)
+python analyze_hdd.py                          # -> /tmp/regen/hdd.md|json      (seconds)
+python analyze2.py                             # -> /tmp/regen/s16_20.md|json   (LPIPS on CPU, tens of minutes)
 python analyze.py collect                      # -> /tmp/regen/jobs.csv
-python analyze.py compare 01_anima_quality     # -> /tmp/regen/compare_01_anima_quality.csv, и так для каждого сьюта
+python analyze.py compare 01_anima_quality     # -> /tmp/regen/compare_01_anima_quality.csv, and so on for each suite
 diff /tmp/regen/hdd.md ../data/reports/hdd.md
 ```
 
-Проверено при сборке пакета 28.11.2026:
-- `hdd.md` пересобирается из пакета байт в байт;
-- `jobs.csv` совпадает с исходным во всех 1776 строках первого круга до последнего знака (статус, полное время, сэмплинг, шаги); в пакете лежит полная версия на все 2482 задания;
-- `s16_20.md|json` пересобраны из пакета и совпали с прежними. Новое в них только сравнение энкодеров 20d, которое прежняя версия `analyze2.py` теряла из-за ошибки ([ISSUES, ошибка стенда 7](ISSUES.md#ошибки-стенда-и-как-они-исправлены)).
+Checked when the package was built on 2026-11-28:
+- `hdd.md` rebuilds from the package byte for byte;
+- `jobs.csv` matches the original in all 1776 first-round rows to the last digit (status, full time, sampling, steps); the package holds the full version for all 2482 jobs;
+- `s16_20.md|json` were rebuilt from the package and match the previous ones. The only new part is the 20d text-encoder comparison, which the earlier version of `analyze2.py` lost because of a bug ([ISSUES, test bench error 7](ISSUES.md#test-bench-errors-and-how-they-were-fixed)).
 
-В копиях скриптов анализа в пакете изменено только одно: откуда читать данные и куда писать таблицы (`GGUF_BENCH_ROOT`, `GGUF_BENCH_REPORTS`, строки помечены `# package:`). По умолчанию они работают как на машине теста.
+The copies of the analysis scripts in the package differ in one thing only: where they read the data and write the tables (`GGUF_BENCH_ROOT`, `GGUF_BENCH_REPORTS`, lines marked `# package:`). By default they behave as on the test machine.
 
-## Уровень 4. Повторить прогон
+## Level 4. Rerun a job
 
-Для этого нужны GPU, модели из [MODELS.md](MODELS.md) (сверить по sha256), клоны паков на коммитах из [методики](METHODOLOGY.md#паки-что-сравнивалось) и ComfyUI `63be2f9b` (v0.42.1).
+This needs a GPU, the models from [MODELS.md](MODELS.md) (check them by sha256), clones of the packs at the commits from the [methodology](METHODOLOGY.md#packs-what-was-compared) and ComfyUI `63be2f9b` (v0.42.1).
 
-1. Поправить пути в `harness/config.json`: `bench_root`, `models_root`, `comfy_src`, `venv` каждого окружения. Версии библиотек для venv — в `data/envs/*.freeze.txt`.
-2. Положить клоны паков в `<bench_root>/src/<src из config.json>`.
-3. Запустить сьют или его часть:
+1. Fix the paths in `harness/config.json`: `bench_root`, `models_root`, `comfy_src`, the `venv` of each environment. Library versions for the venvs are in `data/envs/*.freeze.txt`.
+2. Put the pack clones into `<bench_root>/src/<src from config.json>`.
+3. Run a suite or part of it:
 
 ```bash
 cd harness
-python run_suite.py suites/02_anima_speed.json                                    # весь сьют; задания с result.json пропускаются
+python run_suite.py suites/02_anima_speed.json                                    # whole suite; jobs with a result.json are skipped
 python run_suite.py suites/02_anima_speed.json --only-groups city96__r0 next__r0 --force
 python run_suite.py suites/16a_models.json --only-jobs qwen_image_p1_s42 --force
 ```
 
-`run_suite.py` сам создаёт каталог ComfyUI на пару (окружение, пак) с одним паком в `custom_nodes`, вытесняет модели из page cache, поднимает сервер и отправляет воркфлоу. Группы сьюта 17c сами запускают сервер внутри cgroup: в группе задан `cmd_prefix` = `systemd-run --user --scope -p MemoryMax=8G [-p MemorySwapMax=0]`.
+`run_suite.py` creates a ComfyUI folder per (environment, pack) pair with that single pack in `custom_nodes`, evicts the models from the page cache, starts the server and submits the workflows. The groups of suite 17c start their server inside a cgroup themselves: the group sets `cmd_prefix` = `systemd-run --user --scope -p MemoryMax=8G [-p MemorySwapMax=0]`.
 
-Можно и без стенда: открыть нужный файл из `workflows/` в своём ComfyUI с тем же паком и теми же моделями. Сид в воркфлоу зафиксирован. При тех же версиях torch и ComfyUI картинка Next и city96 должна совпасть с `data/runs/…/outputs/` побитово. При других версиях она изменится одинаково у обоих паков ([почему](RESULTS.md#шумовой-порог)).
+You can also skip the harness: open a file from `workflows/` in your own ComfyUI with the same pack and the same models. The seed is fixed in the workflow. With the same torch and ComfyUI versions, the Next and city96 image should be bit-for-bit equal to `data/runs/…/outputs/`. With other versions it changes in the same way for both packs ([why](RESULTS.md#noise-floor)).
 
-## Как найти данные за любой строкой отчёта
+## How to find the data behind any line of the report
 
-1. В заголовке раздела RESULTS указан сьют, например «(сьют 17b)». В [SUITES.md](SUITES.md) — что в нём запускалось.
-2. `workflows/INDEX.tsv` — все задания сьюта: группа (пак + вариант), статус, полное время, путь к воркфлоу и к `result.json`.
-3. `data/runs/<сьют>/<группа>/<задание>/result.json` — время каждого шага (`sampler.steps_s`), пики памяти (`mem`), ошибка с трейсбеком, если задание упало.
-4. `data/runs/<сьют>/<группа>/outputs/<задание>/` — сама картинка или латент; `server.log` — что писал ComfyUI (в том числе строки Next про политику mmap).
+1. The heading of each RESULTS section names the suite, e.g. "(suite 17b)". [SUITES.md](SUITES.md) says what it ran.
+2. `workflows/INDEX.tsv` lists all jobs of the suite: group (pack + variant), status, full time, path to the workflow and to `result.json`.
+3. `data/runs/<suite>/<group>/<job>/result.json` — the time of every step (`sampler.steps_s`), memory peaks (`mem`), the error with its traceback if the job failed.
+4. `data/runs/<suite>/<group>/outputs/<job>/` — the image or latent itself; `server.log` — what ComfyUI printed (including Next's lines about the mmap policy).
 
-Пример: «шесть смен моделей: city96 707 с, Next 495 с» — это сумма `wall_s` шести `result.json` в `data/runs/17b_switch/city96/` и `data/runs/17b_switch/next/`.
+Example: "six model switches: city96 707 s, Next 495 s" is the sum of `wall_s` of the six `result.json` files in `data/runs/17b_switch/city96/` and `data/runs/17b_switch/next/`.
 
-## Сравнить новый форк
+## Compare a new fork
 
-1. Добавить пак в `harness/config.json`: `src` (каталог клона), `sha`, `dirname`, `repo`; если имена узлов отличаются — `node_map`.
-2. Добавить id пака в группы нужных сьютов в `make_suites.py` и перегенерировать `suites/`.
-3. `python run_suite.py suites/<сьют>.json --only-groups <новый пак>…`. Задания, сиды и порядок те же, так что результат сразу сравним с данными пакета, в том числе через `verify/verify_claims.py`.
+1. Add the pack to `harness/config.json`: `src` (clone folder), `sha`, `dirname`, `repo`; if the node names differ, `node_map`.
+2. Add the pack id to the groups of the suites you want in `make_suites.py` and regenerate `suites/`.
+3. `python run_suite.py suites/<suite>.json --only-groups <new pack>…`. The jobs, seeds and order are the same, so the result is directly comparable with the package data, including with `verify/verify_claims.py`.
 
-## Проверить исправления на своей установке Next
+## Test the fixes on your own Next install
 
 ```bash
 cd ComfyUI/custom_nodes/ComfyUI-GGUF-Next
@@ -184,6 +187,6 @@ git am /path/to/patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch
 git am /path/to/patches/0002-tekken-default_num_special_tokens.patch
 ```
 
-- **0001:** положить GGUF-модель больше свободной RAM на HDD или USB-диск. В логе не должно быть строки `keeping it memory-mapped`, шаг должен идти с той же скоростью, что с NVMe.
-- **0002:** воркфлоу `workflows/20f_tekken_fix/next_tk__ernie_turbo/ernie_turbo_p1_s42.json` или шаблон `image_ernie_image_turbo` с `Ministral-3-3B-Base-2512.Q8_0.gguf` в `CLIPLoader (GGUF)`.
-- **Ideogram 4 и Qwen-Image 2.1 на 4 ГБ:** запускать ComfyUI с `--reserve-vram 1` (воркфлоу в `workflows/20f_tekken_fix/next_rv__*`).
+- **0001:** put a GGUF model larger than free RAM on an HDD or a USB disk. The log must not contain `keeping it memory-mapped`, and a step must run at the same speed as from NVMe.
+- **0002:** the workflow `workflows/20f_tekken_fix/next_tk__ernie_turbo/ernie_turbo_p1_s42.json`, or the `image_ernie_image_turbo` template with `Ministral-3-3B-Base-2512.Q8_0.gguf` in `CLIPLoader (GGUF)`.
+- **Ideogram 4 and Qwen-Image 2.1 on 4 GB:** start ComfyUI with `--reserve-vram 1` (workflows in `workflows/20f_tekken_fix/next_rv__*`).

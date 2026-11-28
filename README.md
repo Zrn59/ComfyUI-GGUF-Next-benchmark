@@ -1,148 +1,151 @@
-# ComfyUI-GGUF-Next: независимый бенчмарк
+# ComfyUI-GGUF-Next: an independent, reproducible benchmark
 
-Проверка [ComfyUI-GGUF-Next](https://github.com/Zrn59/ComfyUI-GGUF-Next) против [city96/ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) и девяти форков и альтернативных паков. Модели запускались так же, как их запускает пользователь: официальные шаблоны ComfyUI, чистый ComfyUI на пак, обычные узлы, HTTP API.
+**English** · [Русский](ru/README.md)
+
+A test of [ComfyUI-GGUF-Next](https://github.com/Zrn59/ComfyUI-GGUF-Next) against [city96/ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) and nine forks and alternative packs. Models were run the way a user runs them: official ComfyUI templates, a clean ComfyUI per pack, the regular nodes, the HTTP API.
 
 | | |
 |---|---|
-| **Версия Next** | `main@29360ec` (25.11.2026) = релиз `v0.1.0` + 1 коммит, пакет `0.1.0`; на 28.11.2026 это текущий `main` |
-| **Сравнение с** | city96 `6ea2651` (база форка Next), leejet, molbal, Nif00, RealRebelAI, Vantage, calcuis, ChrisColeTech, blepping, laksjdjf — [коммиты](METHODOLOGY.md#паки-что-сравнивалось) |
-| **ComfyUI** | v0.42.1 (основное), v0.46.0 (проверка) |
-| **Окружения** | torch 2.12.1 + gguf 0.19.0 (основное); torch 2.9.1 + gguf 0.13.0; gguf 0.17.1 и master |
-| **Железо** | RTX 3050 Laptop **4 ГБ**, **15 ГБ RAM**, NVMe + HDD 5400 об/мин, Linux |
-| **Объём** | 41 сьют, **2481 задание** (2163 успешных), 38.7 ч GPU, **119 файлов моделей**: 22 диффузионные модели, 10 семейств GGUF-энкодеров |
-| **Даты** | 25–28 ноября 2026 |
+| **Next version** | `main@29360ec` (2026-11-25) = release `v0.1.0` + 1 commit, package `0.1.0`; as of 2026-11-28 this is the current `main` |
+| **Compared with** | city96 `6ea2651` (the base of the Next fork), leejet, molbal, Nif00, RealRebelAI, Vantage, calcuis, ChrisColeTech, blepping, laksjdjf — [commits](METHODOLOGY.md#packs-what-was-compared) |
+| **ComfyUI** | v0.42.1 (main), v0.46.0 (check) |
+| **Environments** | torch 2.12.1 + gguf 0.19.0 (main); torch 2.9.1 + gguf 0.13.0; gguf 0.17.1 and master |
+| **Hardware** | RTX 3050 Laptop **4 GB**, **15 GB RAM**, NVMe + 5400 rpm HDD, Linux |
+| **Scope** | 41 suites, **2481 jobs** (2163 successful), 38.7 GPU hours, **119 model files**: 22 diffusion models, 10 GGUF text-encoder families |
+| **Dates** | 25–28 November 2026 |
 
-## Где лежат данные
+## Where the data is
 
-| Где | Что | Объём |
+| Where | What | Size |
 |---|---|---|
-| **GitHub** — [Zrn59/ComfyUI-GGUF-Next-benchmark](https://github.com/Zrn59/ComfyUI-GGUF-Next-benchmark) | отчёт, код стенда, скрипты проверки, патчи, воркфлоу всех заданий, `job.json` / `result.json`, логи ComfyUI, мониторинг, таблицы анализа | 0.17 ГБ |
-| **Hugging Face** — [datasets/Zrn59/ComfyUI-GGUF-Next-benchmark](https://huggingface.co/datasets/Zrn59/ComfyUI-GGUF-Next-benchmark) | **полный пакет**: всё то же самое плюс бинарные выходы — 2593 PNG, 2062 латента, кондиционирование энкодеров, видео. Картинки можно листать в Dataset Viewer с фильтрами по паку, модели, кванту и совпадению с city96 | 6.7 ГБ |
+| **GitHub** — [Zrn59/ComfyUI-GGUF-Next-benchmark](https://github.com/Zrn59/ComfyUI-GGUF-Next-benchmark) | report, harness code, verification scripts, patches, workflows of every job, `job.json` / `result.json`, ComfyUI logs, monitoring, analysis tables | 0.17 GB |
+| **Hugging Face** — [datasets/Zrn59/ComfyUI-GGUF-Next-benchmark](https://huggingface.co/datasets/Zrn59/ComfyUI-GGUF-Next-benchmark) | **the full package**: all of the above plus the binary outputs — 2593 PNGs, 2062 latents, text-encoder conditioning, videos. The images can be browsed in the Dataset Viewer and filtered by pack, model, quant and identity with city96 | 6.7 GB |
 
-Пути в обоих местах одинаковые. Если вы клонировали GitHub, скрипт `bash verify/fetch_data.sh` докачает бинарные файлы с Hugging Face в `data/`. После этого клон равен полному пакету, и все проверки работают.
+The paths are the same in both places. If you cloned GitHub, `bash verify/fetch_data.sh` downloads the binary files from Hugging Face into `data/`. After that the clone equals the full package and every check works.
 
-## Не верьте на слово — проверьте
+## Don't take our word for it — verify
 
-В пакете лежит всё, на чём построен отчёт:
-- воркфлоу каждого из 2482 заданий (`workflows/`);
-- все выходы: 2593 PNG, 2062 латента, видео (`data/runs/…/outputs/`);
-- время каждого шага и пики памяти (`result.json`), полные логи ComfyUI;
-- код стенда (`harness/`) и таблицы анализа (`data/reports/`).
+The package holds everything the report is built on:
+- the workflow of each of the 2482 jobs (`workflows/`);
+- every output: 2593 PNGs, 2062 latents, videos (`data/runs/…/outputs/`);
+- the time of every sampler step and the memory peaks (`result.json`), full ComfyUI logs;
+- the harness code (`harness/`) and the analysis tables (`data/reports/`).
 
-Шесть скриптов без GPU и без моделей пересчитывают отчёт прямо из сырых данных. Нужны только Python, numpy и Pillow, на всё уходит около 1.5 минуты:
+Six scripts recompute the report straight from the raw data, with no GPU and no models. They need only Python, numpy and Pillow, and take about 1.5 minutes in total:
 
 ```bash
 bash verify/run_all.sh
 ```
 
-| Скрипт | Что проверяет | Итог |
+| Script | What it checks | Result |
 |---|---|---|
-| `verify_outputs.py` | 4674 выхода против sha256, записанных в момент прогона; 2482 воркфлоу против `job.json` | OK |
-| `verify_claims.py` | Next против city96 по пикселям и тензорам | 268/269 и 91/91 |
-| `verify_numbers.py` | каждое число таблицы «Ключевые цифры» ниже | все совпадают |
-| `verify_tables.py` | каждая ячейка таблиц скорости, памяти и микробенчмарка в RESULTS | 541 из 541 |
-| `verify_quality.py` | PSNR против bf16, заново по пикселям; SSIM/LPIPS из таблиц анализа | 97 из 97 |
-| `verify_forks.py` | совпадение у форков, детерминизм Nif00 и NewBie, HDD == NVMe, патч 0001 | 41 из 41 |
+| `verify_outputs.py` | 4674 outputs against the sha256 recorded when each job finished; 2482 workflows against `job.json` | OK |
+| `verify_claims.py` | Next against city96, by pixels and tensors | 268/269 and 91/91 |
+| `verify_numbers.py` | every number of the "Key numbers" table below | all agree |
+| `verify_tables.py` | every cell of the speed, memory and microbenchmark tables in RESULTS | 541 of 541 |
+| `verify_quality.py` | PSNR against bf16, recomputed from pixels; SSIM/LPIPS from the analysis tables | 97 of 97 |
+| `verify_forks.py` | identity of the forks, determinism of Nif00 and NewBie, HDD == NVMe, patch 0001 | 41 of 41 |
 
-Как найти данные за любой строкой отчёта, пересобрать таблицы анализа и повторить любой прогон на своей машине — в [REPRODUCE.md](REPRODUCE.md).
+How to find the data behind any line of the report, rebuild the analysis tables and rerun any job on your own machine: [REPRODUCE.md](REPRODUCE.md).
 
-## Главное
+## Summary
 
-1. **Качество — как у city96, бит в бит.** На всех обычных квантах (Q2_K…Q8_0, K-кванты, TQ) Next выдаёт ту же картинку и тот же латент, что city96: 268/269 пар в первом круге и 91/91 во втором. Эти числа пересчитываются из сырых выходов скриптом [`verify/verify_claims.py`](verify/verify_claims.py). Совпадение держится на двух версиях torch и ComfyUI, при всех флагах, с LoRA, на CPU и при нехватке RAM. Старые воркфлоу дают те же картинки.
-   - Исключение — IQ1/IQ2/IQ3: разница в последнем разряде, PSNR 20–40 дБ к city96 ([почему](RESULTS.md#12-почему-расходятся-iq1iq2iq3)).
-2. **Скорость.** Если модель помещается в RAM, Next вровень с city96 или быстрее на 3–11%. Большой выигрыш даёт в трёх случаях:
-   - IQ- и TQ-кванты: в 6.5–24 раза, распаковка на GPU вместо numpy;
-   - модели больше свободной RAM: в 2–3.7 раза, mmap вместо копирования в swap;
-   - смена моделей в одном сервере: −30%.
-3. **Совместимость — лучшая из всех паков.** Из 16 новых моделей по официальным шаблонам только Next запустил все: для трёх нужен `--reserve-vram 1`, для ERNIE — исправление из этого теста. city96 и leejet не справились с 7 моделями, Nif00 — с 4, molbal — с 3. Next грузит Gemma 4, Gemma 2, Qwen3-VL, MiniMax H3, sd.cpp-файлы.
-4. **Найдено 4 проблемы Next.** Две исправлены и проверены патчами из этого теста (в репозиторий не внесены). Подробно — ниже и в [ISSUES.md](ISSUES.md).
+1. **Quality — the same as city96, bit for bit.** On all regular quants (Q2_K…Q8_0, K-quants, TQ) Next produces the same image and the same latent as city96: 268/269 pairs in the first round and 91/91 in the second. These numbers are recomputed from the raw outputs by [`verify/verify_claims.py`](verify/verify_claims.py). The identity holds on two versions of torch and of ComfyUI, with every launch flag, with LoRA, on CPU and with too little RAM. Old workflows give the same images.
+   - The exception is IQ1/IQ2/IQ3: a difference in the last bit, PSNR 20–40 dB against city96 ([why](RESULTS.md#12-why-iq1iq2iq3-differ)).
+2. **Speed.** When the model fits in RAM, Next is level with city96 or 3–11% faster. It wins big in three cases:
+   - IQ and TQ quants: 6.5–24×, dequantization on the GPU instead of numpy;
+   - models larger than free RAM: 2–3.7×, mmap instead of copying into swap;
+   - switching models in one server: −30%.
+3. **Compatibility — the best of all packs.** Of 16 new models run from official templates, only Next ran all of them: three need `--reserve-vram 1`, ERNIE needs a fix from this test. city96 and leejet failed on 7 models, Nif00 on 4, molbal on 3. Next loads Gemma 4, Gemma 2, Qwen3-VL, MiniMax H3 and sd.cpp files.
+4. **4 problems found in Next.** Two are fixed and verified by patches from this test (not merged into the repository). Details below and in [ISSUES.md](ISSUES.md).
 
-## Ключевые цифры
+## Key numbers
 
-| Сценарий | city96 | **Next** | Разница |
+| Scenario | city96 | **Next** | Difference |
 |---|---|---|---|
-| Anima Q4_K_M 512², с/шаг | 0.683 | **0.617** | +11% |
-| Anima Q4_K_M 1024², с/шаг | 1.750 | **1.691** | +3.5% |
-| Anima / Z-Image / Flux / Wan, модель помещается в RAM | | | вровень (±1%) |
-| IQ3_XXS UNet (синт.), с/шаг | 49.7 | **2.03** | в 24 раза |
-| TQ1_0 / TQ2_0 (синт.), с/шаг | 13.8 / 10.4–11.1 | **1.88 / 1.59** | в 6.5–7.3 раза |
-| Энкодер Qwen3-4B UD-IQ1_S, с | 43.8 | **10.8** | в 4 раза |
-| LTX-2.5 22B (15.7 ГБ > RAM), сэмплинг 8 шагов | 435–482 с | **129–229 с** | в 2–3.7 раза |
-| LTX-2.5 полностью, две стадии, 1280×704×97 | 960 с | **339 с** | в 2.8 раза |
-| FLUX schnell Q8_0, 3 раунда | 101 ± 18 с | **71 ± 1.5 с** | −30% |
-| Шесть смен моделей в одном сервере | 707 с | **495 с** | −30% |
-| Wan 2.2 14B (две модели по 7.2 ГБ) | 299 с | **257 с** | −14% |
-| **8 ГБ RAM без swap**, Flux Q8_0 | ❌ OOM killer | **✅ 65 с** | работает только Next |
-| 8 ГБ RAM со swap, Flux Q8_0 | 609 с | **303 с** | в 2 раза |
-| Qwen-Image 20B Q3_K_M, 1328² | **193 с** | 225 с | −16%: шаг из mmap медленнее |
-| HunyuanVideo 1.5 480p, 4 шага | **310 с** | 380 с | −23%: второй шаг дочитывает модель из mmap |
-| HDD, Flux Q8_0, холодный, раунд 1 / 2 | **294 / 304 с** | 598 / 597 с → **291 / 295 с** с патчем | проблема N3, исправлена |
+| Anima Q4_K_M 512², s/step | 0.683 | **0.617** | +11% |
+| Anima Q4_K_M 1024², s/step | 1.750 | **1.691** | +3.5% |
+| Anima / Z-Image / Flux / Wan, model fits in RAM | | | level (±1%) |
+| IQ3_XXS UNet (synth.), s/step | 49.7 | **2.03** | 24× |
+| TQ1_0 / TQ2_0 (synth.), s/step | 13.8 / 10.4–11.1 | **1.88 / 1.59** | 6.5–7.3× |
+| Qwen3-4B UD-IQ1_S text encoder, s | 43.8 | **10.8** | 4× |
+| LTX-2.5 22B (15.7 GB > RAM), 8-step sampling | 435–482 s | **129–229 s** | 2–3.7× |
+| LTX-2.5 in full, two stages, 1280×704×97 | 960 s | **339 s** | 2.8× |
+| FLUX schnell Q8_0, 3 rounds | 101 ± 18 s | **71 ± 1.5 s** | −30% |
+| Six model switches in one server | 707 s | **495 s** | −30% |
+| Wan 2.2 14B (two models of 7.2 GB) | 299 s | **257 s** | −14% |
+| **8 GB RAM without swap**, Flux Q8_0 | ❌ OOM killer | **✅ 65 s** | only Next works |
+| 8 GB RAM with swap, Flux Q8_0 | 609 s | **303 s** | 2× |
+| Qwen-Image 20B Q3_K_M, 1328² | **193 s** | 225 s | −16%: a step from mmap is slower |
+| HunyuanVideo 1.5 480p, 4 steps | **310 s** | 380 s | −23%: the second step pages the model in from mmap |
+| HDD, Flux Q8_0, cold, round 1 / 2 | **294 / 304 s** | 598 / 597 s → **291 / 295 s** with the patch | issue N3, fixed |
 
-Все таблицы — в [RESULTS.md](RESULTS.md).
+All tables: [RESULTS.md](RESULTS.md).
 
-## Найденные проблемы Next
+## Problems found in Next
 
-| # | Проблема | Статус |
+| # | Problem | Status |
 |---|---|---|
-| [N1](ISSUES.md#n1-ministral-3--mistral-3-keyerror-default_num_special_tokens) | Энкодер **Ministral-3 / Mistral 3** (ERNIE-Image) не грузится на ComfyUI ≥ 0.42: `KeyError: 'default_num_special_tokens'` | ✅ [патч 0002](patches/0002-tekken-default_num_special_tokens.patch), 2 строки, проверен |
-| [N2](ISSUES.md#n2-cuda-oom-при-распаковке-на-4-гб-ideogram-4-qwen-image-21) | На 4 ГБ **Ideogram 4 и Qwen-Image 2.1** падают с CUDA OOM при распаковке, molbal и Nif00 — нет | ⚠️ обходится `--reserve-vram 1`, проверено |
-| [N3](ISSUES.md#n3-политика-mmap-проигрывает-на-медленном-диске) | Политика mmap на **HDD** делает Next в 2–3 раза медленнее city96 | ✅ [патч 0001](patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch) (`comfy.storage.fast_storage`), проверен |
-| [N4](ISSUES.md#n4-pytest-на-gguf-master-падает-на-ampere) | `test_compile_path` падает на `gguf` master на RTX 30xx (F8_E4M3) | открыто |
+| [N1](ISSUES.md#n1-ministral-3--mistral-3-keyerror-default_num_special_tokens) | The **Ministral-3 / Mistral 3** text encoder (ERNIE-Image) does not load on ComfyUI ≥ 0.42: `KeyError: 'default_num_special_tokens'` | ✅ [patch 0002](patches/0002-tekken-default_num_special_tokens.patch), 2 lines, verified |
+| [N2](ISSUES.md#n2-cuda-oom-during-dequantization-on-4-gb-ideogram-4-qwen-image-21) | On 4 GB, **Ideogram 4 and Qwen-Image 2.1** fail with CUDA OOM during dequantization; molbal and Nif00 do not | ⚠️ worked around with `--reserve-vram 1`, verified |
+| [N3](ISSUES.md#n3-the-mmap-policy-loses-on-a-slow-disk) | On an **HDD** the mmap policy makes Next 2–3× slower than city96 | ✅ [patch 0001](patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch) (`comfy.storage.fast_storage`), verified |
+| [N4](ISSUES.md#n4-pytest-fails-on-gguf-master-on-ampere) | `test_compile_path` fails on `gguf` master on RTX 30xx (F8_E4M3) | open |
 
-Ещё в README Next есть неточности ([CLAIMS.md](CLAIMS.md)):
-- время LTX — это весь сэмплинг, а не шаг;
-- «бит в бит» без оговорки про IQ1–IQ3;
-- нет оговорки про медленный диск;
-- «Qwen3-VL-32B на 4 ГБ — только Next» не подтвердилось.
+The Next README also has some inaccuracies ([CLAIMS.md](CLAIMS.md)):
+- the LTX time is the whole sampling, not one step;
+- "bit for bit" without a caveat for IQ1–IQ3;
+- no caveat about slow disks;
+- "only Next encodes Qwen3-VL-32B on 4 GB" did not hold.
 
-## Что проверено
+## What was tested
 
-| Область | Что именно | Где |
+| Area | What exactly | Where |
 |---|---|---|
-| Качество | Anima (turbo, base, LoRA), Z-Image, FLUX schnell/dev, Wan 2.2 5B, LTX-2.5; 7 квантов Anima × 5 промптов × 2 сида; 5 разрешений | [§1](RESULTS.md#1-качество-next-против-city96), [§2](RESULTS.md#2-качество-квантов-против-оригинала-одинаково-для-city96-и-next) |
-| Новые модели | ERNIE-Image, NetaYume Lumina, NewBie, HiDream, SD3.5 Medium/Large, Chroma, FLUX dev, FLUX.2/FLUX.3 klein, Krea 2, Ideogram 4, Qwen-Image и 2.1, HunyuanVideo 1.5, Wan 2.2 14B, MiniMax H3 | [§8.1](RESULTS.md#81-новые-модели-по-официальным-шаблонам-сьют-16a), [§6.1](RESULTS.md#61-остальные-строки-таблицы-совместимости-readme-сьюты-12a12d) |
-| Энкодеры | T5, UMT5, Qwen3 0.6B/4B (до UD-IQ1_S), Qwen2.5-VL, Qwen3-VL 4B/8B/32B, Gemma 2/3/4, Llama 3.1, Ministral-3 | [§8.2](RESULTS.md#82-текстовые-энкодеры-отдельно-сьют-20d) |
-| Кванты | Q8_0…Q2_K, K-кванты, BF16-GGUF, IQ4_XS/NL, IQ3_M/XXS, IQ2_XS/XXS, IQ1_S, TQ1_0/TQ2_0 | [§3.4](RESULTS.md#34-iq-кванты-в-полной-генерации-anima-10241024-сшаг), [§8.5](RESULTS.md#85-сверхнизкие-кванты-tq1_0-tq2_0-iq2_xs-iq2_xxs-iq1_s-сьют-16b) |
-| Окружение | torch 2.12/2.9; gguf 0.13/0.17.1/0.19/master; ComfyUI 0.42.1/0.46.0; 6 наборов флагов; CPU | [§1.1](RESULTS.md#11-побитовое-совпадение-по-сьютам), [§3.5](RESULTS.md#35-флаги-запуска-anima-q4_k_m-10241024-тёплая-скорость-сшаг), [§8.7](RESULTS.md#87-версии-gguf-сьют-16c-и-pytest), [§8.17](RESULTS.md#817-cpu-сьют-20e) |
-| Память | модели больше RAM, 8 ГБ RAM со swap и без, смена моделей, HDD | [§3.3](RESULTS.md#33-ltx-25-22b-q4_k_m-файл-157-гб-ram-15-гб-640352-97-кадров-8-шагов-stage-1), [§7](RESULTS.md#7-модели-на-медленном-диске-сьюты-15a15b15c), [§8.9](RESULTS.md#89-переключение-моделей-в-одном-сервере-сьют-17b)–[§8.11](RESULTS.md#811-исправление-для-hdd-проверка-fast_storage-сьюты-17d17e) |
-| Опции Next | Advanced: `dequant_dtype`, `patch_dtype`, `patch_on_device`; `compile_dequant`; `GGUF_RELEASE_MMAP` | [§4](RESULTS.md#4-compile_dequant-в-next), [§8.6](RESULTS.md#86-опции-advanced-загрузчика-patch_on_device-и-patch_dtype-сьют-16b) |
-| Ядра | микробенчмарк распаковки 14 типов, точность против gguf-py; pytest Next | [§5](RESULTS.md#5-микробенчмарк-распаковки) |
-| Полные шаблоны | MiniMax H3 864×480×124 с турбо-LoRA, LTX-2.5 в две стадии со звуком | [§6.2](RESULTS.md#62-полный-шаблон-minimax-h3-с-турбо-lora-сьют-14), [§8.18](RESULTS.md#818-ltx-25-полностью-в-две-стадии-сьют-16d) |
+| Quality | Anima (turbo, base, LoRA), Z-Image, FLUX schnell/dev, Wan 2.2 5B, LTX-2.5; 7 Anima quants × 5 prompts × 2 seeds; 5 resolutions | [§1](RESULTS.md#1-quality-next-vs-city96), [§2](RESULTS.md#2-quant-quality-vs-the-original-same-for-city96-and-next) |
+| New models | ERNIE-Image, NetaYume Lumina, NewBie, HiDream, SD3.5 Medium/Large, Chroma, FLUX dev, FLUX.2/FLUX.3 klein, Krea 2, Ideogram 4, Qwen-Image and 2.1, HunyuanVideo 1.5, Wan 2.2 14B, MiniMax H3 | [§8.1](RESULTS.md#81-new-models-from-official-templates-suite-16a), [§6.1](RESULTS.md#61-the-other-rows-of-the-readme-compatibility-table-suites-12a12d) |
+| Text encoders | T5, UMT5, Qwen3 0.6B/4B (down to UD-IQ1_S), Qwen2.5-VL, Qwen3-VL 4B/8B/32B, Gemma 2/3/4, Llama 3.1, Ministral-3 | [§8.2](RESULTS.md#82-text-encoders-on-their-own-suite-20d) |
+| Quants | Q8_0…Q2_K, K-quants, BF16-GGUF, IQ4_XS/NL, IQ3_M/XXS, IQ2_XS/XXS, IQ1_S, TQ1_0/TQ2_0 | [§3.4](RESULTS.md#34-iq-quants-in-full-generation-anima-10241024-sstep), [§8.5](RESULTS.md#85-ultra-low-quants-tq1_0-tq2_0-iq2_xs-iq2_xxs-iq1_s-suite-16b) |
+| Environment | torch 2.12/2.9; gguf 0.13/0.17.1/0.19/master; ComfyUI 0.42.1/0.46.0; 6 sets of launch flags; CPU | [§1.1](RESULTS.md#11-bit-exact-match-per-suite), [§3.5](RESULTS.md#35-launch-flags-anima-q4_k_m-10241024-warm-sstep), [§8.7](RESULTS.md#87-gguf-versions-suite-16c-and-pytest), [§8.17](RESULTS.md#817-cpu-suite-20e) |
+| Memory | models larger than RAM, 8 GB RAM with and without swap, model switching, HDD | [§3.3](RESULTS.md#33-ltx-25-22b-q4_k_m-157-gb-file-15-gb-ram-640352-97-frames-8-steps-of-stage-1), [§7](RESULTS.md#7-models-on-a-slow-disk-suites-15a15b15c), [§8.9](RESULTS.md#89-switching-models-in-one-server-suite-17b)–[§8.11](RESULTS.md#811-the-hdd-fix-checking-fast_storage-suites-17d17e) |
+| Next options | Advanced: `dequant_dtype`, `patch_dtype`, `patch_on_device`; `compile_dequant`; `GGUF_RELEASE_MMAP` | [§4](RESULTS.md#4-compile_dequant-in-next), [§8.6](RESULTS.md#86-advanced-loader-options-patch_on_device-and-patch_dtype-suite-16b) |
+| Kernels | dequantization microbenchmark of 14 types, accuracy against gguf-py; Next's pytest | [§5](RESULTS.md#5-dequantization-microbenchmark) |
+| Full templates | MiniMax H3 864×480×124 with turbo LoRA, LTX-2.5 in two stages with audio | [§6.2](RESULTS.md#62-full-minimax-h3-template-with-turbo-lora-suite-14), [§8.18](RESULTS.md#818-ltx-25-in-full-two-stages-suite-16d) |
 
-**Не проверено:** Windows, AMD, карты с большей VRAM, SATA SSD, swap на медленном диске, Mistral Small 24B. Подробно — в [ограничениях](METHODOLOGY.md#ограничения-и-ошибки-стенда).
+**Not tested:** Windows, AMD, cards with more VRAM, SATA SSD, swap on a slow disk, Mistral Small 24B. Details in the [limitations](METHODOLOGY.md#limitations-and-test-bench-errors).
 
-## Документы
+## Documents
 
-| Файл | Что внутри |
+| File | Contents |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | стенд, окружения, все паки с коммитами, как запускались тесты, метрики, **как читать таблицы** (значки, пороги PSNR, имена групп), ограничения |
-| [MODELS.md](MODELS.md) | **точный список** всех файлов моделей: имя, квант, размер, источник на Hugging Face, sha256, в каких сьютах |
-| [SUITES.md](SUITES.md) | каталог 41 сьюта: что проверяет, параметры, паки, число заданий, ссылки на результаты |
-| [RESULTS.md](RESULTS.md) | все результаты с таблицами |
-| [ISSUES.md](ISSUES.md) | все найденные проблемы (Next, форки, окружение), исправления, **ошибки стенда и как они исправлены** |
-| [CLAIMS.md](CLAIMS.md) | каждое утверждение README Next: подтвердилось или нет |
-| [REPRODUCE.md](REPRODUCE.md) | **проверка и воспроизведение**: структура пакета, 4 уровня проверки, как найти данные за строкой отчёта, как повторить прогон, добавить форк, проверить патчи |
-| [patches/](patches/) | два патча к Next, сделанные и проверенные в ходе теста |
-| [verify/](verify/) | скрипты проверки: целостность, Next == city96, ключевые числа |
-| [workflows/](workflows/) | API-воркфлоу всех 2482 заданий + `INDEX.tsv` (пак, SHA, флаги, статус, время, пути) |
-| [harness/](harness/) | код стенда: построение воркфлоу, сьюты, запуск, анализ |
-| `data/` | сырые данные: `runs/` (job.json, result.json, выходы, логи, мониторинг), `reports/`, `condcache/`, `videos/`, `envs/`, `manifests/`, `pytest_next/` |
-| [models.tsv](models.tsv), `CHECKSUMS.sha256` | sha256 всех моделей; sha256 всех файлов пакета |
+| [METHODOLOGY.md](METHODOLOGY.md) | test bench, environments, every pack with its commit, how the tests were run, metrics, **how to read the tables** (symbols, PSNR thresholds, group names), limitations |
+| [MODELS.md](MODELS.md) | **the exact list** of every model file: name, quant, size, Hugging Face source, sha256, suites it was used in |
+| [SUITES.md](SUITES.md) | catalogue of the 41 suites: what each tests, parameters, packs, number of jobs, links to the results |
+| [RESULTS.md](RESULTS.md) | all results with tables |
+| [ISSUES.md](ISSUES.md) | every problem found (Next, forks, environment), the fixes, **the test bench's own errors and how they were fixed** |
+| [CLAIMS.md](CLAIMS.md) | every claim of the Next README: confirmed or not |
+| [REPRODUCE.md](REPRODUCE.md) | **verification and reproduction**: package layout, 4 levels of checks, how to find the data behind a line of the report, how to rerun a job, add a fork, test the patches |
+| [patches/](patches/) | two patches to Next, written and verified during the test |
+| [verify/](verify/) | verification scripts: integrity, Next == city96, key numbers, tables, quality, forks |
+| [workflows/](workflows/) | API workflows of all 2482 jobs + `INDEX.tsv` (pack, SHA, flags, status, time, paths) |
+| [harness/](harness/) | harness code: workflow builders, suites, runner, analysis |
+| `data/` | raw data: `runs/` (job.json, result.json, outputs, logs, monitoring), `reports/`, `condcache/`, `videos/`, `envs/`, `manifests/`, `pytest_next/` |
+| [models.tsv](models.tsv), `CHECKSUMS.sha256` | sha256 of every model; sha256 of every file of the package |
+| [ru/](ru/README.md) | the same documents in Russian |
 
-## Как читать за минуту
+## How to read this in one minute
 
-- **«бит в бит», `==`** — результат побитово равен эталону, качество не меняется. Это главный критерий.
-- **PSNR** в дБ: больше 40 — разница на уровне округления; 25–40 — те же картинка и композиция, мелкие детали; меньше 20 — заметно другая картинка.
-- **с/шаг** — время шага сэмплера без первого («тёплая» скорость; точное определение — в методике). **Полное время** — всё задание, включая загрузку моделей.
-- **Холодный старт** — модель только что вытеснена из page cache.
-- ✅ работает или подтверждено · ❌ не работает или не подтвердилось · ⚠️ с оговоркой · «синт.» — синтетический квант.
+- **"bit for bit", `==`** — the result is bitwise equal to the reference, so quality does not change. This is the main criterion.
+- **PSNR** in dB: above 40 — a rounding-level difference; 25–40 — the same image and composition, small details differ; below 20 — a visibly different image.
+- **s/step** — the time of a sampler step, excluding the first one ("warm" speed; the exact definition is in the methodology). **Full time** — the whole job, including model loading.
+- **Cold start** — the model file has just been evicted from the page cache.
+- ✅ works or confirmed · ❌ does not work or not confirmed · ⚠️ with a caveat · "synth." — a synthetic quant.
 
-Подробно — в [METHODOLOGY.md](METHODOLOGY.md#как-читать-таблицы).
+Details: [METHODOLOGY.md](METHODOLOGY.md#how-to-read-the-tables).
 
-## Итог
+## Bottom line
 
-Next можно ставить вместо city96: старые воркфлоу дают те же картинки, кроме IQ1–IQ3, где отличие на уровне округления. Заметная выгода — на IQ- и TQ-файлах, на моделях больше RAM, при смене моделей и на машинах с малой RAM. На моделях, которые помещаются в RAM, Next просто вровень. Слабые места:
-- HDD (без патча 0001);
-- 4 ГБ на самых больших новых моделях (`--reserve-vram 1`);
-- энкодер Mistral 3 (без патча 0002);
-- модели, которые Next оставил в mmap, а шагов мало: перечитывание весов не успевает окупиться, и генерация медленнее, чем у city96 (Qwen-Image 20B, 8 шагов; HunyuanVideo 1.5, 4 шага).
+Next is a drop-in replacement for city96: old workflows give the same images, except IQ1–IQ3 where the difference is at rounding level. It clearly pays off on IQ and TQ files, on models larger than RAM, when switching models, and on machines with little RAM. On models that fit in RAM, Next is simply level. Weak spots:
+- an HDD (without patch 0001);
+- 4 GB with the largest new models (`--reserve-vram 1`);
+- the Mistral 3 text encoder (without patch 0002);
+- models that Next kept in mmap when there are few steps: re-reading the weights does not pay off and the generation is slower than with city96 (Qwen-Image 20B, 8 steps; HunyuanVideo 1.5, 4 steps).

@@ -1,156 +1,158 @@
-# Найденные проблемы
+# Problems found
 
-[← К оглавлению](README.md)
+**English** · [Русский](ru/ISSUES.md)
 
-Здесь собраны все проблемы, найденные за время теста: в Next, в README Next, в форках, в окружении и в самом стенде. Для каждой указано, что исправлено, проверено или осталось открытым.
+[← Back to contents](README.md)
 
-- [Сводка](#сводка)
-- [Проблемы Next](#проблемы-next)
-- [Компромиссы политики mmap (не баги)](#компромиссы-политики-mmap-не-баги)
-- [Исправления, сделанные и проверенные в ходе теста](#исправления-сделанные-и-проверенные-в-ходе-теста)
-- [Неточности README Next](#неточности-readme-next)
-- [Проблемы форков](#проблемы-форков)
-- [Проблемы окружения и самого ComfyUI](#проблемы-окружения)
-- [Ошибки стенда и как они исправлены](#ошибки-стенда-и-как-они-исправлены)
+Every problem found during the test, in Next, in the Next README, in the forks, in the environment and in the test bench itself. Each entry says what was fixed, verified or left open.
+
+- [Summary](#summary)
+- [Problems in Next](#problems-in-next)
+- [Trade-offs of the mmap policy (not bugs)](#trade-offs-of-the-mmap-policy-not-bugs)
+- [Fixes written and verified during the test](#fixes-written-and-verified-during-the-test)
+- [Inaccuracies in the Next README](#inaccuracies-in-the-next-readme)
+- [Problems of the forks](#problems-of-the-forks)
+- [Problems of the environment and of ComfyUI itself](#environment-problems)
+- [Test bench errors and how they were fixed](#test-bench-errors-and-how-they-were-fixed)
 
 ---
 
-## Сводка
+## Summary
 
-| # | Где | Проблема | Серьёзность | Статус |
+| # | Where | Problem | Severity | Status |
 |---|---|---|---|---|
-| [N1](#n1-ministral-3--mistral-3-keyerror-default_num_special_tokens) | Next `loader.py` | Энкодер Ministral-3 (ERNIE-Image) не грузится на ComfyUI ≥ 0.42: `KeyError: 'default_num_special_tokens'` | высокая: заявленная модель не работает | ✅ исправлено в патче 0002 и проверено; в репозиторий не внесено |
-| [N2](#n2-cuda-oom-при-распаковке-на-4-гб-ideogram-4-qwen-image-21) | Next + ComfyUI | CUDA OOM при распаковке весов на 4 ГБ (Ideogram 4, Qwen-Image 2.1), хотя molbal и Nif00 справляются | средняя | ⚠️ обходится флагом `--reserve-vram 1` (проверено); исправления в коде нет |
-| [N3](#n3-политика-mmap-проигрывает-на-медленном-диске) | Next `nodes.py` | Политика mmap на HDD делает Next в 2–3 раза медленнее city96 | высокая для HDD, USB и SATA | ✅ исправлено в патче 0001 и проверено; в репозиторий не внесено |
-| [N4](#n4-pytest-на-gguf-master-падает-на-ampere) | тесты Next | `test_compile_path` падает на `gguf` master на RTX 30xx (F8_E4M3 + Triton) | низкая: только тест | открыто |
-| [N5](#n5-iq1iq2iq3-не-бит-в-бит-с-city96) | Next, README | IQ1/IQ2/IQ3 дают картинку, отличную от city96 на уровне округления, а README обещает «бит в бит» | низкая: нужна оговорка в README | открыто |
-| [N6](#n6-единичное-невоспроизводимое-расхождение) | Next | Одно расхождение с city96 (Z-Image Q8_0 Z4) на ~500 генераций, не воспроизвелось | неизвестна | не воспроизводится |
-| [O1](#o1-загрузчики-gguf-не-сообщают-comfyui-путь-к-файлу) | все паки GGUF | Загрузчики не вызывают `comfy.storage.annotate_state_dict`: ядро считает диск медленным, `paths=[]` | наблюдение | открыто |
+| [N1](#n1-ministral-3--mistral-3-keyerror-default_num_special_tokens) | Next `loader.py` | The Ministral-3 text encoder (ERNIE-Image) does not load on ComfyUI ≥ 0.42: `KeyError: 'default_num_special_tokens'` | high: a listed model does not work | ✅ fixed in patch 0002 and verified; not merged into the repository |
+| [N2](#n2-cuda-oom-during-dequantization-on-4-gb-ideogram-4-qwen-image-21) | Next + ComfyUI | CUDA OOM during weight dequantization on 4 GB (Ideogram 4, Qwen-Image 2.1), although molbal and Nif00 cope | medium | ⚠️ worked around with `--reserve-vram 1` (verified); no code fix |
+| [N3](#n3-the-mmap-policy-loses-on-a-slow-disk) | Next `nodes.py` | On an HDD the mmap policy makes Next 2–3× slower than city96 | high for HDD, USB and SATA | ✅ fixed in patch 0001 and verified; not merged into the repository |
+| [N4](#n4-pytest-fails-on-gguf-master-on-ampere) | Next tests | `test_compile_path` fails on `gguf` master on RTX 30xx (F8_E4M3 + Triton) | low: test only | open |
+| [N5](#n5-iq1iq2iq3-are-not-bit-for-bit-with-city96) | Next, README | IQ1/IQ2/IQ3 give an image that differs from city96 at rounding level, while the README promises "bit for bit" | low: the README needs a caveat | open |
+| [N6](#n6-a-single-non-reproducible-mismatch) | Next | One mismatch with city96 (Z-Image Q8_0 Z4) in ~500 generations; did not reproduce | unknown | does not reproduce |
+| [O1](#o1-gguf-loaders-do-not-tell-comfyui-the-file-path) | all GGUF packs | The loaders do not call `comfy.storage.annotate_state_dict`: the core treats the disk as slow, `paths=[]` | observation | open |
 
-Неточности README Next — в [отдельном разделе](#неточности-readme-next) и подробно в [CLAIMS.md](CLAIMS.md).
+Inaccuracies in the Next README are in a [separate section](#inaccuracies-in-the-next-readme) and in detail in [CLAIMS.md](CLAIMS.md).
 
 ---
 
-## Проблемы Next
+## Problems in Next
 
 ### N1. Ministral-3 / Mistral 3: `KeyError: 'default_num_special_tokens'`
 
-**Симптом.** `CLIPLoader (GGUF)` с `Ministral-3-3B-Base-2512.Q8_0.gguf` (тип `flux2`, энкодер ERNIE-Image) на ComfyUI 0.42.1 падает:
+**Symptom.** `CLIPLoader (GGUF)` with `Ministral-3-3B-Base-2512.Q8_0.gguf` (type `flux2`, the ERNIE-Image text encoder) fails on ComfyUI 0.42.1:
 
 ```
 File "comfy/text_encoders/bpe_tokenizer.py", in from_tekken_json
 KeyError: 'default_num_special_tokens'
 ```
 
-**Воспроизведение.** Сьют 16a, группа `next__ernie_turbo`; сьют 20d, задания `enc_ministral3_3b_Q8_0_*`.
+**Reproduction.** Suite 16a, group `next__ernie_turbo`; suite 20d, jobs `enc_ministral3_3b_Q8_0_*`.
 
-**Причина.** `gguf_tekken_tokenizer_loader` в `loader.py` (код унаследован от city96) собирает tekken-JSON из метаданных GGUF без поля `config.default_num_special_tokens`. ComfyUI начиная с PR #15503 («Don't depend on transformers for mistral and llama tokenizers», вошёл в 0.42) разбирает tekken собственным парсером, и это поле стало обязательным. У city96 тот же код до этого места не доходит: архитектура `mistral3` отвергается раньше.
+**Cause.** `gguf_tekken_tokenizer_loader` in `loader.py` (code inherited from city96) builds the tekken JSON from the GGUF metadata without the field `config.default_num_special_tokens`. Since PR #15503 ("Don't depend on transformers for mistral and llama tokenizers", part of 0.42), ComfyUI parses tekken with its own parser, and this field became mandatory. city96's copy of the code never gets this far: the `mistral3` architecture is rejected earlier.
 
-**Исправление** — [patches/0002-tekken-default_num_special_tokens.patch](patches/0002-tekken-default_num_special_tokens.patch), 2 строки + комментарий:
+**Fix** — [patches/0002-tekken-default_num_special_tokens.patch](patches/0002-tekken-default_num_special_tokens.patch), 2 lines + a comment:
 
 ```python
     # comfy.text_encoders.bpe_tokenizer.from_tekken_json (ComfyUI #15503) needs this key; GGUF specials are ids 0..N-1
     data["config"]["default_num_special_tokens"] = len(data["special_tokens"])
 ```
 
-В GGUF Ministral-3 ровно 1000 управляющих токенов с id 0…999, это совпадает с tekken-форматом Mistral.
+The Ministral-3 GGUF holds exactly 1000 control tokens with ids 0…999, which matches Mistral's tekken format.
 
-**Проверка** (сьют 20f, пак `next_tk`): энкодер кодирует оба промпта, ERNIE-Image Turbo генерирует нормальные картинки, 94 с холодный старт, 7.2 с/шаг.
+**Verification** (suite 20f, pack `next_tk`): the encoder encodes both prompts, ERNIE-Image Turbo generates normal images, 94 s cold start, 7.2 s/step.
 
-**Не проверено.** Mistral Small 3.x 24B (энкодер FLUX.2 dev) идёт тем же путём и, скорее всего, падает так же. 24B на этой машине не помещается.
+**Not tested.** Mistral Small 3.x 24B (the FLUX.2 dev text encoder) goes through the same path and most likely fails the same way. 24B does not fit on this machine.
 
-### N2. CUDA OOM при распаковке на 4 ГБ (Ideogram 4, Qwen-Image 2.1)
+### N2. CUDA OOM during dequantization on 4 GB (Ideogram 4, Qwen-Image 2.1)
 
-**Симптом.** На первом шаге — CUDA OOM внутри `dequantize_blocks_BF16` / `Q4_K` / `Q4_0`: запрос 192–936 МиБ при 25–47 МиБ свободных.
+**Symptom.** On the first step, a CUDA OOM inside `dequantize_blocks_BF16` / `Q4_K` / `Q4_0`: a request of 192–936 MiB with 25–47 MiB free.
 
-| Модель | Next по умолчанию | molbal | Nif00 | Next с `--reserve-vram 1` |
+| Model | Next default | molbal | Nif00 | Next with `--reserve-vram 1` |
 |---|---|---|---|---|
-| Ideogram 4 Q4_0 (sd.cpp, cond + uncond) | ❌ OOM | ✅ | ✅ | ✅ 419 с, 19.15 с/шаг |
-| Qwen-Image 2.1 Q4_0 (sd.cpp) | ❌ OOM | ❌ OOM | ❌ unknown arch | ✅ 176 с, 5.99 с/шаг |
-| Qwen-Image 2.1 Turbo Q4_K_M | ⚠️ OOM на холодном, тёплый проходит | ⚠️ как Next | ✅ | ✅ 74 с, 6.12 с/шаг |
+| Ideogram 4 Q4_0 (sd.cpp, cond + uncond) | ❌ OOM | ✅ | ✅ | ✅ 419 s, 19.15 s/step |
+| Qwen-Image 2.1 Q4_0 (sd.cpp) | ❌ OOM | ❌ OOM | ❌ unknown arch | ✅ 176 s, 5.99 s/step |
+| Qwen-Image 2.1 Turbo Q4_K_M | ⚠️ OOM on the cold run, the warm run passes | ⚠️ as Next | ✅ | ✅ 74 s, 6.12 s/step |
 
-**Причина.** ComfyUI загружает в VRAM столько квантованных весов, что места под временный fp16-тензор самого большого слоя не остаётся. Распаковка в Next идёт на GPU, а пулы памяти у molbal и Nif00 устроены иначе.
+**Cause.** ComfyUI loads so many quantized weights into VRAM that there is no room left for the temporary fp16 tensor of the largest layer. Next dequantizes on the GPU, and the memory pools of molbal and Nif00 work differently.
 
-**Что сделано.** Проверено, что `--reserve-vram 1` решает проблему на всех трёх моделях (сьют 20f, группы `next_rv__*`). city96 ни одну из них не грузит, сравнить с ним нельзя. С molbal картинка Qwen-Image 2.1 Turbo совпадает бит в бит ([RESULTS §8.1](RESULTS.md#81-новые-модели-по-официальным-шаблонам-сьют-16a)).
+**What was done.** `--reserve-vram 1` was verified to solve the problem on all three models (suite 20f, groups `next_rv__*`). city96 loads none of them, so it cannot be compared. With molbal the Qwen-Image 2.1 Turbo image matches bit for bit ([RESULTS §8.1](RESULTS.md#81-new-models-from-official-templates-suite-16a)).
 
-**Что предлагается.** Минимум — рекомендовать в README `--reserve-vram 1` для карт на 4 ГБ. Лучше, чтобы загрузчик сам учитывал в оценке памяти модели временный буфер под распаковку крупнейшего слоя.
+**Suggestion.** At least, recommend `--reserve-vram 1` for 4 GB cards in the README. Better: the loader should include a temporary buffer for dequantizing the largest layer in the model's memory estimate.
 
-### N3. Политика mmap проигрывает на медленном диске
+### N3. The mmap policy loses on a slow disk
 
-**Симптом.** Модели на HDD 5400 об/мин (~91 МБ/с). Полное время, с:
+**Symptom.** Models on a 5400 rpm HDD (~91 MB/s). Full time, s:
 
-| Модель | city96 / leejet | Next | Next `GGUF_RELEASE_MMAP=1` | **Next + патч 0001** |
+| Model | city96 / leejet | Next | Next `GGUF_RELEASE_MMAP=1` | **Next + patch 0001** |
 |---|---|---|---|---|
-| FLUX schnell Q8_0, 12.7 ГБ (холодный, раунд 1 / 2) | 294 / 304 | 598 / 597 (138 с/шаг) | 297 / 290 | **291 / 295** (7.5 с/шаг) |
-| LTX-2.5 Q4_K_M, 15.7 ГБ, сэмплинг | 785 | 1719 | 894 | **885** |
-| MiniMax H3 Q4_K, 11.4 ГБ | 331 (leejet) | 1066 | 422 | **330** |
+| FLUX schnell Q8_0, 12.7 GB (cold, round 1 / 2) | 294 / 304 | 598 / 597 (138 s/step) | 297 / 290 | **291 / 295** (7.5 s/step) |
+| LTX-2.5 Q4_K_M, 15.7 GB (full job; the decode runs out of memory after sampling) | 785 | 1719 | 894 | **885** |
+| MiniMax H3 Q4_K, 11.4 GB | 331 (leejet) | 1066 | 422 | **330** |
 
-**Причина.** `release_mmap_policy` решает «держать модель в mmap» только по объёму RAM (`model_bytes < available × 0.8`). Веса, которые не поместились в page cache, перечитываются с диска на каждом шаге. С NVMe это стоит секунды, с HDD — минуты. city96 платит за медленный диск один раз при загрузке.
+**Cause.** `release_mmap_policy` decides to "keep the model in mmap" by RAM size only (`model_bytes < available × 0.8`). The weights that did not fit in the page cache are re-read from disk on every step. From NVMe that costs seconds; from an HDD, minutes. city96 pays for the slow disk once, at load time.
 
-**Исправление** — [patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch](patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch), +17/−2 строки в `nodes.py`:
-- `storage_is_slow(path)` возвращает `comfy.storage.fast_storage(path) is False`. Детектор есть в ComfyUI 0.42: True — NVMe PCIe ≥ 3.0 ×4, False — остальные диски, None — не удалось определить (например, btrfs);
-- если диск медленный, `release_mmap_policy` копирует веса в RAM, как city96; при True/None остаётся прежняя логика по RAM;
-- `UnetLoaderGGUF` запоминает путь к файлу в патчере, `clone()` его переносит.
+**Fix** — [patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch](patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch), +17/−2 lines in `nodes.py`:
+- `storage_is_slow(path)` returns `comfy.storage.fast_storage(path) is False`. The detector exists in ComfyUI 0.42: True — NVMe PCIe ≥ 3.0 ×4, False — other disks, None — could not tell (for example, btrfs);
+- if the disk is slow, `release_mmap_policy` copies the weights into RAM, as city96 does; with True/None the old RAM-based logic stays;
+- `UnetLoaderGGUF` stores the file path in the patcher, and `clone()` carries it over.
 
-**Проверка** (сьюты 17d/17e, пак `next_fs`):
-- на HDD Next идёт вровень с city96;
-- на NVMe поведение не меняется (btrfs → None; контроль `next_fs__flux_nvme` — 69 с);
-- картинки совпадают с прежним Next бит в бит (12/12), латент MiniMax тоже;
-- 12/12 тестов загрузчика из репозитория проходят.
+**Verification** (suites 17d/17e, pack `next_fs`):
+- on the HDD Next is level with city96;
+- on NVMe the behaviour does not change (btrfs → None; control `next_fs__flux_nvme` — 69 s);
+- the images match the previous Next bit for bit (12/12), and so does the MiniMax latent;
+- 12/12 loader tests from the repository pass.
 
-**Обходной путь без патча:** `GGUF_RELEASE_MMAP=1`.
+**Workaround without the patch:** `GGUF_RELEASE_MMAP=1`.
 
-### N4. pytest на `gguf` master падает на Ampere
+### N4. pytest fails on `gguf` master on Ampere
 
-На `gguf` 0.17.1 проходят 22/22, на master (llama.cpp `ed2153e`, 26.11.2026) — **21/22**. Падает `test_compile_path`: в master добавлен тип F8_E4M3 (43), а Triton не умеет `fp8e4nv` на sm_86, поэтому `compile_dequant` помечает компиляцию неудавшейся. Распаковка F8_E4M3 в eager-режиме совпадает с gguf-py бит в бит, и картинки с master такие же, как с 0.19.0.
+On `gguf` 0.17.1, 22/22 pass; on master (llama.cpp `ed2153e`, 2026-11-26), **21/22**. `test_compile_path` fails: master added the type F8_E4M3 (43), and Triton cannot do `fp8e4nv` on sm_86, so `compile_dequant` marks the compilation as failed. Eager F8_E4M3 dequantization matches gguf-py bit for bit, and images with master are the same as with 0.19.0.
 
-**Что предлагается.** Пропускать fp8-типы в `test_compile_path` на sm < 89 или не компилировать их там. Также исправить утверждение README «…and master — all pass».
+**Suggestion.** Skip the fp8 types in `test_compile_path` on sm < 89, or do not compile them there. Also fix the README claim "…and master — all pass".
 
-Отчёт pytest: `data/reports/pytest_next_E1_gguf-master.xml`.
+pytest report: `data/reports/pytest_next_E1_gguf-master.xml`.
 
-### N5. IQ1/IQ2/IQ3 не бит в бит с city96
+### N5. IQ1/IQ2/IQ3 are not bit-for-bit with city96
 
-city96 распаковывает IQ1–IQ3 через numpy в fp32 и потом приводит тип, а Next считает на GPU сразу в fp16/bf16. Оба пути в fp32 дают ровно эталон gguf-py. В half точности они расходятся на одну единицу последнего разряда в 12–80% элементов. До bf16-оригинала оба одинаково далеки, ни один не лучше. Итог — 17 расхождений из 286 пар в первом круге (PSNR 20–40 дБ к city96).
+city96 dequantizes IQ1–IQ3 through numpy in fp32 and then casts, while Next computes on the GPU directly in fp16/bf16. Both paths give exactly the gguf-py reference in fp32. In half precision they differ by one unit in the last place in 12–80% of the elements. Both are equally far from the bf16 original; neither is better. The result: 17 differences out of 286 pairs in the first round (PSNR 20–40 dB against city96).
 
-Это не ошибка, а другая последовательность округлений. README обещает «бит в бит с upstream» без оговорок, а на практике IQ1–IQ3 встречаются в текстовых энкодерах Unsloth UD. Подробно: [RESULTS §1.2](RESULTS.md#12-почему-расходятся-iq1iq2iq3).
+This is not a bug but a different sequence of roundings. The README promises "bit for bit with upstream" without caveats, and in practice IQ1–IQ3 occur in Unsloth UD text encoders. Details: [RESULTS §1.2](RESULTS.md#12-why-iq1iq2iq3-differ).
 
-### N6. Единичное невоспроизводимое расхождение
+### N6. A single non-reproducible mismatch
 
-Z-Image Q8_0, промпт Z4, сьют 04: один раз Next отличался от city96 (PSNR 24.5 дБ). В повторе (сьют 11, 3 × 3 прогона) все картинки побитово совпали с city96. По памяти, кэшу нод и порядку заданий исходный прогон не отличался. Причина не найдена. [RESULTS §1.3](RESULTS.md#13-единичное-несовпадение-z-image-q8_0-z4).
+Z-Image Q8_0, prompt Z4, suite 04: once, Next differed from city96 (PSNR 24.5 dB). In a repeat (suite 11, 3 × 3 runs) all images matched city96 bitwise. In memory, node cache and job order the original run was no different. The cause was not found. [RESULTS §1.3](RESULTS.md#13-the-single-z-image-q8_0-z4-mismatch).
 
-### O1. Загрузчики GGUF не сообщают ComfyUI путь к файлу
+### O1. GGUF loaders do not tell ComfyUI the file path
 
-В логе ComfyUI для GGUF-моделей у всех паков стоит `Model storage policy: fast_disk=False paths=[]`. Загрузчики не вызывают `comfy.storage.annotate_state_dict`, поэтому ядро не знает, откуда модель, и для DynamicVRAM всегда считает диск медленным. Это не ошибка Next, но патч 0001 — удобная точка, чтобы заодно передавать путь.
+For GGUF models, the ComfyUI log of every pack says `Model storage policy: fast_disk=False paths=[]`. The loaders do not call `comfy.storage.annotate_state_dict`, so the core does not know where the model comes from and always treats the disk as slow for DynamicVRAM. This is not a Next bug, but patch 0001 is a convenient place to pass the path as well.
 
 ---
 
-## Компромиссы политики mmap (не баги)
+## Trade-offs of the mmap policy (not bugs)
 
-Если модель больше 0.8 × свободной RAM, Next не копирует веса и читает их из mmap. Обычно это выигрыш, но не везде:
+If the model is larger than 0.8 × free RAM, Next does not copy the weights and reads them from mmap. Usually that wins, but not everywhere:
 
-| Где | Эффект | Итог |
+| Where | Effect | Outcome |
 |---|---|---|
-| FLUX schnell Q8_0 (12.7 ГБ) | шаг медленнее в 1.4–2.8 раза | полное время всё равно в 2–4 раза меньше |
-| Qwen-Image 20B Q3_K_M (9.7 ГБ), 1328², 8 шагов | шаг 25.0 против 17.8 с у city96 | **проигрыш**: 225 против 193 с |
-| HunyuanVideo 1.5 480p (4.8 ГиБ, энкодер уже в RAM), 4 шага | второй шаг 67.5 с (дочитывание из mmap), дальше 36.6 с как у всех; среднее 46.9 против 36.6 с | **проигрыш**: 380 против 310 с |
-| Flux Q8_0 + LoRA | шаг 10.7–12.5 против 7.7–10.1 с (патч LoRA на каждом шаге) | полное время в 1.3–3.4 раза меньше |
-| HDD | см. [N3](#n3-политика-mmap-проигрывает-на-медленном-диске) | проигрыш в 2–3 раза без патча |
+| FLUX schnell Q8_0 (12.7 GB) | a step is 1.4–2.8× slower | the full time is still 2–4× shorter |
+| Qwen-Image 20B Q3_K_M (9.7 GB), 1328², 8 steps | a step takes 25.0 s against 17.8 s with city96 | **loses**: 225 vs 193 s |
+| HunyuanVideo 1.5 480p (4.8 GiB, with the text encoder already in RAM), 4 steps | the second step takes 67.5 s (paging in from mmap), then 36.6 s as for everyone; mean 46.9 vs 36.6 s | **loses**: 380 vs 310 s |
+| Flux Q8_0 + LoRA | a step takes 10.7–12.5 s against 7.7–10.1 s (the LoRA patch on every step) | the full time is 1.3–3.4× shorter |
+| HDD | see [N3](#n3-the-mmap-policy-loses-on-a-slow-disk) | loses 2–3× without the patch |
 
-Выигрыши той же политики: 8 ГБ RAM без swap (Flux работает только в Next), смена моделей (−30%), LTX в две стадии (в 2.8 раза), Wan 14B (−14%). Подробно — в [RESULTS §8](RESULTS.md#8-дополнительные-проверки-сьюты-1620-2728-ноября).
+Wins of the same policy: 8 GB RAM without swap (Flux works only in Next), model switching (−30%), two-stage LTX (2.8×), Wan 14B (−14%). Details in [RESULTS §8](RESULTS.md#8-additional-checks-suites-1620-2728-november).
 
 ---
 
-## Исправления, сделанные и проверенные в ходе теста
+## Fixes written and verified during the test
 
-Оба патча лежат в каталоге [patches/](patches/). Они сделаны на копии репозитория в стенде, в репозиторий Next изменения не вносились.
+Both patches are in [patches/](patches/). They were made on a copy of the repository in the bench; nothing was merged into the Next repository.
 
-| Патч | Ветка в клоне стенда | Коммит | Основа | Решает | Проверка |
+| Patch | Branch in the bench clone | Commit | Base | Fixes | Verification |
 |---|---|---|---|---|---|
-| [0001-mmap-policy-copy-to-RAM-on-slow-disk.patch](patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch) | `bench-fast-storage` | `46811d6` | `main@29360ec` | [N3](#n3-политика-mmap-проигрывает-на-медленном-диске) | сьюты 17d/17e: HDD вровень с city96, NVMe без изменений, картинки бит в бит |
-| [0002-tekken-default_num_special_tokens.patch](patches/0002-tekken-default_num_special_tokens.patch) | `bench-tekken-fix` | `c654aa5` | `main@29360ec` | [N1](#n1-ministral-3--mistral-3-keyerror-default_num_special_tokens) | сьют 20f: Ministral-3 кодирует, ERNIE-Image генерирует |
-| (правка форка) | `bench-fix-bias` в клоне blepping | `8b5182d` | blepping `feat_optimized_dequant@33b2cd7` | `UnboundLocalError: bias` у blepping | Anima заработала; остальные модели — `mat1 and mat2 shapes` |
+| [0001-mmap-policy-copy-to-RAM-on-slow-disk.patch](patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch) | `bench-fast-storage` | `46811d6` | `main@29360ec` | [N3](#n3-the-mmap-policy-loses-on-a-slow-disk) | suites 17d/17e: HDD level with city96, NVMe unchanged, images bit for bit |
+| [0002-tekken-default_num_special_tokens.patch](patches/0002-tekken-default_num_special_tokens.patch) | `bench-tekken-fix` | `c654aa5` | `main@29360ec` | [N1](#n1-ministral-3--mistral-3-keyerror-default_num_special_tokens) | suite 20f: Ministral-3 encodes, ERNIE-Image generates |
+| (fix to a fork) | `bench-fix-bias` in the blepping clone | `8b5182d` | blepping `feat_optimized_dequant@33b2cd7` | `UnboundLocalError: bias` in blepping | Anima works; other models — `mat1 and mat2 shapes` |
 
-Применить к Next:
+Applying them to Next:
 
 ```bash
 cd ComfyUI/custom_nodes/ComfyUI-GGUF-Next
@@ -158,89 +160,89 @@ git am /path/to/patches/0001-mmap-policy-copy-to-RAM-on-slow-disk.patch
 git am /path/to/patches/0002-tekken-default_num_special_tokens.patch
 ```
 
-`loader.py` в репозитории хранится с концами строк CRLF, патч 0002 их сохраняет.
+`loader.py` is stored with CRLF line endings in the repository; patch 0002 keeps them.
 
-Флаг `--reserve-vram 1` для [N2](#n2-cuda-oom-при-распаковке-на-4-гб-ideogram-4-qwen-image-21) — обходной путь, а не исправление.
+The `--reserve-vram 1` flag for [N2](#n2-cuda-oom-during-dequantization-on-4-gb-ideogram-4-qwen-image-21) is a workaround, not a fix.
 
 ---
 
-## Неточности README Next
+## Inaccuracies in the Next README
 
-Полная таблица с результатами по каждому утверждению — [CLAIMS.md](CLAIMS.md). Коротко, что в README стоит поправить:
+The full table with results for every claim is [CLAIMS.md](CLAIMS.md). In short, what the README should fix:
 
-| Утверждение README | Что на самом деле |
+| README claim | What is actually true |
 |---|---|
-| LTX-2.5: «a step takes 547–580 s with upstream… 114–129 s with GGUF-Next» | Это время **всего сэмплинга** из 8 шагов, а не одного шага. Ускорение здесь в 2–3.7 раза (435–482 против 129–229 с), а не в 4.2–5 |
-| Модель больше RAM остаётся в mmap — это быстрее | Только на быстром диске. На HDD в 2–3 раза медленнее (N3) |
-| Результат бит в бит с upstream | Кроме IQ1/IQ2/IQ3 (N5) |
-| Энкодеры: Mistral 3 | Не грузится на ComfyUI ≥ 0.42 (N1) |
-| 22 pytest-кейса проходят на 0.13, 0.17.1, 0.19 и master | На master на RTX 30xx — 21/22 (N4) |
-| Qwen3-VL-32B на 4 ГБ кодирует только Next; molbal и Nif00 — CUDA OOM | molbal и Nif00 тоже кодируют, в том числе длинный промпт шаблона. Next самый быстрый (20 с против 50 и 101) и самый экономный |
-| Qwen2.5-VL-7B: ChrisColeTech — CUDA OOM | Не воспроизводится: пик 3.3 ГБ, кодирование бит в бит |
-| Полный LTX-2.5 на 4 ГБ | Работает, но тайлы декода из шаблона (512) дают OOM; нужны 256 |
+| LTX-2.5: "a step takes 547–580 s with upstream… 114–129 s with GGUF-Next" | This is the time of **the whole sampling** of 8 steps, not of one step. The speedup here is 2–3.7× (435–482 vs 129–229 s), not 4.2–5× |
+| A model larger than RAM stays in mmap — this is faster | Only on a fast disk. On an HDD it is 2–3× slower (N3) |
+| Bit-for-bit result with upstream | Except IQ1/IQ2/IQ3 (N5) |
+| Text encoders: Mistral 3 | Does not load on ComfyUI ≥ 0.42 (N1) |
+| 22 pytest cases pass on 0.13, 0.17.1, 0.19 and master | On master on RTX 30xx — 21/22 (N4) |
+| Only Next encodes Qwen3-VL-32B on 4 GB; molbal and Nif00 — CUDA OOM | molbal and Nif00 encode too, including the template's long prompt. Next is the fastest (20 s vs 50 and 101) and the most frugal |
+| Qwen2.5-VL-7B: ChrisColeTech — CUDA OOM | Does not reproduce: peak 3.3 GB, encoding bit for bit |
+| Full LTX-2.5 on 4 GB | Works, but the template's decode tiles (512) run out of memory; 256 are needed |
 
 ---
 
-## Проблемы форков
+## Problems of the forks
 
-Это не проблемы Next, но они объясняют отказы в таблицах результатов.
+These are not problems of Next, but they explain the failures in the result tables.
 
-| Пак | Проблема | Где видно |
+| Pack | Problem | Where it shows |
 |---|---|---|
-| **city96** | Не поддерживает архитектуры `gemma4`, `mistral3`, `gemma2`, `krea2`, Qwen3-VL-32B (принимает за Mistral: `TypeError: the JSON object must be str…`), MiniMax H3, FLUX.3 klein, Ideogram 4, Qwen-Image 2.1 sd.cpp (`Unknown model architecture`) | 07a, 12b, 12c, 16a |
-| city96 | **Читает Qwen3-VL неправильно:** как обычный Qwen3, выдаёт 58×2560 (последний слой) вместо 55×30720 (12 слоёв). Из-за этого Qwen-Image 2.1 Turbo падает с ошибкой формы (`normalized_shape=[4096] … 12288`) | 20d, 16a |
-| city96 | IQ1–IQ3 распаковываются через numpy на CPU: в 24 раза медленнее на IQ3 UNet и в 4–5 раз на IQ-энкодерах. С новыми `gguf` TQ1_0 ещё медленнее (11.6 → 16.0 с/шаг) | 03, 16b, 16c, 20d |
-| leejet | Не грузит Gemma 4, Qwen3-VL-32B (`size mismatch`). Для Qwen3-VL 4B/8B требует mmproj | 07a, 12b, 16a |
-| **molbal** | Картинка не совпадает с city96 (5/89), причём не из-за Triton-бэкенда: с `KQUANT_BACKEND=none` то же. Расходится на Chroma, FLUX dev, FLUX.2 klein, Krea 2 | 01–05, 16a |
-| molbal | **Чёрная картинка (NaN/Inf)** на TQ1_0, TQ2_0 и одном IQ2_XS | 16b |
-| molbal | Не грузит ERNIE, Neta Lumina, Qwen-Image 2.1 sd.cpp (OOM) | 16a |
-| **Nif00** | Картинка не совпадает с city96 почти нигде. Ускорение и отличие пропадают с `--disable-dynamic-vram` | 01–05, 09 |
-| Nif00 | **Недетерминирован под нехваткой памяти:** FLUX Q8_0 и LTX дают PSNR 22–31 дБ между двумя запусками. Когда модель помещается в память, детерминирован | 15a/b, 20c |
-| Nif00 | **Чёрная картинка (NaN/Inf)** на TQ1_0, TQ2_0, IQ2_XS | 16b |
-| Nif00 | Gemma 4: `KeyError 'model.embed_tokens_per_layer.weight'`; MiniMax H3, FLUX.3 klein, Qwen-Image 2.1 sd.cpp: unknown arch. Держит энкодер в VRAM (пик 3.3–3.8 ГБ) | 07a, 12c, 16a, 20d |
-| Nif00 | На HDD теряет всё преимущество: LTX 931 против 103 с с NVMe; перечитывает модель при каждом новом промпте | 15a/b |
-| blepping `feat_optimized_dequant` | `UnboundLocalError: bias` на каждом слое без bias (Anima, Z-Image, Flux, Wan). С правкой стенда работает только Anima, остальные — `mat1 and mat2 shapes cannot be multiplied`. С Triton картинка не совпадает (10/67) | 01–06 |
+| **city96** | No support for the architectures `gemma4`, `mistral3`, `gemma2`, `krea2`, Qwen3-VL-32B (taken for Mistral: `TypeError: the JSON object must be str…`), MiniMax H3, FLUX.3 klein, Ideogram 4, Qwen-Image 2.1 sd.cpp (`Unknown model architecture`) | 07a, 12b, 12c, 16a |
+| city96 | **Reads Qwen3-VL incorrectly:** as a plain Qwen3, it returns 58×2560 (the last layer) instead of 55×30720 (12 layers). Because of that Qwen-Image 2.1 Turbo fails with a shape error (`normalized_shape=[4096] … 12288`) | 20d, 16a |
+| city96 | IQ1–IQ3 are dequantized through numpy on the CPU: 24× slower on an IQ3 UNet and 4–5× on IQ text encoders. With newer `gguf`, TQ1_0 is even slower (11.4 → 14.5 s/step) | 03, 16b, 16c, 20d |
+| leejet | Does not load Gemma 4, Qwen3-VL-32B (`size mismatch`). Requires the mmproj for Qwen3-VL 4B/8B | 07a, 12b, 16a |
+| **molbal** | The image does not match city96 (5/89), and not because of the Triton backend: the same with `KQUANT_BACKEND=none`. Differs on Chroma, FLUX dev, FLUX.2 klein, Krea 2 | 01–05, 16a |
+| molbal | **Black image (NaN/Inf)** on TQ1_0, TQ2_0 and one IQ2_XS | 16b |
+| molbal | Does not load ERNIE, Neta Lumina, Qwen-Image 2.1 sd.cpp (OOM) | 16a |
+| **Nif00** | The image matches city96 almost nowhere. The speedup and the difference disappear with `--disable-dynamic-vram` | 01–05, 09 |
+| Nif00 | **Nondeterministic under memory pressure:** FLUX Q8_0 and LTX give PSNR 22–31 dB between two runs. When the model fits in memory, it is deterministic | 15a/b, 20c |
+| Nif00 | **Black image (NaN/Inf)** on TQ1_0, TQ2_0, IQ2_XS | 16b |
+| Nif00 | Gemma 4: `KeyError 'model.embed_tokens_per_layer.weight'`; MiniMax H3, FLUX.3 klein, Qwen-Image 2.1 sd.cpp: unknown arch. Keeps the text encoder in VRAM (peak 3.3–3.8 GB) | 07a, 12c, 16a, 20d |
+| Nif00 | Loses all its advantage on an HDD: LTX 931 vs 103 s from NVMe; re-reads the model on every new prompt | 15a/b |
+| blepping `feat_optimized_dequant` | `UnboundLocalError: bias` on every layer without a bias (Anima, Z-Image, Flux, Wan). With the bench's fix only Anima works; the rest fail with `mat1 and mat2 shapes cannot be multiplied`. With Triton the image does not match (10/67) | 01–06 |
 | laksjdjf ComfyUI-GGUF-triton (dev) | `Unexpected architecture type: 'cosmos'` (Anima) | 01 |
-| calcuis | TQ даёт картинку, отличную от всех паков (PSNR 16 дБ к city96); IQ4 UNet и IQ-энкодеры не совпадают с city96; Qwen3-VL-32B — `size mismatch for model.embed_tokens.weight` | 03, 04, 12b, 16b |
-| ChrisColeTech | `requirements.txt` неразрешим (qwen-tts требует `transformers==4.57.3`, пак — `>=5.3`); нужен OpenCV, которого нет в requirements; жёсткий импорт torchaudio, а wheel под torch 2.12 нет. Qwen3-VL-32B — `size mismatch` | все |
+| calcuis | TQ gives an image different from every other pack (PSNR 16 dB against city96); IQ4 UNets and IQ text encoders do not match city96; Qwen3-VL-32B — `size mismatch for model.embed_tokens.weight` | 03, 04, 12b, 16b |
+| ChrisColeTech | `requirements.txt` is unsatisfiable (qwen-tts requires `transformers==4.57.3`, the pack `>=5.3`); needs OpenCV, which is not in the requirements; hard import of torchaudio, for which there is no wheel for torch 2.12. Qwen3-VL-32B — `size mismatch` | all |
 
 ---
 
-## Проблемы окружения
+## Environment problems
 
-Проблемы самого ComfyUI и окружения, не паков. Проявляются у всех одинаково.
+Problems of ComfyUI itself and of the environment, not of the packs. They show up the same way for everyone.
 
-| Проблема | Где | Как обойдено |
+| Problem | Where | Workaround |
 |---|---|---|
-| torchaudio под torch 2.12 нет в виде wheel; 2.11.1 падает с `undefined symbol` | ChrisColeTech | окружение E1chris с собранным из исходников torchaudio |
-| `SaveLatent` не умеет сохранять совмещённый AV-латент LTX | 07b | латенты разделяются `LTXVSeparateAVLatent` и сохраняются по отдельности |
-| VAE-декод LTX 640×352 после сэмплинга не помещается в 4 ГБ (22B-модель остаётся на GPU) | 07b/07c, 15b, 17e | латенты сохранены и сравнены напрямую, видео получено отдельным процессом (сьют 13) |
-| Тайловый декод LTX 1280×704 с тайлами шаблона 512/64/64/16 — OOM | 16d | тайлы 256/32/32/8 |
-| Wan 2.2 14B 640×640×81: одна активация FFN 886 МиБ — OOM во всех паках | 17a | 33 кадра |
-| NewBie Exp0.1 (стоковый загрузчик) недетерминирован между процессами | 16a, 20g | на NewBie паки не сравниваются |
-| На btrfs `comfy.storage.fast_storage` возвращает None (анонимный `st_dev`) | 17d | учтено в патче 0001: None = быстрый |
+| No torchaudio wheel for torch 2.12; 2.11.1 fails with `undefined symbol` | ChrisColeTech | environment E1chris with torchaudio built from source |
+| `SaveLatent` cannot save the combined LTX AV latent | 07b | the latents are split with `LTXVSeparateAVLatent` and saved separately |
+| The LTX 640×352 VAE decode after sampling does not fit in 4 GB (the 22B model stays on the GPU) | 07b/07c, 15b, 17e | latents saved and compared directly, video produced in a separate process (suite 13) |
+| Tiled LTX 1280×704 decode with the template's tiles 512/64/64/16 — OOM | 16d | tiles 256/32/32/8 |
+| Wan 2.2 14B 640×640×81: one FFN activation of 886 MiB — OOM in every pack | 17a | 33 frames |
+| NewBie Exp0.1 (stock loader) is nondeterministic between processes | 16a, 20g | packs are not compared on NewBie |
+| On btrfs `comfy.storage.fast_storage` returns None (anonymous `st_dev`) | 17d | handled in patch 0001: None = fast |
 
 ---
 
-## Ошибки стенда и как они исправлены
+## Test bench errors and how they were fixed
 
-Всё перечисленное найдено и исправлено до публикации результатов. Ошибочные прогоны не удалены, а перенесены в `data/runs_archive/` или `data/runs/<сьют>/_old_*`, и в анализе не участвуют.
+All of this was found and fixed before the results were published. The faulty runs were not deleted: they were moved to `data/runs_archive/` or `data/runs/<suite>/_old_*` and are excluded from the analysis.
 
-| # | Ошибка | Исправление | Где старые данные |
+| # | Error | Fix | Where the old data is |
 |---|---|---|---|
-| 1 | ChrisColeTech падал при импорте из-за torchaudio в тестовом окружении | отдельное окружение E1chris | `data/runs_archive/` |
-| 2 | LTX: первая попытка упала на `SaveLatent` с AV-латентом | разделение латента; тайминги первой попытки совпали с повтором | `data/runs_archive/` |
-| 3 | Три задания с энкодерами Qwen3-0.6B получили одинаковое имя из-за точки в «0.6B» | переименование, перезапуск | `data/runs_archive/` |
-| 4 | Микробенчмарк сначала не замерял numpy-путь city96 для IQ | добавлен замер того же пути, что работает в генерации | — |
-| 5 | NVMe-сьют 15c один раз стартовал параллельно с HDD-сьютом 15a (ошибка в скрипте цепочки) | 15c остановлен через минуту, результаты удалены; группа 15a `city96__z__r0` перезапущена | `data/runs_archive/15a_overlap/` |
-| 6 | HunyuanVideo 1.5: LoRA lightx2v поставлена на модель `480p_t2v_cfg_distilled` с shift 7, кадры пересвечены | по карточке lightx2v: базовая модель `480p_t2v`, 4 шага, CFG 1, shift 9; перезапуск во всех паках | `data/runs/16a_models/_old_next__hv15_480p_cfgdistilled_shift7` |
-| 7 | В анализе 20d суффикс пака добавлялся дважды, таблица сравнения энкодеров вышла пустой | исправлено в `analyze2.py`, таблица в `data/reports/s20d_enc.json` | — |
-| 8 | Сьют 20g: второй повтор NewBie в том же сервере взялся из кэша ComfyUI (0.2 с), сравнение внутри сервера бессмысленно | детерминизм проверен между серверами (20g против 16a) | — |
-| 9 | Число побитово совпавших пар второго круга дважды было указано неверно. Сначала завышено (107: в счёт попали IQ и NewBie), затем занижено (81): `analyze2.py` не сравнивал Next с city96 в сьюте 16c (только версии `gguf` внутри пака) и пропускал задание 16d, где латент сохранён, а упал только декод. Отказы city96/leejet тоже были указаны неверно | независимый пересчёт из сырых выходов (`verify/verify_claims.py`): **91/91**; отказы: city96 и leejet по 7 моделей, Nif00 4, molbal 3 | — |
-| 10 | Диск `/home` заполнился во время загрузок второго круга | Wan 2.2 14B, Qwen-Image и HiDream взяты в Q3_K_M вместо Q4_K_M | — |
-| 11 | Перепроверка всех таблиц скрипты `verify_tables.py`, `verify_quality.py`, `verify_forks.py` нашла, что разные таблицы считались по-разному: тёплый шаг где-то как среднее, где-то как медиана; по раундам где-то медиана, где-то среднее; память где-то в ГиБ, где-то в «тысячах МиБ» | одно правило для всех таблиц (среднее шагов без первого, медиана по заданиям, ГиБ), все ячейки пересобраны из данных, 541 + 97 проверок проходят. Заметно изменилось: у Next на HunyuanVideo 1.5 — 46.9 вместо 36.7 с/шаг, второй шаг дочитывает модель из mmap; медиана это скрывала | — |
-| 12 | Микробенчмарк, строка Q4_K: значения city96 и molbal были переставлены (city96 4.37 мс, molbal 3.90; в отчёте наоборот); city96 Q6_K — 5.91, а не 5.23 мс | исправлено по `data/reports/microbench/*.json` | — |
-| 13 | Строка Z-Image в §3.2 была взята из сьюта 09 (флаги), а не из 04; колонка LTX на HDD в §8.11 подписана «сэмплинг», хотя там полное время задания; «всего» в таблице MiniMax §6.1 означало время сэмплинга | источник и подписи исправлены | — |
-| 14 | Счёт совпадений форков в §6 считался по сьютам качества (01, 03–06, 08, 10), но это не было указано | указано над таблицей | — |
+| 1 | ChrisColeTech failed on import because of torchaudio in the test environment | a separate environment E1chris | `data/runs_archive/` |
+| 2 | LTX: the first attempt failed on `SaveLatent` with an AV latent | latent split; the timings of the first attempt matched the repeat | `data/runs_archive/` |
+| 3 | Three jobs with Qwen3-0.6B text encoders got the same name because of the dot in "0.6B" | renamed, rerun | `data/runs_archive/` |
+| 4 | The microbenchmark at first did not measure city96's numpy path for IQ | added a measurement of the same path that runs during generation | — |
+| 5 | The NVMe suite 15c once started in parallel with the HDD suite 15a (a bug in the chain script) | 15c stopped after a minute, its results deleted; group 15a `city96__z__r0` rerun | `data/runs_archive/15a_overlap/` |
+| 6 | HunyuanVideo 1.5: the lightx2v LoRA was put on the `480p_t2v_cfg_distilled` model with shift 7, frames were overexposed | per the lightx2v model card: base model `480p_t2v`, 4 steps, CFG 1, shift 9; rerun in every pack | `data/runs/16a_models/_old_next__hv15_480p_cfgdistilled_shift7` |
+| 7 | In the 20d analysis the pack suffix was added twice, so the text-encoder comparison table came out empty | fixed in `analyze2.py`; table in `data/reports/s20d_enc.json` | — |
+| 8 | Suite 20g: the second NewBie repeat in the same server came from the ComfyUI cache (0.2 s), so a within-server comparison is meaningless | determinism checked across servers (20g vs 16a) | — |
+| 9 | The number of bitwise-identical pairs in the second round was stated wrongly twice. First too high (107: IQ and NewBie were counted), then too low (81): `analyze2.py` did not compare Next with city96 in suite 16c (only `gguf` versions within a pack) and skipped the 16d job where the latent was saved and only the decode failed. The city96/leejet failure counts were also wrong | independent recount from the raw outputs (`verify/verify_claims.py`): **91/91**; failures: city96 and leejet 7 models each, Nif00 4, molbal 3 | — |
+| 10 | The `/home` disk filled up during the second-round downloads | Wan 2.2 14B, Qwen-Image and HiDream taken as Q3_K_M instead of Q4_K_M | — |
+| 11 | Re-checking every table with `verify_tables.py`, `verify_quality.py`, `verify_forks.py` showed that different tables had been computed differently: the warm step sometimes as a mean, sometimes as a median; across rounds sometimes the median, sometimes the mean; memory sometimes in GiB, sometimes in "thousands of MiB" | one rule for every table (mean of the steps without the first, median over jobs, GiB); every cell rebuilt from the data; 541 + 97 checks pass. What changed noticeably: Next on HunyuanVideo 1.5 — 46.9 instead of 36.7 s/step, the second step pages the model in from mmap; the median hid this | — |
+| 12 | Microbenchmark, Q4_K row: the city96 and molbal values were swapped (city96 4.37 ms, molbal 3.90; the report had them the other way round); city96 Q6_K is 5.91, not 5.23 ms | fixed from `data/reports/microbench/*.json` | — |
+| 13 | The Z-Image row of §3.2 was taken from suite 09 (flags) instead of 04; the LTX column on the HDD in §8.11 was labelled "sampling" although it holds the full job time; "total" in the MiniMax table of §6.1 meant the sampling time | source and labels fixed | — |
+| 14 | The fork identity counts in §6 were computed over the quality suites (01, 03–06, 08, 10), but this was not stated | stated above the table | — |
 
-Подробнее об ограничениях теста — в [методике](METHODOLOGY.md#ограничения-и-ошибки-стенда).
+More on the limitations of the test: [methodology](METHODOLOGY.md#limitations-and-test-bench-errors).
