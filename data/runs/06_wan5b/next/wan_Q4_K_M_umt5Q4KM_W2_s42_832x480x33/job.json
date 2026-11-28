@@ -1,0 +1,153 @@
+{
+  "suite": "06_wan5b",
+  "group": "next",
+  "job": "wan_Q4_K_M_umt5Q4KM_W2_s42_832x480x33",
+  "index_in_group": 4,
+  "workflow": "wan5b_t2v",
+  "params": {
+    "unet": "Wan2.2-TI2V-5B-Q4_K_M.gguf",
+    "te": "umt5-xxl-encoder-Q4_K_M.gguf",
+    "te_loader": "gguf",
+    "prompt": "Ocean waves crash against black volcanic rocks at sunset, slow motion spray, warm orange sky, wide shot.",
+    "prompt_id": "W2",
+    "seed": 42,
+    "width": 832,
+    "height": 480,
+    "frames": 33,
+    "steps": 20,
+    "cfg": 5.0,
+    "quant": "Q4_K_M"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "Wan2.2-TI2V-5B-Q4_K_M.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "umt5-xxl-encoder-Q4_K_M.gguf",
+        "type": "wan"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan2.2_vae.safetensors"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "Ocean waves crash against black volcanic rocks at sunset, slow motion spray, warm orange sky, wide shot.",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "Wan22ImageToVideoLatent",
+      "inputs": {
+        "vae": [
+          "vae",
+          0
+        ],
+        "width": 832,
+        "height": 480,
+        "length": 33,
+        "batch_size": 1
+      }
+    },
+    "msamp": {
+      "class_type": "ModelSamplingSD3",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "shift": 8
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "msamp",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 42,
+        "steps": 20,
+        "cfg": 5.0,
+        "sampler_name": "uni_pc",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "wan_Q4_K_M_umt5Q4KM_W2_s42_832x480x33/img"
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "wan_Q4_K_M_umt5Q4KM_W2_s42_832x480x33/latent"
+      }
+    }
+  },
+  "pack_id": "next",
+  "pack_sha": "29360ec14789022466fae4bfa8af261315d59c66",
+  "pack_repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

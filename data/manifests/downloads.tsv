@@ -1,0 +1,48 @@
+# category	repo	path_in_repo	purpose
+diffusion_models	circlestone-labs/Anima	split_files/diffusion_models/anima-turbo-v1.1.safetensors	Anima turbo v1.1 bf16 reference
+text_encoders	circlestone-labs/Anima	split_files/text_encoders/qwen_3_06b_base.safetensors	Anima TE reference
+vae	circlestone-labs/Anima	split_files/vae/qwen_image_vae.safetensors	Anima VAE
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q8_0.gguf	Anima quant
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q6_K.gguf	Anima quant
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q5_K_M.gguf	Anima quant
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q5_0.gguf	Anima quant
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q4_K_M.gguf	Anima quant
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q4_0.gguf	Anima quant
+diffusion_models	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q3_K_M.gguf	Anima quant
+text_encoders	mradermacher/Qwen3-0.6B-Base-GGUF	Qwen3-0.6B-Base.Q8_0.gguf	Anima TE gguf
+text_encoders	mradermacher/Qwen3-0.6B-Base-GGUF	Qwen3-0.6B-Base.Q4_K_M.gguf	Anima TE gguf
+text_encoders	mradermacher/Qwen3-0.6B-Base-GGUF	Qwen3-0.6B-Base.IQ4_XS.gguf	Anima TE gguf IQ
+diffusion_models	circlestone-labs/Anima	split_files/diffusion_models/anima-base-v1.0.safetensors	Anima base bf16 reference (cfg, 30 steps)
+diffusion_models	Abiray/Anima-base-v1.0-GGUF	anima-base-v1.0-Q8_0.gguf	Anima base quant
+diffusion_models	Abiray/Anima-base-v1.0-GGUF	anima-base-v1.0-Q4_K_M.gguf	Anima base quant
+vae	Comfy-Org/z_image_turbo	split_files/vae/ae.safetensors	Flux/Z-Image VAE
+text_encoders	Comfy-Org/z_image_turbo	split_files/text_encoders/qwen_3_4b.safetensors	Z-Image TE reference bf16
+diffusion_models	Comfy-Org/z_image_turbo	split_files/diffusion_models/z_image_turbo_bf16.safetensors	Z-Image bf16 reference
+diffusion_models	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q8_0.gguf	Z-Image quant
+diffusion_models	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q5_K_M.gguf	Z-Image quant
+diffusion_models	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q4_K_M.gguf	Z-Image quant
+diffusion_models	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q4_0.gguf	Z-Image quant
+diffusion_models	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q3_K_M.gguf	Z-Image quant
+diffusion_models	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q2_K.gguf	Z-Image quant
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-Q8_0.gguf	Z-Image TE gguf
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-Q4_K_M.gguf	Z-Image TE gguf
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-Q4_K_XL.gguf	Z-Image TE gguf UD
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-IQ4_XS.gguf	Z-Image TE gguf IQ
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ3_XXS.gguf	Z-Image TE gguf IQ
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ2_XXS.gguf	Z-Image TE gguf IQ
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ2_M.gguf	Z-Image TE gguf IQ
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ1_S.gguf	Z-Image TE gguf IQ
+text_encoders	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ1_M.gguf	Z-Image TE gguf IQ
+diffusion_models	QuantStack/Wan2.2-TI2V-5B-GGUF	Wan2.2-TI2V-5B-Q8_0.gguf	Wan quant
+diffusion_models	QuantStack/Wan2.2-TI2V-5B-GGUF	Wan2.2-TI2V-5B-Q4_K_M.gguf	Wan quant
+diffusion_models	QuantStack/Wan2.2-TI2V-5B-GGUF	Wan2.2-TI2V-5B-Q3_K_S.gguf	Wan quant
+vae	Comfy-Org/Wan_2.2_ComfyUI_Repackaged	split_files/vae/wan2.2_vae.safetensors	Wan VAE
+text_encoders	city96/umt5-xxl-encoder-gguf	umt5-xxl-encoder-Q8_0.gguf	Wan TE gguf
+text_encoders	city96/umt5-xxl-encoder-gguf	umt5-xxl-encoder-Q4_K_M.gguf	Wan TE gguf
+diffusion_models	Comfy-Org/Wan_2.2_ComfyUI_Repackaged	split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors	Wan fp16 reference
+diffusion_models	city96/FLUX.1-schnell-gguf	flux1-schnell-Q8_0.gguf	Flux quant
+diffusion_models	city96/FLUX.1-schnell-gguf	flux1-schnell-Q4_K_S.gguf	Flux quant
+diffusion_models	city96/FLUX.1-schnell-gguf	flux1-schnell-Q2_K.gguf	Flux quant
+text_encoders	comfyanonymous/flux_text_encoders	clip_l.safetensors	Flux CLIP-L
+text_encoders	city96/t5-v1_1-xxl-encoder-gguf	t5-v1_1-xxl-encoder-Q8_0.gguf	Flux T5 gguf
+text_encoders	city96/t5-v1_1-xxl-encoder-gguf	t5-v1_1-xxl-encoder-Q4_K_M.gguf	Flux T5 gguf

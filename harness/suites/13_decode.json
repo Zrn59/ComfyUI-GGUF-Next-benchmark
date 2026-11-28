@@ -1,0 +1,52 @@
+{
+ "description": "VAE decode of the saved LTX-2.5 stage-1 and MiniMax H3 latents into MP4 with sound, in a ComfyUI process without the diffusion model (the in-workflow decode ran out of 4 GB VRAM). Identical latents are decoded once.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 3600,
+ "evict_cache": false,
+ "groups": [
+  {
+   "id": "decode_h",
+   "pack": "next",
+   "helpers": true
+  }
+ ],
+ "jobs": [
+  {
+   "id": "dec_ltx__city96_next_leejet_molbal",
+   "workflow": "ltx_decode",
+   "timeout": 3600,
+   "params": {
+    "video_latent": "/mnt/nvme-data/gguf-bench/runs/07b_ltx_stage1/next_h__r0/outputs/ltx_Q4_K_M_fox_s42_640x352x97/latent_00001_.latent",
+    "audio_latent": "/mnt/nvme-data/gguf-bench/runs/07b_ltx_stage1/next_h__r0/outputs/ltx_Q4_K_M_fox_s42_640x352x97/save_alatent_00001_.latent",
+    "tile": 256,
+    "overlap": 32,
+    "ttile": 32,
+    "toverlap": 8
+   }
+  },
+  {
+   "id": "dec_ltx__nif00",
+   "workflow": "ltx_decode",
+   "timeout": 3600,
+   "params": {
+    "video_latent": "/mnt/nvme-data/gguf-bench/runs/07c_ltx_stage1_forks/nif00_h/outputs/ltx_Q4_K_M_fox_s42_640x352x97/latent_00001_.latent",
+    "audio_latent": "/mnt/nvme-data/gguf-bench/runs/07c_ltx_stage1_forks/nif00_h/outputs/ltx_Q4_K_M_fox_s42_640x352x97/save_alatent_00001_.latent",
+    "tile": 256,
+    "overlap": 32,
+    "ttile": 32,
+    "toverlap": 8
+   }
+  },
+  {
+   "id": "dec_minimax__next_leejet_molbal_chriscole_calcuis",
+   "workflow": "minimax_decode",
+   "timeout": 3600,
+   "params": {
+    "latent": "/mnt/nvme-data/gguf-bench/condcache/mm_out__next.latent.pt"
+   }
+  }
+ ],
+ "name": "13_decode"
+}

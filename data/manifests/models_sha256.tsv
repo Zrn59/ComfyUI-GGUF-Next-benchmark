@@ -1,0 +1,53 @@
+fba11953276b57edf59d1dc4f1857ac05aa079c56f982b4d7c20298d57d3f7eb	circlestone-labs/Anima	split_files/diffusion_models/anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1.safetensors
+cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba	circlestone-labs/Anima	split_files/text_encoders/qwen_3_06b_base.safetensors	models/text_encoders/qwen_3_06b_base.safetensors
+a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f	circlestone-labs/Anima	split_files/vae/qwen_image_vae.safetensors	models/vae/qwen_image_vae.safetensors
+74d6c9251f34bc4152fda460dd7befaa9cec79946c270a378fee3d33048153bd	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q8_0.gguf	models/diffusion_models/anima-turbo-v1.1-Q8_0.gguf
+0b916b1544542895fcac368fda60c3ff206d2cdb39cb47aba8f7329c3dce6b13	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q6_K.gguf	models/diffusion_models/anima-turbo-v1.1-Q6_K.gguf
+1169ea9a0e9fafde7c8cb6c70c1bf62e3d7512fef0174e47b740acb6ea0d5678	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q5_K_M.gguf	models/diffusion_models/anima-turbo-v1.1-Q5_K_M.gguf
+fccd191beb53d3f0d600612670c00b4eff99d17888baa4c7de8f13f4eb41c94e	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q5_0.gguf	models/diffusion_models/anima-turbo-v1.1-Q5_0.gguf
+709fceeec6b4f0eb155330c83fd2539406e86c01e431407276a1f31095484782	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q4_K_M.gguf	models/diffusion_models/anima-turbo-v1.1-Q4_K_M.gguf
+8e57a293c36788ea646460108e6f9c43d80e608f82f24fe1adf110dd2114c712	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q4_0.gguf	models/diffusion_models/anima-turbo-v1.1-Q4_0.gguf
+69af190a5ac1befeea4afe0d0c87fb38b81c0fa753d22069199cf629e3b4fe03	vanes430/Anima-Turbo-V1.1-GGUF	anima-turbo-v1.1-Q3_K_M.gguf	models/diffusion_models/anima-turbo-v1.1-Q3_K_M.gguf
+4b088f1793f6cba9f0c2f77ab835ef6734f205c2159168698c6e1a51b7df168a	mradermacher/Qwen3-0.6B-Base-GGUF	Qwen3-0.6B-Base.Q8_0.gguf	models/text_encoders/Qwen3-0.6B-Base.Q8_0.gguf
+1c728e4fe4abb28cde33b59cd66396e62b2ef755f53db44cdb54e9655b863782	mradermacher/Qwen3-0.6B-Base-GGUF	Qwen3-0.6B-Base.Q4_K_M.gguf	models/text_encoders/Qwen3-0.6B-Base.Q4_K_M.gguf
+0ac59732046acd63dfe74050e76946f686e1b2580dcf8de01c2a387b3efc5b84	mradermacher/Qwen3-0.6B-Base-GGUF	Qwen3-0.6B-Base.IQ4_XS.gguf	models/text_encoders/Qwen3-0.6B-Base.IQ4_XS.gguf
+bd43b7cffe1ed1153d9c41e7beb2f18cb1273eafbaa3af3edd6a173dc90a006e	circlestone-labs/Anima	split_files/diffusion_models/anima-base-v1.0.safetensors	models/diffusion_models/anima-base-v1.0.safetensors
+462b913268313ea64924d84de0889867fcb24a129d0940e33d4648d4d6286fa9	Abiray/Anima-base-v1.0-GGUF	anima-base-v1.0-Q8_0.gguf	models/diffusion_models/anima-base-v1.0-Q8_0.gguf
+bd56586c0d40bddc52395de1a2cab5dab2344d13012b0a8677fdca5905a4bcdc	Abiray/Anima-base-v1.0-GGUF	anima-base-v1.0-Q4_K_M.gguf	models/diffusion_models/anima-base-v1.0-Q4_K_M.gguf
+afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38	Comfy-Org/z_image_turbo	split_files/vae/ae.safetensors	models/vae/ae.safetensors
+86db8e7f2caca263ab06e2085e06e567b90d65960cdc4cd031eebcb416e0a181	LOCAL:city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	from anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1-IQ3_M-synthetic.gguf
+794caa8c752e7710f2abd3e54699311e135178fdb549be28393e891016a981e5	LOCAL:city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	from anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1-IQ3_XXS-synthetic.gguf
+bd3b7be6af4504d188a61a62b1a7d2e48ae015488fd6bfdd4858ecd823c28fa7	LOCAL:city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	from anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1-IQ4_NL-synthetic.gguf
+7651883a6664905da0170361a6687718860a4657271201c43327a5620d764f2a	LOCAL:city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	from anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1-IQ4_XS-synthetic.gguf
+13b9244aa7c4b59f4b0ac752bb053d4c86b74f1ac95c1946a6e46cc7ce488afc	LOCAL:city96 convert.py + llama.cpp b3962 + city96 lcpp.patch	from anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1-Q2_K-city96tools.gguf
+6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a	Comfy-Org/z_image_turbo	split_files/text_encoders/qwen_3_4b.safetensors	models/text_encoders/qwen_3_4b.safetensors
+68c37dd2c527c6c53c612f15b11e63f16323b7efe2f6732bc7749b1a418032c8	LOCAL:city96 tools/convert.py (no quantization)	from anima-turbo-v1.1.safetensors	models/diffusion_models/anima-turbo-v1.1-BF16-city96convert.gguf
+2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6	Comfy-Org/z_image_turbo	split_files/diffusion_models/z_image_turbo_bf16.safetensors	models/diffusion_models/z_image_turbo_bf16.safetensors
+f163d60b0eb427469510b8226243d196574a18139a2e40c017409cfbda95ecfe	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q8_0.gguf	models/diffusion_models/z-image-turbo-Q8_0.gguf
+53b6f401c922192403e362e342d84e80b39703a4debd93a45191b4dcee9a1bff	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q5_K_M.gguf	models/diffusion_models/z-image-turbo-Q5_K_M.gguf
+4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q4_K_M.gguf	models/diffusion_models/z-image-turbo-Q4_K_M.gguf
+3da2a7650cbe4d18857c41ec3c6742c6dfd690c55d47a8b7ab0f01293740eb66	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q4_0.gguf	models/diffusion_models/z-image-turbo-Q4_0.gguf
+398853e879a1323759ccdf277790d7892680975f929f43f6d2fc852d3d8ab2ab	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q3_K_M.gguf	models/diffusion_models/z-image-turbo-Q3_K_M.gguf
+84e9fc7512a783b07b86fa7f096ed0a27d33b1649e3da352bf5303775e6571b3	unsloth/Z-Image-Turbo-GGUF	z-image-turbo-Q2_K.gguf	models/diffusion_models/z-image-turbo-Q2_K.gguf
+eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d	unsloth/Qwen3-4B-GGUF	Qwen3-4B-Q8_0.gguf	models/text_encoders/Qwen3-4B-Q8_0.gguf
+f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a	unsloth/Qwen3-4B-GGUF	Qwen3-4B-Q4_K_M.gguf	models/text_encoders/Qwen3-4B-Q4_K_M.gguf
+f6e3fb6c2cdc869d16e66c719e94f2c02095d195967230e759a2d77fe814c71f	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-Q4_K_XL.gguf	models/text_encoders/Qwen3-4B-UD-Q4_K_XL.gguf
+82aa8394fd5b43eea0c287c88ae932b22f90e192e1288cff94bc39e2d5a97c01	unsloth/Qwen3-4B-GGUF	Qwen3-4B-IQ4_XS.gguf	models/text_encoders/Qwen3-4B-IQ4_XS.gguf
+f288d0748fca57526304df6e4648b126f7e900ef48b4adbea4ac553063593306	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ3_XXS.gguf	models/text_encoders/Qwen3-4B-UD-IQ3_XXS.gguf
+2c41173a2bcd7a5c1f53524cb0efef1f5ee647523d8c1988be71a943d9a70e5c	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ2_XXS.gguf	models/text_encoders/Qwen3-4B-UD-IQ2_XXS.gguf
+c9ae27462f4edf0fdce39d41f6c129be7907d1c4ebe26c1298b30bc1bbac6c9f	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ2_M.gguf	models/text_encoders/Qwen3-4B-UD-IQ2_M.gguf
+bdc1138cb754d50dd4cc226597d307dd1f011710a8ddf8c68bb25e7fd215e470	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ1_S.gguf	models/text_encoders/Qwen3-4B-UD-IQ1_S.gguf
+be85300f9bee244206991b46631eb937ff46917a241ad5e396fcb8beee4fc55b	unsloth/Qwen3-4B-GGUF	Qwen3-4B-UD-IQ1_M.gguf	models/text_encoders/Qwen3-4B-UD-IQ1_M.gguf
+57bece983817ab2f957546683bb670f13be7d99022d45674840cd999a050ea8f	QuantStack/Wan2.2-TI2V-5B-GGUF	Wan2.2-TI2V-5B-Q8_0.gguf	models/diffusion_models/Wan2.2-TI2V-5B-Q8_0.gguf
+95b19697b7f98e65b0a543640e9ca7b4dfec32e2a6e3731e8e10708be52655e2	QuantStack/Wan2.2-TI2V-5B-GGUF	Wan2.2-TI2V-5B-Q4_K_M.gguf	models/diffusion_models/Wan2.2-TI2V-5B-Q4_K_M.gguf
+2cc11c77652b47de2c5e47a3631fa09963404772879fdc006903abf6b2460e21	QuantStack/Wan2.2-TI2V-5B-GGUF	Wan2.2-TI2V-5B-Q3_K_S.gguf	models/diffusion_models/Wan2.2-TI2V-5B-Q3_K_S.gguf
+e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156	Comfy-Org/Wan_2.2_ComfyUI_Repackaged	split_files/vae/wan2.2_vae.safetensors	models/vae/wan2.2_vae.safetensors
+2521d4de0bf9e1cc6549866463ceae85e4ec3239bc6063f7488810be39033bbc	city96/umt5-xxl-encoder-gguf	umt5-xxl-encoder-Q8_0.gguf	models/text_encoders/umt5-xxl-encoder-Q8_0.gguf
+17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40	city96/umt5-xxl-encoder-gguf	umt5-xxl-encoder-Q4_K_M.gguf	models/text_encoders/umt5-xxl-encoder-Q4_K_M.gguf
+456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e	Comfy-Org/Wan_2.2_ComfyUI_Repackaged	split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors	models/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+f6694941193b10148dbf1f0f498d4ccd3e9875c127fc53946213b68580c66f10	city96/FLUX.1-schnell-gguf	flux1-schnell-Q8_0.gguf	models/diffusion_models/flux1-schnell-Q8_0.gguf
+4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973	city96/FLUX.1-schnell-gguf	flux1-schnell-Q4_K_S.gguf	models/diffusion_models/flux1-schnell-Q4_K_S.gguf
+a385011cab7487d5a04785446e59b405ffb642f0de867b4c8f3a7a0a077599b0	city96/FLUX.1-schnell-gguf	flux1-schnell-Q2_K.gguf	models/diffusion_models/flux1-schnell-Q2_K.gguf
+660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd	comfyanonymous/flux_text_encoders	clip_l.safetensors	models/text_encoders/clip_l.safetensors
+9ec60f6028534b7fe5af439fcb535d75a68592a9ca3fcdeb175ef89e3ee99825	city96/t5-v1_1-xxl-encoder-gguf	t5-v1_1-xxl-encoder-Q8_0.gguf	models/text_encoders/t5-v1_1-xxl-encoder-Q8_0.gguf
+6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4	city96/t5-v1_1-xxl-encoder-gguf	t5-v1_1-xxl-encoder-Q4_K_M.gguf	models/text_encoders/t5-v1_1-xxl-encoder-Q4_K_M.gguf

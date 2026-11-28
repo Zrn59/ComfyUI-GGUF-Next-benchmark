@@ -1,0 +1,43 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "clip",
+    "node_type": "CLIPLoaderGGUF",
+    "exception_type": "ValueError",
+    "exception_message": "Unexpected text model architecture type in GGUF file: 'mistral3'\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet__h/custom_nodes/ComfyUI-GGUF/nodes.py\", line 251, in load_clip\n    return (self.load_patcher([clip_path], clip_type, self.load_data([clip_path])),)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet__h/custom_nodes/ComfyUI-GGUF/nodes.py\", line 227, in load_data\n    sd = gguf_clip_loader(p)\n         ^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet__h/custom_nodes/ComfyUI-GGUF/loader.py\", line 559, in gguf_clip_loader\n    sd, extra = gguf_sd_loader(path, is_text_model=True)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet__h/custom_nodes/ComfyUI-GGUF/loader.py\", line 109, in gguf_sd_loader\n    raise ValueError(f\"Unexpected text model architecture type in GGUF file: {arch_str!r}\")\n"
+  ],
+  "prompt_id": "aa47c496-c144-416b-9633-99c4f9c68397",
+  "t_submit": 1795767935.1315694,
+  "t_exec_start": 1795767935.245368,
+  "t_end": 1795767943.2960453,
+  "wall_s": 8.164475917816162,
+  "cached_nodes": [],
+  "node_s": {
+    "clip": 8.050470113754272
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 174.0,
+    "rss_anon_peak_mib": 8192.30078125,
+    "rss_file_peak_mib": 98.99609375,
+    "vm_swap_peak_mib": 60.22265625,
+    "sys_avail_min_mib": 3890.74609375,
+    "sys_swap_used_max_mib": 8336.93359375,
+    "swap_in_pages": 2428,
+    "swap_out_pages": 0,
+    "major_faults": 3585,
+    "temp_max": 55.94,
+    "sm_clock_mean": 210.0,
+    "samples": 33
+  }
+}

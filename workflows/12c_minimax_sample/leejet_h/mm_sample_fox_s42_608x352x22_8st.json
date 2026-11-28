@@ -1,0 +1,94 @@
+{
+ "unet": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned-Q4_K.gguf"
+  }
+ },
+ "cond": {
+  "class_type": "BenchLoadConditioning",
+  "inputs": {
+   "name": "mm_fox__next__novram"
+  }
+ },
+ "lat": {
+  "class_type": "BenchMiniMaxEmptyLatent",
+  "inputs": {
+   "width": 608,
+   "height": 352,
+   "length": 22
+  }
+ },
+ "guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "conditioning": [
+    "cond",
+    0
+   ]
+  }
+ },
+ "sched": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 8,
+   "denoise": 1.0
+  }
+ },
+ "ksel": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  }
+ },
+ "sampler": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "ksel",
+    0
+   ],
+   "sigmas": [
+    "sched",
+    0
+   ],
+   "latent_image": [
+    "lat",
+    0
+   ]
+  }
+ },
+ "save_lat": {
+  "class_type": "BenchSaveLatentAny",
+  "inputs": {
+   "samples": [
+    "sampler",
+    0
+   ],
+   "name": "mm_out__leejet"
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "pack": "nif00",
+ "sha": "b6a9358c40e0f36febd6b1b06ec3d1cd0fa82ce7",
+ "compile": false,
+ "torch": "2.12.1+cu132",
+ "gguf": null,
+ "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "results": [
+  {
+   "qtype": "IQ1_M",
+   "file": "Qwen3-4B-UD-IQ1_M.gguf",
+   "tensor": "blk.2.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 11.775607010349631,
+   "ms_fp32": 13.11921700835228,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ1_S",
+   "file": "Qwen3-4B-UD-IQ1_S.gguf",
+   "tensor": "blk.0.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 11.138356989249587,
+   "ms_fp32": 12.449226982425898,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ2_S",
+   "file": "Qwen3-4B-UD-IQ2_M.gguf",
+   "tensor": "blk.2.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 13.776480976957828,
+   "ms_fp32": 14.650276047177613,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ2_XS",
+   "file": "Qwen3-4B-UD-IQ2_M.gguf",
+   "tensor": "blk.7.attn_k.weight",
+   "shape": [
+    1024,
+    2560
+   ],
+   "numel": 2621440,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 1.740636012982577,
+   "ms_fp32": 1.8923119641840458,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ2_XXS",
+   "file": "Qwen3-4B-UD-IQ2_XXS.gguf",
+   "tensor": "blk.0.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 15.225791954435408,
+   "ms_fp32": 16.68417704058811,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ3_S",
+   "file": "anima-turbo-v1.1-IQ3_M-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 6.727472995407879,
+   "ms_fp32": 33.96624099696055,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ3_XXS",
+   "file": "anima-turbo-v1.1-IQ3_XXS-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 7.151136000175029,
+   "ms_fp32": 27.564645977690816,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ4_NL",
+   "file": "anima-turbo-v1.1-IQ4_NL-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 5.4644590127281845,
+   "ms_fp32": 5.606951017398387,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ4_XS",
+   "file": "anima-turbo-v1.1-IQ4_XS-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 6.302041991148144,
+   "ms_fp32": 6.358786020427942,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q2_K",
+   "file": "anima-turbo-v1.1-Q2_K-city96tools.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 3.811562026385218,
+   "ms_fp32": 4.15365700609982,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q3_K",
+   "file": "anima-turbo-v1.1-Q3_K_M.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 5.707594013074413,
+   "ms_fp32": 5.8122775226365775,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q4_0",
+   "file": "anima-turbo-v1.1-Q4_0.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 3.0071859946474433,
+   "ms_fp32": 3.1698189850430936,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q4_1",
+   "file": "anima-turbo-v1.1-Q4_0.gguf",
+   "tensor": "blocks.0.mlp.layer2.weight",
+   "shape": [
+    2048,
+    8192
+   ],
+   "numel": 16777216,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 1.6097509942483157,
+   "ms_fp32": 2.078776014968753,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q4_K",
+   "file": "flux1-schnell-Q4_K_S.gguf",
+   "tensor": "double_blocks.0.img_mlp.0.weight",
+   "shape": [
+    12288,
+    3072
+   ],
+   "numel": 37748736,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 4.44868701742962,
+   "ms_fp32": 4.79485301184468,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q5_0",
+   "file": "anima-turbo-v1.1-Q5_0.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 7.808852504240349,
+   "ms_fp32": 8.002786489669234,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q5_1",
+   "file": "anima-turbo-v1.1-Q5_0.gguf",
+   "tensor": "blocks.0.mlp.layer2.weight",
+   "shape": [
+    2048,
+    8192
+   ],
+   "numel": 16777216,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 4.103668994503096,
+   "ms_fp32": 4.579376458423212,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q5_K",
+   "file": "anima-turbo-v1.1-Q5_K_M.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 5.273048009257764,
+   "ms_fp32": 6.043862988008186,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q6_K",
+   "file": "anima-turbo-v1.1-Q6_K.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 5.228235968388617,
+   "ms_fp32": 5.376865505240858,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q8_0",
+   "file": "anima-turbo-v1.1-Q8_0.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 1.067186996806413,
+   "ms_fp32": 1.4058609958738089,
+   "path": "torch"
+  }
+ ]
+}

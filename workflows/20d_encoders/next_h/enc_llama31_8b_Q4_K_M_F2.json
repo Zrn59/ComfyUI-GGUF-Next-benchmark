@@ -1,0 +1,29 @@
+{
+ "clip": {
+  "class_type": "CLIPLoaderGGUF",
+  "inputs": {
+   "clip_name": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+   "type": "hidream"
+  }
+ },
+ "pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "save_cond": {
+  "class_type": "BenchSaveConditioning",
+  "inputs": {
+   "conditioning": [
+    "pos",
+    0
+   ],
+   "name": "enc_llama31_8b_Q4_K_M_F2__next"
+  }
+ }
+}

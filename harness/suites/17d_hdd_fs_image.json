@@ -1,0 +1,132 @@
+{
+ "description": "15a jobs on the HDD with next_fs = Next + 'copy to RAM when comfy.storage.fast_storage(path) is False' (local branch bench-fast-storage, 46811d6), 2 rounds like 15a; plus the FLUX Q8_0 jobs from the NVMe as a no-regression control (btrfs NVMe: fast_storage is None, next_fs must behave like next).",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 2,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "next_fs__z",
+   "pack": "next_fs"
+  },
+  {
+   "id": "next_fs__flux",
+   "pack": "next_fs"
+  },
+  {
+   "id": "next_fs__flux_nvme",
+   "pack": "next_fs"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "z_Q8_0_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "hdd/z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "next_fs__z"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "hdd/z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "next_fs__z"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "hdd/flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "next_fs__flux"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F2_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "hdd/flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "next_fs__flux"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F1_s42_1024__nvme",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "next_fs__flux_nvme"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F2_s42_1024__nvme",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "next_fs__flux_nvme"
+   ]
+  }
+ ],
+ "name": "17d_hdd_fs_image"
+}

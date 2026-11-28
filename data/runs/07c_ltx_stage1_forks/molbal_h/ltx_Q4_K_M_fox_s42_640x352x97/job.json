@@ -1,0 +1,251 @@
+{
+  "suite": "07c_ltx_stage1_forks",
+  "group": "molbal_h",
+  "job": "ltx_Q4_K_M_fox_s42_640x352x97",
+  "index_in_group": 0,
+  "workflow": "ltx25_stage1",
+  "params": {
+    "unet": "LTX-2.5-Distilled-Q4_K_M.gguf",
+    "cond_name": "ltx_fox",
+    "width": 640,
+    "height": 352,
+    "frames": 97,
+    "seed": 42,
+    "quant": "Q4_K_M"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "LTX-2.5-Distilled-Q4_K_M.gguf"
+      }
+    },
+    "cpos": {
+      "class_type": "BenchLoadConditioning",
+      "inputs": {
+        "name": "ltx_fox_pos"
+      }
+    },
+    "cneg": {
+      "class_type": "BenchLoadConditioning",
+      "inputs": {
+        "name": "ltx_fox_neg"
+      }
+    },
+    "cond": {
+      "class_type": "LTXVConditioning",
+      "inputs": {
+        "positive": [
+          "cpos",
+          0
+        ],
+        "negative": [
+          "cneg",
+          0
+        ],
+        "frame_rate": 24
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+      }
+    },
+    "avae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+      }
+    },
+    "vlat": {
+      "class_type": "EmptyLTXVLatentVideo",
+      "inputs": {
+        "width": 640,
+        "height": 352,
+        "length": 97,
+        "batch_size": 1
+      }
+    },
+    "alat": {
+      "class_type": "LTXVEmptyLatentAudio",
+      "inputs": {
+        "frames_number": 97,
+        "frame_rate": 24,
+        "batch_size": 1,
+        "audio_vae": [
+          "avae",
+          0
+        ]
+      }
+    },
+    "av": {
+      "class_type": "LTXVConcatAVLatent",
+      "inputs": {
+        "video_latent": [
+          "vlat",
+          0
+        ],
+        "audio_latent": [
+          "alat",
+          0
+        ]
+      }
+    },
+    "guider": {
+      "class_type": "LTXVDualCFGGuider",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "positive": [
+          "cond",
+          0
+        ],
+        "negative": [
+          "cond",
+          1
+        ],
+        "video_cfg": 1.0,
+        "audio_cfg": 1.0
+      }
+    },
+    "ksel": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "euler_ancestral"
+      }
+    },
+    "noise": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 42
+      }
+    },
+    "sigmas": {
+      "class_type": "ManualSigmas",
+      "inputs": {
+        "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+      }
+    },
+    "sampler": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "noise",
+          0
+        ],
+        "guider": [
+          "guider",
+          0
+        ],
+        "sampler": [
+          "ksel",
+          0
+        ],
+        "sigmas": [
+          "sigmas",
+          0
+        ],
+        "latent_image": [
+          "av",
+          0
+        ]
+      }
+    },
+    "sep": {
+      "class_type": "LTXVSeparateAVLatent",
+      "inputs": {
+        "av_latent": [
+          "sampler",
+          0
+        ]
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sep",
+          0
+        ],
+        "filename_prefix": "ltx_Q4_K_M_fox_s42_640x352x97/latent"
+      }
+    },
+    "save_alatent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sep",
+          1
+        ],
+        "filename_prefix": "ltx_Q4_K_M_fox_s42_640x352x97/save_alatent"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecodeTiled",
+      "inputs": {
+        "samples": [
+          "sep",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ],
+        "tile_size": 512,
+        "overlap": 64,
+        "temporal_size": 64,
+        "temporal_overlap": 16
+      }
+    },
+    "adecode": {
+      "class_type": "LTXVAudioVAEDecode",
+      "inputs": {
+        "samples": [
+          "sep",
+          1
+        ],
+        "audio_vae": [
+          "avae",
+          0
+        ]
+      }
+    },
+    "video": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "audio": [
+          "adecode",
+          0
+        ],
+        "fps": 24
+      }
+    },
+    "save_video": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "video",
+          0
+        ],
+        "filename_prefix": "ltx_Q4_K_M_fox_s42_640x352x97/save_video",
+        "format": "auto",
+        "codec": "auto"
+      }
+    }
+  },
+  "pack_id": "molbal",
+  "pack_sha": "3ae2b682c5fdb77609171ceb66cc93f18b976ba1",
+  "pack_repo": "https://github.com/molbal/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": true
+}

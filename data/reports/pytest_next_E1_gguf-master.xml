@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="22" time="44.305" timestamp="2026-11-27T08:29:29.787597+05:00" hostname="tuxedo-os"><testcase classname="tests.test_dequant" name="test_all_reference_types" time="0.266" /><testcase classname="tests.test_dequant" name="test_q8_k" time="0.001" /><testcase classname="tests.test_dequant" name="test_q1_0" time="0.001" /><testcase classname="tests.test_dequant" name="test_low_precision_output" time="0.039" /><testcase classname="tests.test_dequant" name="test_compile_path" time="21.665"><failure message="AssertionError: {&lt;GGMLQuantizationType.F8_E4M3: 43&gt;}&#10;assert not {&lt;GGMLQuantizationType.F8_E4M3: 43&gt;}&#10; +  where {&lt;GGMLQuantizationType.F8_E4M3: 43&gt;} = dequant._compile_failed">def test_compile_path():
+        # torch.compile must reproduce the eager result for every type and output dtype:
+        # bit for bit in fp32, and within rounding in fp16/bf16 (inductor keeps fp32 intermediates,
+        # so for d*q - m types it is slightly *more* precise than eager)
+        if os.environ.get("GGUF_TEST_COMPILE", "0") != "1":
+            if "pytest" in sys.modules:
+                sys.modules["pytest"].skip("set GGUF_TEST_COMPILE=1")
+            return
+        torch._dynamo.reset()
+        rng = np.random.default_rng(SEED)
+        try:
+            for qtype in dequant.dequantize_functions:
+                block_size, _ = gguf.GGML_QUANT_SIZES[qtype]
+                for n_blocks in (N_BLOCKS, 64): # two sizes exercise the dynamic block count
+                    raw, _, _ = random_blocks(qtype, n_blocks, rng)
+                    data = torch.from_numpy(raw).to(DEVICE)
+                    shape = (n_blocks * block_size,)
+                    dequant.set_compile_dequant(False)
+                    exact = dequant.dequantize(data, qtype, shape, dtype=torch.float32)
+                    for dt in (torch.float32, None, torch.float16, torch.bfloat16):
+                        dequant.set_compile_dequant(False)
+                        ref = dequant.dequantize(data, qtype, shape, dtype=dt)
+                        dequant.set_compile_dequant(True)
+                        dequant.dequantize(data, qtype, shape, dtype=dt) # first call per device runs eager
+                        out = dequant.dequantize(data, qtype, shape, dtype=dt)
+                        assert out.dtype == ref.dtype, (qtype.name, dt)
+                        # random fp16 scale bytes can overflow; compare finite values only
+                        keep = torch.isfinite(ref) &amp; torch.isfinite(out) &amp; torch.isfinite(exact)
+                        o, r, x = out[keep].float(), ref[keep].float(), exact[keep]
+                        if dt == torch.float32 or ref.dtype == torch.float32:
+                            assert torch.equal(o, r), (qtype.name, n_blocks, dt)
+                        else:
+                            eps = torch.finfo(ref.dtype).eps
+                            bound = torch.maximum((r - x).abs(), eps * x.abs()) * 2 + 1e-7
+                            bad = (o - x).abs() &gt; bound
+                            assert not bad.any(), (qtype.name, n_blocks, dt, int(bad.sum()))
+        finally:
+            dequant.set_compile_dequant(False)
+&gt;       assert not dequant._compile_failed, dequant._compile_failed
+E       AssertionError: {&lt;GGMLQuantizationType.F8_E4M3: 43&gt;}
+E       assert not {&lt;GGMLQuantizationType.F8_E4M3: 43&gt;}
+E        +  where {&lt;GGMLQuantizationType.F8_E4M3: 43&gt;} = dequant._compile_failed
+
+tests/test_dequant.py:148: AssertionError</failure></testcase><testcase classname="tests.test_loader" name="test_llama_like_keys_and_qk_permute[llama-True]" time="5.102" /><testcase classname="tests.test_loader" name="test_llama_like_keys_and_qk_permute[mistral3-True]" time="0.003" /><testcase classname="tests.test_loader" name="test_llama_like_keys_and_qk_permute[qwen2-False]" time="0.003" /><testcase classname="tests.test_loader" name="test_llama_like_keys_and_qk_permute[qwen3-False]" time="0.003" /><testcase classname="tests.test_loader" name="test_gemma2_norms_and_keys" time="0.002" /><testcase classname="tests.test_loader" name="test_comfy_layout_text_passthrough" time="0.002" /><testcase classname="tests.test_loader" name="test_unet_loader_arch_handling" time="0.001" /><testcase classname="tests.test_loader" name="test_tensor_kinds" time="0.002" /><testcase classname="tests.test_loader" name="test_strip_quant_suffix" time="0.000" /><testcase classname="tests.test_loader" name="test_find_mmproj" time="0.002" /><testcase classname="tests.test_loader" name="test_convert_fingerprints" time="0.004" /><testcase classname="tests.test_loader" name="test_release_mmap_policy" time="0.000" /><testcase classname="tests.test_ops" name="test_copy_into_plain_parameter" time="0.001" /><testcase classname="tests.test_ops" name="test_embedding_row_gather" time="0.042" /><testcase classname="tests.test_ops" name="test_embedding_host_table" time="0.138" /><testcase classname="tests.test_ops" name="test_linear_and_conv_layers" time="0.006" /><testcase classname="tests.test_ops" name="test_torch_compile_model" time="11.353" /></testsuite></testsuites>

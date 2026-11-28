@@ -1,0 +1,71 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "save_latent",
+    "node_type": "SaveLatent",
+    "exception_type": "AttributeError",
+    "exception_message": "'NestedTensor' object has no attribute 'contiguous'\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/nodes.py\", line 558, in save\n    output[\"latent_tensor\"] = samples[\"samples\"].contiguous()\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  ],
+  "prompt_id": "3db26099-c001-47c3-be25-78ca0fcac685",
+  "t_submit": 1795673539.2651408,
+  "t_exec_start": 1795673539.2714312,
+  "t_end": 1795673668.9302452,
+  "wall_s": 129.66510438919067,
+  "cached_nodes": [],
+  "node_s": {
+    "sigmas": 0.0012366771697998047,
+    "ksel": 0.0009400844573974609,
+    "noise": 0.0007073879241943359,
+    "avae": 0.3704962730407715,
+    "alat": 0.0008096694946289062,
+    "vlat": 0.001672506332397461,
+    "av": 0.0010225772857666016,
+    "cneg": 0.007577180862426758,
+    "cpos": 0.006002187728881836,
+    "cond": 0.0008721351623535156,
+    "unet": 0.812474250793457,
+    "guider": 0.0011990070343017578,
+    "sampler": 128.44769430160522,
+    "save_latent": 0.0003879070281982422
+  },
+  "sampler": {
+    "n_progress": 8,
+    "max": 8,
+    "first_step_s": 21.43291425704956,
+    "steps_s": [
+      21.43291425704956,
+      20.25060200691223,
+      13.933674335479736,
+      14.532405376434326,
+      14.577308654785156,
+      14.026388883590698,
+      15.025663614273071,
+      14.51224160194397
+    ],
+    "steady_mean_s": 15.265469210488456,
+    "steady_median_s": 14.532405376434326,
+    "sampling_s": 128.29119873046875
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 3676.0,
+    "rss_anon_peak_mib": 1954.83203125,
+    "rss_file_peak_mib": 11738.359375,
+    "vm_swap_peak_mib": 1901.55859375,
+    "sys_avail_min_mib": 10498.71484375,
+    "sys_swap_used_max_mib": 9237.38671875,
+    "swap_in_pages": 98614,
+    "swap_out_pages": 23974,
+    "major_faults": 193241,
+    "temp_max": 78.88,
+    "sm_clock_mean": 1903.162162162162,
+    "samples": 518
+  }
+}

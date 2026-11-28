@@ -1,0 +1,50 @@
+{
+ "description": "Encodes the LTX-2.5 prompt with the GGUF Gemma 4 12B in every pack that can (compat), keeps GGUF-Next's conditioning for 07b. --novram: the 12B encoder does not fit 4 GB VRAM.",
+ "env": "E1",
+ "comfy_args": [
+  "--novram"
+ ],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96_h",
+   "pack": "city96",
+   "helpers": true
+  },
+  {
+   "id": "leejet_h",
+   "pack": "leejet",
+   "helpers": true
+  },
+  {
+   "id": "molbal_h",
+   "pack": "molbal",
+   "helpers": true
+  },
+  {
+   "id": "nif00_h",
+   "pack": "nif00",
+   "helpers": true
+  },
+  {
+   "id": "next_h",
+   "pack": "next",
+   "helpers": true
+  }
+ ],
+ "jobs": [
+  {
+   "id": "ltx_encode_fox",
+   "workflow": "ltx_encode",
+   "timeout": 7200,
+   "params": {
+    "te": "gemma4-12b-with-proj-ltx-2.5-Q5_K_M.gguf",
+    "prompt": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot. Snow crunches under its paws, a soft wind moves through the pines.",
+    "prompt_id": "FOX",
+    "cond_name": "ltx_fox"
+   }
+  }
+ ],
+ "name": "07a_ltx_encode"
+}

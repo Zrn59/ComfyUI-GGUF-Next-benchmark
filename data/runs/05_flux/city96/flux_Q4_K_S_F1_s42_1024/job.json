@@ -1,0 +1,135 @@
+{
+  "suite": "05_flux",
+  "group": "city96",
+  "job": "flux_Q4_K_S_F1_s42_1024",
+  "index_in_group": 3,
+  "workflow": "flux_schnell_t2i",
+  "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "flux1-schnell-Q4_K_S.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "DualCLIPLoaderGGUF",
+      "inputs": {
+        "clip_name1": "clip_l.safetensors",
+        "clip_name2": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+        "type": "flux"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 42,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "flux_Q4_K_S_F1_s42_1024/img"
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "flux_Q4_K_S_F1_s42_1024/latent"
+      }
+    }
+  },
+  "pack_id": "city96",
+  "pack_sha": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+  "pack_repo": "https://github.com/city96/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

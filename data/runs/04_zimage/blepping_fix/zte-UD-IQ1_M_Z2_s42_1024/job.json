@@ -1,0 +1,147 @@
+{
+  "suite": "04_zimage",
+  "group": "blepping_fix",
+  "job": "zte-UD-IQ1_M_Z2_s42_1024",
+  "index_in_group": 21,
+  "workflow": "zimage_t2i",
+  "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ1_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ1_M"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "z-image-turbo-Q4_K_M.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "Qwen3-4B-UD-IQ1_M.gguf",
+        "type": "lumina2"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "ConditioningZeroOut",
+      "inputs": {
+        "conditioning": [
+          "pos",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "msamp": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "shift": 3
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "msamp",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 42,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "zte-UD-IQ1_M_Z2_s42_1024/img"
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "zte-UD-IQ1_M_Z2_s42_1024/latent"
+      }
+    }
+  },
+  "pack_id": "blepping_fix",
+  "pack_sha": "8b5182df43eb7ab29a4e4007f53f14abb33f599c",
+  "pack_repo": "https://github.com/blepping/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

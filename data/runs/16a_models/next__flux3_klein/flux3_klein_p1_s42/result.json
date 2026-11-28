@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "prompt_id": "4aafac43-9b5d-43b9-84f8-43b7f2c105b4",
+  "t_submit": 1795770334.7037232,
+  "t_exec_start": 1795770334.705975,
+  "t_end": 1795770415.4648712,
+  "wall_s": 80.76114797592163,
+  "cached_nodes": [],
+  "node_s": {
+    "latent": 0.0017986297607421875,
+    "unet": 0.20061993598937988,
+    "vae": 0.06072807312011719,
+    "clip": 8.04758596420288,
+    "neg": 4.835452318191528,
+    "pos": 1.2272789478302002,
+    "sampler": 64.12477040290833,
+    "save_latent": 0.0018208026885986328,
+    "decode": 2.0949113368988037,
+    "save_image": 0.16218233108520508
+  },
+  "sampler": {
+    "n_progress": 16,
+    "max": 16,
+    "first_step_s": 6.740548610687256,
+    "steps_s": [
+      6.740548610687256,
+      3.7773778438568115,
+      3.7907066345214844,
+      3.7956457138061523,
+      3.801208257675171,
+      3.8050429821014404,
+      3.8116443157196045,
+      3.828735828399658,
+      3.8374152183532715,
+      3.833528518676758,
+      3.836444139480591,
+      3.8376457691192627,
+      3.8423831462860107,
+      3.8430566787719727,
+      3.8458900451660156,
+      3.847569465637207
+    ],
+    "steady_mean_s": 3.822286303838094,
+    "steady_median_s": 3.833528518676758,
+    "sampling_s": 64.07484316825867
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "flux3_klein_p1_s42",
+      "type": "output"
+    },
+    {
+      "node": "save_image",
+      "kind": "images",
+      "filename": "img_00001_.png",
+      "subfolder": "flux3_klein_p1_s42",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "flux3_klein_p1_s42/img_00001_.png",
+      "bytes": 1786354,
+      "sha256": "f2cb7c999430566a6efeb0ee488e0aca9766409478e97e8c364b9e7866dcc469"
+    },
+    {
+      "path": "flux3_klein_p1_s42/latent_00001_.latent",
+      "bytes": 2099024,
+      "sha256": "f311f8ba6ac10825e3d25672b059a13469b5d01fea3f556303a8726eba1b7631"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3078.0,
+    "rss_anon_peak_mib": 8854.67578125,
+    "rss_file_peak_mib": 3561.74609375,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 3259.03125,
+    "sys_swap_used_max_mib": 8326.1796875,
+    "swap_in_pages": 2349,
+    "swap_out_pages": 6282,
+    "major_faults": 5683,
+    "temp_max": 78.28,
+    "sm_clock_mean": 1813.1300309597523,
+    "samples": 323
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "prompt_id": "a8d3f67b-2e55-47f0-9974-3eac9b1786a0",
+  "t_submit": 1795768073.1346657,
+  "t_exec_start": 1795768073.1359825,
+  "t_end": 1795768074.3282163,
+  "wall_s": 1.1935505867004395,
+  "cached_nodes": [
+    "clip"
+  ],
+  "node_s": {
+    "pos": 1.1905732154846191,
+    "save_cond": 0.001390218734741211
+  },
+  "outputs": [],
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 1070.0,
+    "rss_anon_peak_mib": 6441.34375,
+    "rss_file_peak_mib": 172.5703125,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 5769.1875,
+    "sys_swap_used_max_mib": 8302.2265625,
+    "swap_in_pages": 1,
+    "swap_out_pages": 0,
+    "major_faults": 13,
+    "temp_max": 62.25,
+    "sm_clock_mean": 1980.0,
+    "samples": 5
+  }
+}

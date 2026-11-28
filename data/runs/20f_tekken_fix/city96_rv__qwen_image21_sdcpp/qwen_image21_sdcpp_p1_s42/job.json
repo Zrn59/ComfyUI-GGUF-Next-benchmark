@@ -1,0 +1,161 @@
+{
+  "suite": "20f_tekken_fix",
+  "group": "city96_rv__qwen_image21_sdcpp",
+  "job": "qwen_image21_sdcpp_p1_s42",
+  "index_in_group": 0,
+  "workflow": "gen",
+  "params": {
+    "unet": "qwen_image_2.1-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+      "kind": "single",
+      "names": [
+        "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+      ],
+      "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+      "class": "EmptyLatentImage",
+      "width": 1024,
+      "height": 1024
+    },
+    "sampling": {
+      "mode": "ksampler",
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "Underground techno event poster: black background, a two-line headline in heavy white grotesque capitals where the first line reads \"QWEN IMAGE\" and the second line reads \"2.1 TURBO\", both lines the same very large size and each spanning the full poster width edge to edge, stacked tightly one above the other in the upper half, the decimal point in \"2.1\" rendered as a clearly visible full-size square dot, a scattered pile of overlapping black-and-white halftone portrait photos showing a mixed cast of different people, an elderly man, a young woman, a child and a bearded man among them, arranged in two loose rows across the lower half, every face is razor sharp and crisply in focus with fine detailed halftone dots, high micro-contrast, thin white grid lines, small fluorescent orange accent shapes, two-colour risograph print texture, square 1:1 poster format, both headline lines equally prominent, spelling exactly correct letter by letter, no other readable words, no watermark",
+    "seed": 42,
+    "template": "image_qwen_image_2_1_t2i",
+    "model": "qwen_image21_sdcpp"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "qwen_image_2.1-Q4_0.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf",
+        "type": "qwen_image"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    "enc": {
+      "class_type": "TextEncodeQwenImage21",
+      "inputs": {
+        "clip": [
+          "clip",
+          0
+        ],
+        "prompt": "Underground techno event poster: black background, a two-line headline in heavy white grotesque capitals where the first line reads \"QWEN IMAGE\" and the second line reads \"2.1 TURBO\", both lines the same very large size and each spanning the full poster width edge to edge, stacked tightly one above the other in the upper half, the decimal point in \"2.1\" rendered as a clearly visible full-size square dot, a scattered pile of overlapping black-and-white halftone portrait photos showing a mixed cast of different people, an elderly man, a young woman, a child and a bearded man among them, arranged in two loose rows across the lower half, every face is razor sharp and crisply in focus with fine detailed halftone dots, high micro-contrast, thin white grid lines, small fluorescent orange accent shapes, two-colour risograph print texture, square 1:1 poster format, both headline lines equally prominent, spelling exactly correct letter by letter, no other readable words, no watermark",
+        "negative_prompt": "",
+        "resolution": 1024
+      }
+    },
+    "qcache": {
+      "class_type": "QwenImage21Cache",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "device": "auto",
+        "dtype": "default"
+      }
+    },
+    "latent": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "qcache",
+          0
+        ],
+        "positive": [
+          "enc",
+          0
+        ],
+        "negative": [
+          "enc",
+          1
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 42,
+        "steps": 25,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "qwen_image21_sdcpp_p1_s42/latent"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "qwen_image21_sdcpp_p1_s42/img"
+      }
+    }
+  },
+  "pack_id": "city96",
+  "pack_sha": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+  "pack_repo": "https://github.com/city96/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [
+    "--reserve-vram",
+    "1"
+  ],
+  "env_vars": {},
+  "cold": true
+}

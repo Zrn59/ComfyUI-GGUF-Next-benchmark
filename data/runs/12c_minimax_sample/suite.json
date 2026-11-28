@@ -1,0 +1,79 @@
+{
+ "description": "MiniMax H3 pruned Q4_K (sd.cpp GGUF, 11.4 GB) sampling half of video_minimax_h3_t2v (no turbo LoRA, 8 steps to keep it short), identical conditioning (Next, --novram) and empty AV latent. Output latent saved per pack.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 14400,
+ "groups": [
+  {
+   "id": "city96_h",
+   "pack": "city96",
+   "helpers": true,
+   "params_suffix": "city96"
+  },
+  {
+   "id": "next_h",
+   "pack": "next",
+   "helpers": true,
+   "params_suffix": "next"
+  },
+  {
+   "id": "leejet_h",
+   "pack": "leejet",
+   "helpers": true,
+   "params_suffix": "leejet"
+  },
+  {
+   "id": "molbal_h",
+   "pack": "molbal",
+   "helpers": true,
+   "params_suffix": "molbal"
+  },
+  {
+   "id": "nif00_h",
+   "pack": "nif00",
+   "helpers": true,
+   "params_suffix": "nif00"
+  },
+  {
+   "id": "chriscole_h",
+   "pack": "chriscole",
+   "helpers": true,
+   "params_suffix": "chriscole"
+  },
+  {
+   "id": "calcuis_h",
+   "pack": "calcuis",
+   "helpers": true,
+   "params_suffix": "calcuis"
+  },
+  {
+   "id": "next_relmmap_h",
+   "pack": "next",
+   "helpers": true,
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   },
+   "params_suffix": "next_relmmap"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "mm_sample_fox_s42_608x352x22_8st",
+   "workflow": "minimax_sample",
+   "timeout": 14400,
+   "params": {
+    "unet": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+    "cond_name": "mm_fox__next__novram",
+    "width": 608,
+    "height": 352,
+    "frames": 22,
+    "steps": 8,
+    "seed": 42,
+    "out_name": "mm_out",
+    "quant": "Q4_K"
+   }
+  }
+ ],
+ "name": "12c_minimax_sample"
+}

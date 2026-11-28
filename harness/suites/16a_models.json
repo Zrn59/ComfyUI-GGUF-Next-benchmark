@@ -1,0 +1,1387 @@
+{
+ "description": "Models and text encoders the first report did not cover, each with the settings of its official template; one server per (pack, model), page cache evicted first (job 1 = cold). Covers the README claims for llama / mistral3 / gemma2 / gemma3 / qwen2vl / qwen3vl GGUF encoders, Triple/Quadruple CLIP loaders, sd.cpp fingerprints (FLUX.2 klein, FLUX.3 klein, Ideogram 4, Qwen-Image 2.1) and LoRAs on new models.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 3600,
+ "groups": [
+  {
+   "id": "city96__ernie_turbo",
+   "pack": "city96"
+  },
+  {
+   "id": "next__ernie_turbo",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__ernie_turbo",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__ernie_turbo",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__ernie_turbo",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__neta_lumina",
+   "pack": "city96"
+  },
+  {
+   "id": "next__neta_lumina",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__neta_lumina",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__neta_lumina",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__neta_lumina",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__newbie",
+   "pack": "city96"
+  },
+  {
+   "id": "next__newbie",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__newbie",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__newbie",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__newbie",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__hidream_fast",
+   "pack": "city96"
+  },
+  {
+   "id": "next__hidream_fast",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__hidream_fast",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__hidream_fast",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__hidream_fast",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__sd35_medium",
+   "pack": "city96"
+  },
+  {
+   "id": "next__sd35_medium",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__sd35_medium",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__sd35_medium",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__sd35_medium",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__sd35_large_turbo",
+   "pack": "city96"
+  },
+  {
+   "id": "next__sd35_large_turbo",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__sd35_large_turbo",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__sd35_large_turbo",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__sd35_large_turbo",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__chroma_hd",
+   "pack": "city96"
+  },
+  {
+   "id": "next__chroma_hd",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__chroma_hd",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__chroma_hd",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__chroma_hd",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__flux_dev",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux_dev",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__flux_dev",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__flux_dev",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__flux_dev",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__flux2_klein4b",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux2_klein4b",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__flux2_klein4b",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__flux2_klein4b",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__flux2_klein4b",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__flux3_klein",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux3_klein",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__flux3_klein",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__flux3_klein",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__flux3_klein",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__krea2_turbo",
+   "pack": "city96"
+  },
+  {
+   "id": "next__krea2_turbo",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__krea2_turbo",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__krea2_turbo",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__krea2_turbo",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__ideogram4",
+   "pack": "city96"
+  },
+  {
+   "id": "next__ideogram4",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__ideogram4",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__ideogram4",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__ideogram4",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__qwen_image21_turbo",
+   "pack": "city96"
+  },
+  {
+   "id": "next__qwen_image21_turbo",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__qwen_image21_turbo",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__qwen_image21_turbo",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__qwen_image21_turbo",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__qwen_image21_sdcpp",
+   "pack": "city96"
+  },
+  {
+   "id": "next__qwen_image21_sdcpp",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__qwen_image21_sdcpp",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__qwen_image21_sdcpp",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__qwen_image21_sdcpp",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__qwen_image",
+   "pack": "city96"
+  },
+  {
+   "id": "next__qwen_image",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__qwen_image",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__qwen_image",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__qwen_image",
+   "pack": "nif00"
+  },
+  {
+   "id": "city96__hv15_480p",
+   "pack": "city96"
+  },
+  {
+   "id": "next__hv15_480p",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__hv15_480p",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__hv15_480p",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__hv15_480p",
+   "pack": "nif00"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "ernie_turbo_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "ernie-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Ministral-3-3B-Base-2512.Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A stylized cinematic side-profile medium shot portrait of a young European woman with sleek dark hair in a tight low bun, wearing a crisp white ruffled-collar shirt, eyes closed in serene contemplation, standing against a moody, dark gradient deep indigo-blue twilight sky with layered misty mountain silhouettes in the background, extreme high-contrast split neon lighting: 95% of the scene bathed in deep, saturated cool cyan-blue ambient light (dim, moody, low-key), with a sharp, intense, vivid neon pink-orange rim light tracing her facial profile, neck, and collar, creating bold color blocking and a surreal, artistic aesthetic, minimalist composition, high-fashion editorial, 8K, ultra-sharp focus on subject, moody desaturated blue tones, dramatic contrast, atmospheric depth, tranquil introspective vibe, dark atmospheric background, no overexposure, stylized color grading, neon rim light glow, low-key cool fill light.",
+    "seed": 42,
+    "template": "image_ernie_image_turbo",
+    "model": "ernie_turbo"
+   },
+   "groups": [
+    "city96__ernie_turbo",
+    "next__ernie_turbo",
+    "leejet__ernie_turbo",
+    "molbal__ernie_turbo",
+    "nif00__ernie_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "ernie_turbo_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "ernie-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Ministral-3-3B-Base-2512.Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "image_ernie_image_turbo",
+    "model": "ernie_turbo"
+   },
+   "groups": [
+    "city96__ernie_turbo",
+    "next__ernie_turbo",
+    "leejet__ernie_turbo",
+    "molbal__ernie_turbo",
+    "nif00__ernie_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "neta_lumina_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "NetaYumev2plus_unet_q4_k_m.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "gemma-2-2b-it-Q8_0.gguf"
+     ],
+     "type": "lumina2"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     4
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 30,
+     "cfg": 4.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": "You are an assistant designed to generate low-quality images based on textual prompts <Prompt Start> blurry, worst quality, low quality, jpeg artifacts, signature, watermark, username, error, deformed hands, bad anatomy, extra limbs, poorly drawn hands, poorly drawn face, mutation, deformed, extra eyes, extra arms, extra legs, malformed limbs, fused fingers, too many fingers, long neck, cross-eyed, bad proportions, missing arms, missing legs, extra digit, fewer digits, cropped",
+    "prompt": "You are an assistant designed to generate high quality anime images based on textual prompts. <Prompt Start> @comfyanonymous, \"Warm and cheerful digital illustration of a girl standing in the middle of an orange grove, surrounded by lush green leaves and ripe, vibrant oranges hanging from the trees. She has chestnut-brown hair tied in a single loose braid draped over her shoulder, with soft bangs framing her bright, smiling face.\n Her expression is full of joy and sunshine—eyes squinting slightly, mouth open in a wide, carefree smile, radiating pure happiness. She wears a crisp white blouse underneath a black jacket, slightly unbuttoned for a relaxed look. The sunlight filters through the leaves above, casting dappled golden light on her hair and shoulders, creating a warm, inviting atmosphere.\n  A few oranges hang close to her head, and one or two lie on the ground around her feet. The background features soft-focus trees stretching into the distance, with sunlight breaking through the foliage. The art style is painterly and soft, emphasizing the natural setting and the girl's radiant, wholesome charm.\"",
+    "seed": 42,
+    "template": "image_netayume_lumina_t2i",
+    "model": "neta_lumina"
+   },
+   "groups": [
+    "city96__neta_lumina",
+    "next__neta_lumina",
+    "leejet__neta_lumina",
+    "molbal__neta_lumina",
+    "nif00__neta_lumina"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "newbie_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "NewBie-Image-Exp0.1-bf16.safetensors",
+    "unet_loader": "stock",
+    "quant": "bf16 (stock loader)",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "gemma-3-4b-it-Q8_0.gguf",
+      "jina_clip_v2_bf16.safetensors"
+     ],
+     "type": "newbie"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     6
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1536
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 5.5,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": "You are an assistant designed to generate low-quality images based on textual prompts. <Prompt Start>",
+    "prompt": "You are an assistant designed to generate high-quality anime images with the highest degree of image-text alignment based on xml format textual prompts. <Prompt Start>\n{\n\"character_1\": {\n\"bbox\": [\n0,\n0,\n1000,\n1000\n],\n\"name\": \"$character_1$\"\n},\n\"image\": {\n\"tags\": \"\n<character_1>\n<n>$character_1$</n>\n<gender>1girl</gender>\n<appearance>blue hair, long hair, floating hair, ahoge, blue eyes, sharp pupils, fair skin, shaded face, beauty mark, Roxy Migurdia</appearance>\n<clothing>witch hat, large hat, black hat, shawl, coat, white and blue dress, multicolored clothing, high collar</clothing>\n<body_type>slender, small breasts</body_type>\n<expression>serious, concerned, concerned eyes, intense gaze, open mouth, slight frown, jitome</expression>\n<action>pointing at viewer, hand out, hand gesture, posing, head tilt, holding hat, supporting hat, dynamic pose, mid-action</action>\n<interaction>pointing towards the camera</interaction>\n<position>full-frame, center, foreground, tight shot, extreme close-up</position>\n</character_1>\n\n<general_tags>\n<count>1girl</count>\n<artists>yoneyama mai, Mika pikazo, Rolua</artists>\n<style>anime style, digital art, illustration, detailed shading, cut light, fluid dynamics, cerulean gold particle effects</style>\n<background>abstract, dark background, dynamic background</background>\n<environment>vortex, spiral, surrounded by floating crystal petals, caustics</environment>\n<perspective>dramatic angle, dutch angle, from below, tight shot, extreme close up</perspective>\n<atmosphere>intense, dynamic, magical, mysterious, epic composition, shaded</atmosphere>\n<lighting>cut light, shadow, strong contrast, dramatic lighting</lighting>\n<quality>masterpiece, best quality, very awa, newest, highres, absurdres, an extremely delicate and beautiful, original, illustration, amazing, detailed</quality>\n<objects>crystal, crystal petals</objects>\n<other>fluid dynamics, spiral, three-dimensional spiral structure, chromatic aberration, bokeh, floating, special effects covered in crystals and fluids obscure a part of the body</other>\n</general_tags>\n\",\n\"caption\": \"An extremely detailed, vibrant, and dynamic digital illustration in an anime style features a young girl, identified as $character_1$, in an extreme close-up, tight shot, captured with a dramatic Dutch angle[cite: 36, 38]. $Character_1$, who resembles Roxy Migurdia, is positioned to fill the entire frame in the center-foreground, creating an intense, immersive perspective[cite: 15, 32]. She has long, bright **blue hair** that appears to be floating dynamically around her head and shoulders, with a small **ahoge** visible on top[cite: 31, 32]. Her intense, **concerned blue eyes** with sharp pupils stare directly out of the frame toward the viewer, conveying a serious and focused expression, categorized as **jitome**[cite: 31, 34]. The top half of her face is obscured by a shadow cast by her very large, wide-brimmed **black witch hat**, creating a dramatic **cut light** effect that enhances the intense atmosphere and contributes to her shaded face[cite: 36, 37]. She is wearing a complex, **multicolored outfit** that includes a high-collared garment, possibly a coat or shawl, over what appears to be a **white and blue dress** with intricate trim, suggesting a magical or fantasy setting[cite: 31]. The clothing is obscured in parts by the surrounding special effects[cite: 38]. Her action is highly dynamic: her left arm extends dramatically out of the image plane, with her **hand open and pointing towards the camera**[cite: 32]. Her right hand is used to hold or adjust the brim of the large hat on her head[cite: 32]. The entire scene is enveloped in a powerful, dynamic effect of **fluid dynamics** and a **vortex**[cite: 36, 38]. **Cerulean blue water, or fluid**, is spiraling and swirling around her body and hand, creating a **three-dimensional spiral structure** that dominates the composition[cite: 38]. Scattered among the fluid are multiple sharp, glowing **blue crystal petals** and shards, giving the scene a magical and crystalline quality[cite: 37, 38]. The art style is defined by high resolution, best quality, and master-level detail, with noticeable artistic effects such as **chromatic aberration** and **bokeh** enhancing the sense of motion and depth[cite: 37]. The dark, abstract background further emphasizes the character and the vibrant blue light of the surrounding magical effects[cite: 36]. The lighting is highly dramatic, with a strong, artificial light source highlighting the crystalline fluids and the bottom of her face[cite: 37]. This is an illustration with an epic composition[cite: 36].\"\n}\n}",
+    "seed": 42,
+    "template": "image_newbieimage_exp0_1-t2i",
+    "model": "newbie"
+   },
+   "groups": [
+    "city96__newbie",
+    "next__newbie",
+    "leejet__newbie",
+    "molbal__newbie",
+    "nif00__newbie"
+   ],
+   "timeout": 7200
+  },
+  {
+   "id": "hidream_fast_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "hidream-i1-fast-Q3_K_M.gguf",
+    "quant": "Q3_K_M",
+    "clip": {
+     "kind": "quad",
+     "names": [
+      "clip_l_hidream.safetensors",
+      "clip_g_hidream.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf",
+      "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+     ]
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "SD3",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 16,
+     "cfg": 1.0,
+     "sampler": "lcm",
+     "scheduler": "normal"
+    },
+    "negative": "bad ugly jpeg artifacts",
+    "prompt": "A lo-fi, grungy wide shot of a ragged large red tree leaning slightly to one side Polaroid aesthetic. the tree is alone in a desolate landscape, the tree is illuminated by a red light, the background is pitch black",
+    "seed": 42,
+    "template": "hidream_i1_fast",
+    "model": "hidream_fast"
+   },
+   "groups": [
+    "city96__hidream_fast",
+    "next__hidream_fast",
+    "leejet__hidream_fast",
+    "molbal__hidream_fast",
+    "nif00__hidream_fast"
+   ],
+   "timeout": 7200
+  },
+  {
+   "id": "sd35_medium_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "sd3.5_medium-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "triple",
+     "names": [
+      "clip_l.safetensors",
+      "clip_g.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "sd3"
+    },
+    "vae": "sd35_vae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 4.01,
+     "sampler": "euler",
+     "scheduler": "sgm_uniform"
+    },
+    "negative": "",
+    "prompt": "a bottle with a pink and red galaxy inside it on top of a wooden table on a table in the middle of a modern kitchen with a window to the outdoors mountain range bright sun clouds forest",
+    "seed": 42,
+    "template": "sd3.5_simple_example",
+    "model": "sd35_medium"
+   },
+   "groups": [
+    "city96__sd35_medium",
+    "next__sd35_medium",
+    "leejet__sd35_medium",
+    "molbal__sd35_medium",
+    "nif00__sd35_medium"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "sd35_medium_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "sd3.5_medium-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "triple",
+     "names": [
+      "clip_l.safetensors",
+      "clip_g.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "sd3"
+    },
+    "vae": "sd35_vae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 4.01,
+     "sampler": "euler",
+     "scheduler": "sgm_uniform"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "sd3.5_simple_example",
+    "model": "sd35_medium"
+   },
+   "groups": [
+    "city96__sd35_medium",
+    "next__sd35_medium",
+    "leejet__sd35_medium",
+    "molbal__sd35_medium",
+    "nif00__sd35_medium"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "sd35_large_turbo_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "sd3.5_large_turbo-Q4_0.gguf",
+    "quant": "Q4_0",
+    "clip": {
+     "kind": "triple",
+     "names": [
+      "clip_l.safetensors",
+      "clip_g.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "sd3"
+    },
+    "vae": "sd35_vae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "sgm_uniform"
+    },
+    "negative": "",
+    "prompt": "a bottle with a pink and red galaxy inside it on top of a wooden table on a table in the middle of a modern kitchen with a window to the outdoors mountain range bright sun clouds forest",
+    "seed": 42,
+    "template": "sd3.5_simple_example",
+    "model": "sd35_large_turbo"
+   },
+   "groups": [
+    "city96__sd35_large_turbo",
+    "next__sd35_large_turbo",
+    "leejet__sd35_large_turbo",
+    "molbal__sd35_large_turbo",
+    "nif00__sd35_large_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "sd35_large_turbo_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "sd3.5_large_turbo-Q4_0.gguf",
+    "quant": "Q4_0",
+    "clip": {
+     "kind": "triple",
+     "names": [
+      "clip_l.safetensors",
+      "clip_g.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "sd3"
+    },
+    "vae": "sd35_vae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "sgm_uniform"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "sd3.5_simple_example",
+    "model": "sd35_large_turbo"
+   },
+   "groups": [
+    "city96__sd35_large_turbo",
+    "next__sd35_large_turbo",
+    "leejet__sd35_large_turbo",
+    "molbal__sd35_large_turbo",
+    "nif00__sd35_large_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "chroma_hd_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "Chroma1-HD-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "chroma"
+    },
+    "t5opts": true,
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     1
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 3.5,
+     "sigmas": {
+      "type": "basic",
+      "scheduler": "beta",
+      "steps": 26
+     },
+     "sampler": "euler"
+    },
+    "negative": "This low quality greyscale unfinished sketch is inaccurate and flawed. The image is very blurred and lacks detail with excessive chromatic aberrations and artifacts. The image is overly saturated with excessive bloom. It has a toony aesthetic with bold outlines and flat colors. ",
+    "prompt": "This is a nature documentary close-up photograph of the right side of the face of a tiger. The photograph is centered on it's highly detailed and speckled eye surrounded by intricately detailed fur. Overlaid at the center of the image is a title text that says \"CHROMA1-HD\" in a large white 3D letters. Amateur photography. Unfiltered. Real life. Natural light. Subtle shadows. ",
+    "seed": 42,
+    "template": "image_chroma_text_to_image",
+    "model": "chroma_hd"
+   },
+   "groups": [
+    "city96__chroma_hd",
+    "next__chroma_hd",
+    "leejet__chroma_hd",
+    "molbal__chroma_hd",
+    "nif00__chroma_hd"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "flux_dev_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-dev-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A fairy tale scene of a young girl with silver curly hair wearing a delicate white dress, standing among crystal butterflies and glowing glass roses. The scene is filled with soft magical light, like a dream from a fantasy world.",
+    "seed": 42,
+    "template": "flux_dev_full_text_to_image",
+    "model": "flux_dev"
+   },
+   "groups": [
+    "city96__flux_dev",
+    "next__flux_dev",
+    "leejet__flux_dev",
+    "molbal__flux_dev",
+    "nif00__flux_dev"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "flux_dev_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-dev-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "seed": 1234,
+    "template": "flux_dev_full_text_to_image",
+    "model": "flux_dev"
+   },
+   "groups": [
+    "city96__flux_dev",
+    "next__flux_dev",
+    "leejet__flux_dev",
+    "molbal__flux_dev",
+    "nif00__flux_dev"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "flux2_klein4b_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux-2-klein-4b-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Qwen3-4B-Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "flux2",
+      "steps": 4
+     },
+     "sampler": "euler"
+    },
+    "negative": null,
+    "prompt": "A hedgehog wearing a tiny party hat surrounded by confetti, early digital camera style, slight noise, flash photography, candid moment, 2000s digicam aesthetic, festive birthday celebration atmosphere\n",
+    "seed": 42,
+    "template": "image_flux2_klein_text_to_image",
+    "model": "flux2_klein4b"
+   },
+   "groups": [
+    "city96__flux2_klein4b",
+    "next__flux2_klein4b",
+    "leejet__flux2_klein4b",
+    "molbal__flux2_klein4b",
+    "nif00__flux2_klein4b"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "flux2_klein4b_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux-2-klein-4b-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Qwen3-4B-Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "flux2",
+      "steps": 4
+     },
+     "sampler": "euler"
+    },
+    "negative": null,
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "image_flux2_klein_text_to_image",
+    "model": "flux2_klein4b"
+   },
+   "groups": [
+    "city96__flux2_klein4b",
+    "next__flux2_klein4b",
+    "leejet__flux2_klein4b",
+    "molbal__flux2_klein4b",
+    "nif00__flux2_klein4b"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "flux3_klein_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux3-image-klein-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_4b/Qwen3-VL-4B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "flux3"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 16,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A close-up photograph of a red fox standing in fresh snow at sunrise. The fox faces the camera with alert ears and amber eyes, its thick orange fur dusted with snowflakes. Soft golden light comes from the left, the background is a blurred line of snow-covered pine trees, shallow depth of field.",
+    "seed": 42,
+    "template": "image_flux3_klein_distilled_t2i",
+    "model": "flux3_klein"
+   },
+   "groups": [
+    "city96__flux3_klein",
+    "next__flux3_klein",
+    "leejet__flux3_klein",
+    "molbal__flux3_klein",
+    "nif00__flux3_klein"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "flux3_klein_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux3-image-klein-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_4b/Qwen3-VL-4B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "flux3"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 16,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "image_flux3_klein_distilled_t2i",
+    "model": "flux3_klein"
+   },
+   "groups": [
+    "city96__flux3_klein",
+    "next__flux3_klein",
+    "leejet__flux3_klein",
+    "molbal__flux3_klein",
+    "nif00__flux3_klein"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "krea2_turbo_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "Krea-2-Turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_4b/Qwen3-VL-4B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "krea2"
+    },
+    "vae": "qwen_image_vae.safetensors",
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A high-resolution, surreal digital illustration showing a human hand holding a martini glass. The image is overlaid with whimsical, expressive ink-style doodles, including a cartoon figure inside the glass, a drawn citrus wedge on the rim, and various abstract sketches and faces surrounding the glass against a clean, white background. The style seamlessly blends a realistic, lit photograph with loose, hand-drawn marker artistry, creating a playful and artistic juxtaposition.",
+    "seed": 42,
+    "template": "image_krea2_turbo_t2i",
+    "model": "krea2_turbo"
+   },
+   "groups": [
+    "city96__krea2_turbo",
+    "next__krea2_turbo",
+    "leejet__krea2_turbo",
+    "molbal__krea2_turbo",
+    "nif00__krea2_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "krea2_turbo_lora_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "Krea-2-Turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_4b/Qwen3-VL-4B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "krea2"
+    },
+    "vae": "qwen_image_vae.safetensors",
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A high-resolution, surreal digital illustration showing a human hand holding a martini glass. The image is overlaid with whimsical, expressive ink-style doodles, including a cartoon figure inside the glass, a drawn citrus wedge on the rim, and various abstract sketches and faces surrounding the glass against a clean, white background. The style seamlessly blends a realistic, lit photograph with loose, hand-drawn marker artistry, creating a playful and artistic juxtaposition., muted minimalist sketch style",
+    "seed": 42,
+    "template": "image_krea2_turbo_t2i",
+    "model": "krea2_turbo",
+    "loras": [
+     [
+      "krea2_darkbrush.safetensors",
+      0.8
+     ]
+    ]
+   },
+   "groups": [
+    "city96__krea2_turbo",
+    "next__krea2_turbo",
+    "leejet__krea2_turbo",
+    "molbal__krea2_turbo",
+    "nif00__krea2_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "ideogram4_p1_s42",
+   "workflow": "ideogram4",
+   "params": {
+    "unet": "ideogram4-Q4_0.gguf",
+    "unet_uncond": "ideogram4_uncond-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp files)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "ideogram4"
+    },
+    "vae": "flux2-vae.safetensors",
+    "width": 1024,
+    "height": 1024,
+    "steps": 20,
+    "prompt": "{\n    \"high_level_description\": \"A surreal streetwear mixed-media collage poster featuring a relaxed skateboarder mid-air against a vibrant blue sky, backed by giant puffy 3D letters spelling 'COMFY'. The composition blends retro magazine cutout aesthetics with grunge elements like torn paper banners and distressed red stamps, conveying an effortless, cozy vibe.\",\n    \"style_description\": {\n        \"aesthetics\": \"Retro magazine cutout style, mixed-media digital collage, high-contrast streetwear graphic, featuring rough ripped paper edges and distressed grunge textures.\",\n        \"lighting\": \"High-contrast flash mixed with harsh midday sunlight on the skater cutout, contrasting with flat, bright graphic lighting on the 3D typography.\",\n        \"photo\": \"Vintage grainy 35mm film with distressed halftone scan textures and subtle light leaks.\",\n        \"medium\": \"Mixed-media digital collage\",\n        \"color_palette\": [\"#1E73BE\", \"#FDFDFD\", \"#C82A2A\", \"#657C9C\", \"#EFEFEF\"]\n    },\n    \"compositional_deconstruction\": {\n        \"background\": \"A vibrant, clear blue sky layered with a vintage grainy film texture and subtle halftone dot patterns, transitioning down to an implied pale gray concrete ramp at the very bottom edge.\",\n        \"elements\": [\n            {\n                \"type\": \"obj\",\n                \"bbox\": [128, 149, 354, 810],\n                \"desc\": \"Massive 3D puffy, inflatable white typography spelling 'COMFY'. The letters stretch across the upper half of the canvas, acting as a surreal, soft cloud-like backdrop.\",\n                \"color_palette\": [\"#FDFDFD\", \"#E0E0E0\", \"#D3DBE2\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [459, 37, 727, 264],\n                \"desc\": \"A cluster of oversized, distressed red stamped circles and dots, applied loosely to the midground like a grunge ink stamp, partially obscuring the bottom left of the text.\",\n                \"color_palette\": [\"#C82A2A\", \"#A11D1D\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [23, 366, 153, 666],\n                \"desc\": \"A vertically oriented, torn paper side banner pinned to the left edge. The rough-edged paper displays the bold, stamped text 'STAY COZY' in high-contrast black ink.\",\n                \"color_palette\": [\"#EFEFEF\", \"#1A1A1A\", \"#C82A2A\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [287, 210, 756, 819],\n                \"desc\": \"A sharp photographic cutout of a skateboarder mid-air in a relaxed pose. He wears loose-fitting washed denim jeans and a plain white tee, appearing to effortlessly float above the concrete ramp. A distinct white cutout border surrounds his silhouette.\",\n                \"color_palette\": [\"#FDFDFD\", \"#657C9C\", \"#2B2B2B\", \"#DCA57D\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [773, 39, 973, 187],\n                \"desc\": \"A surreal, miniature floating skateboard cutout, positioned playfully in the upper right sky as if defying gravity.\",\n                \"color_palette\": [\"#D2A679\", \"#2B2B2B\", \"#C82A2A\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [105, 830, 905, 980],\n                \"desc\": \"A wide, horizontal strip of heavily textured torn paper spanning the lower third of the composition. It features the bold typographic phrase 'BEYOND THE COMFORT ZONE' intermixed with 'EFFORTLESS RIDE' alongside ripped edges that reveal the background.\",\n                \"color_palette\": [\"#EFEFEF\", \"#1A1A1A\", \"#999999\"]\n            }\n        ]\n    }\n}",
+    "seed": 42,
+    "template": "image_ideogram4_t2i",
+    "model": "ideogram4"
+   },
+   "groups": [
+    "city96__ideogram4",
+    "next__ideogram4",
+    "leejet__ideogram4",
+    "molbal__ideogram4",
+    "nif00__ideogram4"
+   ],
+   "timeout": 7200
+  },
+  {
+   "id": "qwen_image21_turbo_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "manual",
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+     },
+     "sampler": "euler"
+    },
+    "negative": "",
+    "prompt": "Underground techno event poster: black background, a two-line headline in heavy white grotesque capitals where the first line reads \"QWEN IMAGE\" and the second line reads \"2.1 TURBO\", both lines the same very large size and each spanning the full poster width edge to edge, stacked tightly one above the other in the upper half, the decimal point in \"2.1\" rendered as a clearly visible full-size square dot, a scattered pile of overlapping black-and-white halftone portrait photos showing a mixed cast of different people, an elderly man, a young woman, a child and a bearded man among them, arranged in two loose rows across the lower half, every face is razor sharp and crisply in focus with fine detailed halftone dots, high micro-contrast, thin white grid lines, small fluorescent orange accent shapes, two-colour risograph print texture, square 1:1 poster format, both headline lines equally prominent, spelling exactly correct letter by letter, no other readable words, no watermark",
+    "seed": 42,
+    "template": "image_qwen_image_2_1_turbo_t2i",
+    "model": "qwen_image21_turbo"
+   },
+   "groups": [
+    "city96__qwen_image21_turbo",
+    "next__qwen_image21_turbo",
+    "leejet__qwen_image21_turbo",
+    "molbal__qwen_image21_turbo",
+    "nif00__qwen_image21_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "qwen_image21_turbo_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "manual",
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+     },
+     "sampler": "euler"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "image_qwen_image_2_1_turbo_t2i",
+    "model": "qwen_image21_turbo"
+   },
+   "groups": [
+    "city96__qwen_image21_turbo",
+    "next__qwen_image21_turbo",
+    "leejet__qwen_image21_turbo",
+    "molbal__qwen_image21_turbo",
+    "nif00__qwen_image21_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "qwen_image21_sdcpp_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "qwen_image_2.1-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 25,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "Underground techno event poster: black background, a two-line headline in heavy white grotesque capitals where the first line reads \"QWEN IMAGE\" and the second line reads \"2.1 TURBO\", both lines the same very large size and each spanning the full poster width edge to edge, stacked tightly one above the other in the upper half, the decimal point in \"2.1\" rendered as a clearly visible full-size square dot, a scattered pile of overlapping black-and-white halftone portrait photos showing a mixed cast of different people, an elderly man, a young woman, a child and a bearded man among them, arranged in two loose rows across the lower half, every face is razor sharp and crisply in focus with fine detailed halftone dots, high micro-contrast, thin white grid lines, small fluorescent orange accent shapes, two-colour risograph print texture, square 1:1 poster format, both headline lines equally prominent, spelling exactly correct letter by letter, no other readable words, no watermark",
+    "seed": 42,
+    "template": "image_qwen_image_2_1_t2i",
+    "model": "qwen_image21_sdcpp"
+   },
+   "groups": [
+    "city96__qwen_image21_sdcpp",
+    "next__qwen_image21_sdcpp",
+    "leejet__qwen_image21_sdcpp",
+    "molbal__qwen_image21_sdcpp",
+    "nif00__qwen_image21_sdcpp"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "qwen_image_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "Qwen_Image-Q3_K_M.gguf",
+    "quant": "Q3_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_vae.safetensors",
+    "loras": [
+     [
+      "Qwen-Image-Lightning-8steps-V1.0.safetensors",
+      1.0
+     ]
+    ],
+    "msamp": [
+     "AuraFlow",
+     3.1
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1328,
+     "height": 1328
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "\"A vibrant, warm neon-lit street scene in Hong Kong at the afternoon, with a mix of colorful Chinese and English signs glowing brightly. The atmosphere is lively, cinematic, and rain-washed with reflections on the pavement. The colors are vivid, full of pink, blue, red, and green hues. Crowded buildings with overlapping neon signs. 1980s Hong Kong style. Signs include:\n\"龍鳳冰室\" \"金華燒臘\" \"HAPPY HAIR\" \"鴻運茶餐廳\" \"EASY BAR\" \"永發魚蛋粉\" \"添記粥麵\" \"SUNSHINE MOTEL\" \"美都餐室\" \"富記糖水\" \"太平館\" \"雅芳髮型屋\" \"STAR KTV\" \"銀河娛樂城\" \"百樂門舞廳\" \"BUBBLE CAFE\" \"萬豪麻雀館\" \"CITY LIGHTS BAR\" \"瑞祥香燭莊\" \"文記文具\" \"GOLDEN JADE HOTEL\" \"LOVELY BEAUTY\" \"合興百貨\" \"興旺電器\" And the background is warm yellow street and with all stores' lights on.",
+    "seed": 42,
+    "template": "image_qwen_image",
+    "model": "qwen_image"
+   },
+   "groups": [
+    "city96__qwen_image",
+    "next__qwen_image",
+    "leejet__qwen_image",
+    "molbal__qwen_image",
+    "nif00__qwen_image"
+   ],
+   "timeout": 7200
+  },
+  {
+   "id": "hv15_480p_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "hunyuanvideo1.5_480p_t2v-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+      "byt5_small_glyphxl_fp16.safetensors"
+     ],
+     "type": "hunyuan_video_15"
+    },
+    "vae": "hunyuanvideo15_vae_fp16.safetensors",
+    "loras": [
+     [
+      "hunyuanvideo1.5_t2v_480p_lightx2v_4step_lora_rank_32_bf16.safetensors",
+      1.0
+     ]
+    ],
+    "msamp": [
+     "SD3",
+     9
+    ],
+    "latent": {
+     "class": "EmptyHunyuanVideo15Latent",
+     "width": 848,
+     "height": 480,
+     "length": 61
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "basic",
+      "scheduler": "simple",
+      "steps": 4
+     },
+     "sampler": "euler"
+    },
+    "negative": "",
+    "fps": 24,
+    "prompt": "A paper airplane released from the top of a skyscraper, gliding through urban canyons, crossing traffic, flying over streets, spiraling upward between buildings. The camera follows the paper airplane's perspective, shooting cityscape in first-person POV, finally flying toward the sunset, disappearing in golden light. Creative camera movement, free perspective, dreamlike colors.",
+    "seed": 42,
+    "template": "video_hunyuan_video_1.5_720p_t2v",
+    "model": "hv15_480p"
+   },
+   "groups": [
+    "city96__hv15_480p",
+    "next__hv15_480p",
+    "leejet__hv15_480p",
+    "molbal__hv15_480p",
+    "nif00__hv15_480p"
+   ],
+   "timeout": 7200
+  }
+ ],
+ "name": "16a_models"
+}

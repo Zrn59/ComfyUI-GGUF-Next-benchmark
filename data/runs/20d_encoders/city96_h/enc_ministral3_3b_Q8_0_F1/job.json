@@ -1,0 +1,57 @@
+{
+  "suite": "20d_encoders",
+  "group": "city96_h",
+  "job": "enc_ministral3_3b_Q8_0_F1",
+  "index_in_group": 16,
+  "workflow": "encode_only",
+  "params": {
+    "clip": {
+      "kind": "single",
+      "names": [
+        "Ministral-3-3B-Base-2512.Q8_0.gguf"
+      ],
+      "type": "flux2"
+    },
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "cond_name": "enc_ministral3_3b_Q8_0_F1__city96",
+    "te": "Ministral-3-3B-Base-2512.Q8_0.gguf"
+  },
+  "api_prompt": {
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "Ministral-3-3B-Base-2512.Q8_0.gguf",
+        "type": "flux2"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "save_cond": {
+      "class_type": "BenchSaveConditioning",
+      "inputs": {
+        "conditioning": [
+          "pos",
+          0
+        ],
+        "name": "enc_ministral3_3b_Q8_0_F1__city96"
+      }
+    }
+  },
+  "pack_id": "city96",
+  "pack_sha": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+  "pack_repo": "https://github.com/city96/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

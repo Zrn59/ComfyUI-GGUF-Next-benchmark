@@ -1,0 +1,72 @@
+{
+  "suite": "07a_ltx_encode",
+  "group": "molbal_h",
+  "job": "ltx_encode_fox",
+  "index_in_group": 0,
+  "workflow": "ltx_encode",
+  "params": {
+    "te": "gemma4-12b-with-proj-ltx-2.5-Q5_K_M.gguf",
+    "prompt": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot. Snow crunches under its paws, a soft wind moves through the pines.",
+    "prompt_id": "FOX",
+    "cond_name": "ltx_fox"
+  },
+  "api_prompt": {
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "gemma4-12b-with-proj-ltx-2.5-Q5_K_M.gguf",
+        "type": "ltxv"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot. Snow crunches under its paws, a soft wind moves through the pines.",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "pc game, console game, video game, cartoon, childish, ugly",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "save_pos": {
+      "class_type": "BenchSaveConditioning",
+      "inputs": {
+        "conditioning": [
+          "pos",
+          0
+        ],
+        "name": "ltx_fox_pos"
+      }
+    },
+    "save_neg": {
+      "class_type": "BenchSaveConditioning",
+      "inputs": {
+        "conditioning": [
+          "neg",
+          0
+        ],
+        "name": "ltx_fox_neg"
+      }
+    }
+  },
+  "pack_id": "molbal",
+  "pack_sha": "3ae2b682c5fdb77609171ceb66cc93f18b976ba1",
+  "pack_repo": "https://github.com/molbal/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [
+    "--novram"
+  ],
+  "env_vars": {},
+  "cold": true
+}

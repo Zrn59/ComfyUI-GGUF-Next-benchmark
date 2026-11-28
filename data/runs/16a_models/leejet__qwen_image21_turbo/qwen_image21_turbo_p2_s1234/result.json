@@ -1,0 +1,48 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "clip",
+    "node_type": "CLIPLoaderGGUF",
+    "exception_type": "ValueError",
+    "exception_message": "Qwen3-VL requires a matching mmproj GGUF alongside the text encoder: /mnt/nvme-data/gguf-bench/models/text_encoders/qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet/custom_nodes/ComfyUI-GGUF/nodes.py\", line 251, in load_clip\n    return (self.load_patcher([clip_path], clip_type, self.load_data([clip_path])),)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet/custom_nodes/ComfyUI-GGUF/nodes.py\", line 227, in load_data\n    sd = gguf_clip_loader(p)\n         ^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__leejet/custom_nodes/ComfyUI-GGUF/loader.py\", line 596, in gguf_clip_loader\n    raise ValueError(f\"Qwen3-VL requires a matching mmproj GGUF alongside the text encoder: {path}\")\n"
+  ],
+  "prompt_id": "241269c9-6069-43cc-9176-7bcb0b99d1b0",
+  "t_submit": 1795810396.9107256,
+  "t_exec_start": 1795810396.9739747,
+  "t_end": 1795810404.703433,
+  "wall_s": 7.792707443237305,
+  "cached_nodes": [
+    "vae",
+    "latent",
+    "sigmas",
+    "ksel"
+  ],
+  "node_s": {
+    "noise": 0.0009953975677490234,
+    "clip": 7.727366209030151
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 102.0,
+    "rss_anon_peak_mib": 3874.484375,
+    "rss_file_peak_mib": 809.8203125,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 8474.10546875,
+    "sys_swap_used_max_mib": 8487.91796875,
+    "swap_in_pages": 282,
+    "swap_out_pages": 0,
+    "major_faults": 428,
+    "temp_max": 62.19,
+    "sm_clock_mean": 377.35483870967744,
+    "samples": 31
+  }
+}

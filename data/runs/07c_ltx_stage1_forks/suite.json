@@ -1,0 +1,49 @@
+{
+ "description": "Same as 07b for the forks with their own loading paths (Nif00 and molbal use ComfyUI's dynamic VRAM), 1 round.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 14400,
+ "groups": [
+  {
+   "id": "nif00_h",
+   "pack": "nif00",
+   "helpers": true
+  },
+  {
+   "id": "molbal_h",
+   "pack": "molbal",
+   "helpers": true
+  },
+  {
+   "id": "leejet_h",
+   "pack": "leejet",
+   "helpers": true
+  },
+  {
+   "id": "next_relmmap_h",
+   "pack": "next",
+   "helpers": true,
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "ltx_Q4_K_M_fox_s42_640x352x97",
+   "workflow": "ltx25_stage1",
+   "timeout": 14400,
+   "params": {
+    "unet": "LTX-2.5-Distilled-Q4_K_M.gguf",
+    "cond_name": "ltx_fox",
+    "width": 640,
+    "height": 352,
+    "frames": 97,
+    "seed": 42,
+    "quant": "Q4_K_M"
+   }
+  }
+ ],
+ "name": "07c_ltx_stage1_forks"
+}

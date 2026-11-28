@@ -1,0 +1,109 @@
+{
+ "description": "Official video_wan2_2_14B_t2v (lightx2v 4-step LoRAs, the template default): high- and low-noise A14B Q3_K_M GGUFs (QuantStack, 7.2 GB each), 640x640, 81 frames, 2+2 steps, UMT5 Q8_0 GGUF. Both models together (14.3 GB) do not fit in free RAM (about 9.5 GB).",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 14400,
+ "groups": [
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "next_relmmap",
+   "pack": "next",
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  },
+  {
+   "id": "molbal",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00",
+   "pack": "nif00"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "wan14b_Q3_K_M_s42_640x640x81",
+   "workflow": "wan14b_t2v",
+   "timeout": 14400,
+   "params": {
+    "unet_high": "Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf",
+    "unet_low": "Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf",
+    "quant": "Q3_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "umt5-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "wan"
+    },
+    "vae": "wan_2.1_vae.safetensors",
+    "loras_high": [
+     [
+      "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+      1.0
+     ]
+    ],
+    "loras_low": [
+     [
+      "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+      1.0
+     ]
+    ],
+    "prompt": "Beautiful young European woman with honey blonde hair gracefully turning her head back over shoulder, gentle smile, bright eyes looking at camera. Hair flowing in slow motion as she turns. Soft natural lighting, clean background, cinematic slow-motion portrait.",
+    "negative": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，裸露，NSFW",
+    "seed": 42,
+    "width": 640,
+    "height": 640,
+    "frames": 81,
+    "template": "video_wan2_2_14B_t2v"
+   }
+  },
+  {
+   "id": "wan14b_Q3_K_M_s42_640x640x33",
+   "workflow": "wan14b_t2v",
+   "timeout": 14400,
+   "params": {
+    "unet_high": "Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf",
+    "unet_low": "Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf",
+    "quant": "Q3_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "umt5-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "wan"
+    },
+    "vae": "wan_2.1_vae.safetensors",
+    "loras_high": [
+     [
+      "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+      1.0
+     ]
+    ],
+    "loras_low": [
+     [
+      "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+      1.0
+     ]
+    ],
+    "prompt": "Beautiful young European woman with honey blonde hair gracefully turning her head back over shoulder, gentle smile, bright eyes looking at camera. Hair flowing in slow motion as she turns. Soft natural lighting, clean background, cinematic slow-motion portrait.",
+    "negative": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，裸露，NSFW",
+    "seed": 42,
+    "width": 640,
+    "height": 640,
+    "frames": 33,
+    "template": "video_wan2_2_14B_t2v"
+   }
+  }
+ ],
+ "name": "17a_wan14b"
+}

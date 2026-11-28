@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "prompt_id": "e474d2b0-c933-46db-b2af-292eea956920",
+  "t_submit": 1795814732.9578462,
+  "t_exec_start": 1795814732.9616773,
+  "t_end": 1795815071.8697891,
+  "wall_s": 338.9119429588318,
+  "cached_nodes": [],
+  "node_s": {
+    "avae": 0.3698129653930664,
+    "alat": 0.0013461112976074219,
+    "vlat": 0.001424551010131836,
+    "av": 0.0016160011291503906,
+    "sigmas": 0.0012488365173339844,
+    "ksel": 0.0012907981872558594,
+    "cneg": 0.012022256851196289,
+    "cpos": 0.003924369812011719,
+    "cond": 0.0009779930114746094,
+    "unet": 0.8126740455627441,
+    "guider": 0.0007202625274658203,
+    "noise": 0.0015025138854980469,
+    "sampler": 127.06656241416931,
+    "sep": 0.0027756690979003906,
+    "vae": 2.8442933559417725,
+    "upm": 0.24599790573120117,
+    "ups": 1.7317914962768555,
+    "av2": 0.0013947486877441406,
+    "sigmas2": 0.0032770633697509766,
+    "sampler2": 125.88618803024292,
+    "sep2": 0.0011737346649169922,
+    "save_alatent": 0.025071144104003906,
+    "save_latent": 0.003616809844970703,
+    "adecode": 2.616943597793579,
+    "decode": 75.31428122520447,
+    "video": 0.0013875961303710938,
+    "save_video": 1.9390597343444824
+  },
+  "sampler": {
+    "n_progress": 8,
+    "max": 8,
+    "first_step_s": 20.816955089569092,
+    "steps_s": [
+      20.816955089569092,
+      16.27542543411255,
+      18.794098138809204,
+      15.285098791122437,
+      13.491502046585083,
+      15.02733826637268,
+      13.61824083328247,
+      13.660834312438965
+    ],
+    "steady_mean_s": 15.164648260389056,
+    "steady_median_s": 15.02733826637268,
+    "sampling_s": 126.96949291229248
+  },
+  "outputs": [
+    {
+      "node": "save_alatent",
+      "kind": "latents",
+      "filename": "save_alatent_00001_.latent",
+      "subfolder": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256",
+      "type": "output"
+    },
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256",
+      "type": "output"
+    },
+    {
+      "node": "save_video",
+      "kind": "images",
+      "filename": "save_video_00001_.mp4",
+      "subfolder": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256",
+      "type": "output",
+      "metadata": {
+        "kind": "video",
+        "width": 1280,
+        "height": 704,
+        "duration": 4.041666666666667,
+        "fps": 24.0,
+        "frame_count": 97
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256/latent_00001_.latent",
+      "bytes": 5861440,
+      "sha256": "464edabaf0a260348ab058a9638a69aeacd81aaf2fedcb9993815b8f5e9bff29"
+    },
+    {
+      "path": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256/save_alatent_00001_.latent",
+      "bytes": 55872,
+      "sha256": "d943ae51547d8c6cafa00cc821cba7b415d3eec33d9c1461d2885c5f9d292e93"
+    },
+    {
+      "path": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256/save_video_00001_.mp4",
+      "bytes": 2774589,
+      "sha256": "529d84506d1695d013ef1b3b675cad9a9c934c44469f75a2065cd625eef4b32f"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3676.0,
+    "rss_anon_peak_mib": 3769.3984375,
+    "rss_file_peak_mib": 11739.296875,
+    "vm_swap_peak_mib": 4501.265625,
+    "sys_avail_min_mib": 7103.44140625,
+    "sys_swap_used_max_mib": 13132.25390625,
+    "swap_in_pages": 158287,
+    "swap_out_pages": 44299,
+    "major_faults": 1054899,
+    "temp_max": 80.25,
+    "sm_clock_mean": 1877.1359940872137,
+    "samples": 1353
+  }
+}

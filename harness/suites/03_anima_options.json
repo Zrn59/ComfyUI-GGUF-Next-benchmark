@@ -1,0 +1,1324 @@
+{
+ "description": "Anima: synthetic IQ UNets (IQ4_XS/IQ4_NL/IQ3_S/IQ3_XXS, made with city96 tools with the IQ exclusion removed), Q2_K, Advanced loader dequant_dtype, Next compile_dequant, LoRA (anima-base + turbo LoRA, template path), base 30 steps cfg 4, GGUF text encoder incl. IQ4_XS.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "stock",
+   "pack": "stock"
+  },
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "leejet",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00",
+   "pack": "nif00"
+  },
+  {
+   "id": "rebel",
+   "pack": "rebel"
+  },
+  {
+   "id": "blepping_opt",
+   "pack": "blepping_opt"
+  },
+  {
+   "id": "blepping_fix",
+   "pack": "blepping_fix"
+  },
+  {
+   "id": "blepping_tri",
+   "pack": "blepping_fix",
+   "unet_override": {
+    "unet_loader": "gguf_adv",
+    "optimize": "triton"
+   }
+  },
+  {
+   "id": "chriscole",
+   "pack": "chriscole"
+  },
+  {
+   "id": "calcuis",
+   "pack": "calcuis"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "iq_IQ4_XS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ4_XS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ4_XS (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ4_XS_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ4_XS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ4_XS (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ4_NL_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ4_NL-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ4_NL (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ4_NL_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ4_NL-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ4_NL (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ3_M_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ3_M-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ3_M (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ3_M_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ3_M-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ3_M (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ3_XXS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ3_XXS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ3_XXS (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "iq_IQ3_XXS_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ3_XXS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ3_XXS (synthetic)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "q2k_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q2_K-city96tools.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K (city96 tools)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "q2k_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q2_K-city96tools.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K (city96 tools)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "adv_dq-default_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "default"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "adv_dq-target_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "target",
+    "patch_dtype": "default"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "adv_dq-float32_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "float32",
+    "patch_dtype": "default"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "adv_dq-float16_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "float16",
+    "patch_dtype": "default"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "adv_dq-bfloat16_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "bfloat16",
+    "patch_dtype": "default"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "compile_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "compile_dequant": true
+   },
+   "groups": [
+    "next"
+   ]
+  },
+  {
+   "id": "compile_A3_s1234_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 1234,
+    "width": 1024,
+    "height": 1024,
+    "compile_dequant": true
+   },
+   "groups": [
+    "next"
+   ]
+  },
+  {
+   "id": "compile_A3_s2026_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 2026,
+    "width": 1024,
+    "height": 1024,
+    "compile_dequant": true
+   },
+   "groups": [
+    "next"
+   ]
+  },
+  {
+   "id": "lora_base-Q8_0_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "base30-Q8_0_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 30,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "lora_base-Q8_0_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "base30-Q8_0_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 30,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "lora_base-Q4_K_M_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "base30-Q4_K_M_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 30,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "lora_base-Q4_K_M_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "base30-Q4_K_M_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 30,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "lora_base-bf16_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0.safetensors",
+    "unet_loader": "stock",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "base30-bf16_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 30,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0.safetensors",
+    "unet_loader": "stock",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "lora_base-bf16_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0.safetensors",
+    "unet_loader": "stock",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "base30-bf16_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 30,
+    "cfg": 4.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0.safetensors",
+    "unet_loader": "stock",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "te-Q8_0_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "Qwen3-0.6B-Base.Q8_0.gguf",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "te_loader": "gguf"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-Q8_0_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "Qwen3-0.6B-Base.Q8_0.gguf",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "te_loader": "gguf"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-Q4_K_M_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "Qwen3-0.6B-Base.Q4_K_M.gguf",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "te_loader": "gguf"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-Q4_K_M_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "Qwen3-0.6B-Base.Q4_K_M.gguf",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "te_loader": "gguf"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-IQ4_XS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "Qwen3-0.6B-Base.IQ4_XS.gguf",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "te_loader": "gguf"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-IQ4_XS_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "Qwen3-0.6B-Base.IQ4_XS.gguf",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "te_loader": "gguf"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-safetensors_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "te-safetensors_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "bf16gguf_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-BF16-city96convert.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "BF16 (gguf)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "molbal"
+   ]
+  },
+  {
+   "id": "bf16gguf_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-BF16-city96convert.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "BF16 (gguf)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "molbal"
+   ]
+  },
+  {
+   "id": "bf16gguf_A4_s1234_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-BF16-city96convert.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, newest, safe, scenery, no humans, a cozy mountain village at night, glowing paper lanterns, deep snow on roofs, starry sky with green aurora, smoke from chimneys, wide shot, highly detailed",
+    "prompt_id": "A4",
+    "seed": 1234,
+    "width": 1024,
+    "height": 1024,
+    "quant": "BF16 (gguf)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "molbal"
+   ]
+  },
+  {
+   "id": "bf16gguf_A1_s1234_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-BF16-city96convert.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 1234,
+    "width": 1024,
+    "height": 1024,
+    "quant": "BF16 (gguf)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "nif00",
+    "molbal"
+   ]
+  },
+  {
+   "id": "anima_bf16_A1_s1234_1024x1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1.safetensors",
+    "unet_loader": "stock",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 1234,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "stock"
+   ]
+  }
+ ],
+ "name": "03_anima_options"
+}

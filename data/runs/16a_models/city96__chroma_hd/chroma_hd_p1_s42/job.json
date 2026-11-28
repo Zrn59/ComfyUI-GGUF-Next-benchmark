@@ -1,0 +1,222 @@
+{
+  "suite": "16a_models",
+  "group": "city96__chroma_hd",
+  "job": "chroma_hd_p1_s42",
+  "index_in_group": 0,
+  "workflow": "gen",
+  "params": {
+    "unet": "Chroma1-HD-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+      "kind": "single",
+      "names": [
+        "t5-v1_1-xxl-encoder-Q8_0.gguf"
+      ],
+      "type": "chroma"
+    },
+    "t5opts": true,
+    "vae": "ae.safetensors",
+    "msamp": [
+      "AuraFlow",
+      1
+    ],
+    "latent": {
+      "class": "EmptySD3LatentImage",
+      "width": 1024,
+      "height": 1024
+    },
+    "sampling": {
+      "mode": "custom",
+      "guider": 3.5,
+      "sigmas": {
+        "type": "basic",
+        "scheduler": "beta",
+        "steps": 26
+      },
+      "sampler": "euler"
+    },
+    "negative": "This low quality greyscale unfinished sketch is inaccurate and flawed. The image is very blurred and lacks detail with excessive chromatic aberrations and artifacts. The image is overly saturated with excessive bloom. It has a toony aesthetic with bold outlines and flat colors. ",
+    "prompt": "This is a nature documentary close-up photograph of the right side of the face of a tiger. The photograph is centered on it's highly detailed and speckled eye surrounded by intricately detailed fur. Overlaid at the center of the image is a title text that says \"CHROMA1-HD\" in a large white 3D letters. Amateur photography. Unfiltered. Real life. Natural light. Subtle shadows. ",
+    "seed": 42,
+    "template": "image_chroma_text_to_image",
+    "model": "chroma_hd"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "Chroma1-HD-Q4_K_M.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+        "type": "chroma"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    "t5opts": {
+      "class_type": "T5TokenizerOptions",
+      "inputs": {
+        "clip": [
+          "clip",
+          0
+        ],
+        "min_padding": 0,
+        "min_length": 0
+      }
+    },
+    "msamp": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "shift": 1
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "This is a nature documentary close-up photograph of the right side of the face of a tiger. The photograph is centered on it's highly detailed and speckled eye surrounded by intricately detailed fur. Overlaid at the center of the image is a title text that says \"CHROMA1-HD\" in a large white 3D letters. Amateur photography. Unfiltered. Real life. Natural light. Subtle shadows. ",
+        "clip": [
+          "t5opts",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "This low quality greyscale unfinished sketch is inaccurate and flawed. The image is very blurred and lacks detail with excessive chromatic aberrations and artifacts. The image is overly saturated with excessive bloom. It has a toony aesthetic with bold outlines and flat colors. ",
+        "clip": [
+          "t5opts",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "guider": {
+      "class_type": "CFGGuider",
+      "inputs": {
+        "model": [
+          "msamp",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "cfg": 3.5
+      }
+    },
+    "sigmas": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "msamp",
+          0
+        ],
+        "scheduler": "beta",
+        "steps": 26,
+        "denoise": 1.0
+      }
+    },
+    "ksel": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "euler"
+      }
+    },
+    "noise": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 42
+      }
+    },
+    "sampler": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "noise",
+          0
+        ],
+        "guider": [
+          "guider",
+          0
+        ],
+        "sampler": [
+          "ksel",
+          0
+        ],
+        "sigmas": [
+          "sigmas",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ]
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "chroma_hd_p1_s42/latent"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "chroma_hd_p1_s42/img"
+      }
+    }
+  },
+  "pack_id": "city96",
+  "pack_sha": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+  "pack_repo": "https://github.com/city96/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": true
+}

@@ -1,0 +1,29 @@
+{
+ "clip": {
+  "class_type": "CLIPLoaderGGUF",
+  "inputs": {
+   "clip_name": "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+   "type": "qwen_image"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo"
+  }
+ },
+ "save_cond": {
+  "class_type": "BenchSaveConditioning",
+  "inputs": {
+   "conditioning": [
+    "enc",
+    0
+   ],
+   "name": "qwen25vl_F2__city96"
+  }
+ }
+}

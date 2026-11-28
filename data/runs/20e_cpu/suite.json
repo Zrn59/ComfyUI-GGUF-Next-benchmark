@@ -1,0 +1,126 @@
+{
+ "description": "CPU only (--cpu): Anima turbo Q4_K_M, Q8_0 and synthetic IQ3_XXS at 512x512, 8 steps; bf16 safetensors with the stock loader as reference.",
+ "env": "E1",
+ "comfy_args": [
+  "--cpu"
+ ],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "stock",
+   "pack": "stock"
+  },
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "leejet",
+   "pack": "leejet"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "cpu_anima_Q4_K_M_A1_s42_512",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 512,
+    "height": 512,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet"
+   ]
+  },
+  {
+   "id": "cpu_anima_Q8_0_A1_s42_512",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 512,
+    "height": 512,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet"
+   ]
+  },
+  {
+   "id": "cpu_anima_IQ3_XXS_A1_s42_512",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ3_XXS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 512,
+    "height": 512
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet"
+   ]
+  },
+  {
+   "id": "cpu_anima_bf16_A1_s42_512",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1.safetensors",
+    "unet_loader": "stock",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 512,
+    "height": 512
+   },
+   "groups": [
+    "stock"
+   ]
+  }
+ ],
+ "name": "20e_cpu"
+}

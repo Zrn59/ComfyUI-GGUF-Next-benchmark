@@ -1,0 +1,270 @@
+{
+ "description": "FLUX.1 schnell (city96 GGUFs, template: 4 steps euler/simple cfg 1) with T5 GGUF. Q8_0 (12.7 GB) is close to RAM size: tests the 'keep mmap' behaviour.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "leejet",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00",
+   "pack": "nif00"
+  },
+  {
+   "id": "blepping_opt",
+   "pack": "blepping_opt"
+  },
+  {
+   "id": "blepping_fix",
+   "pack": "blepping_fix"
+  },
+  {
+   "id": "blepping_tri",
+   "pack": "blepping_fix",
+   "unet_override": {
+    "unet_loader": "gguf_adv",
+    "optimize": "triton"
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "flux_Q2_K_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q2_K.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q2_K_F2_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q2_K.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q2_K_F3_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q2_K.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "F3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_F2_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_F3_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "F3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "blepping_opt",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F2_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F3_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "F3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_t5Q4KM_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q4_K_M.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  }
+ ],
+ "name": "05_flux"
+}

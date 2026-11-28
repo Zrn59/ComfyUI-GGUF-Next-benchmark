@@ -1,0 +1,4 @@
+city96/HiDream-I1-Fast-gguf	hidream-i1-fast-Q3_K_M.gguf	diffusion_models	hidream-i1-fast-Q3_K_M.gguf	nvme
+QuantStack/Qwen-Image-GGUF	Qwen_Image-Q3_K_M.gguf	diffusion_models	Qwen_Image-Q3_K_M.gguf	nvme
+QuantStack/Wan2.2-T2V-A14B-GGUF	HighNoise/Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf	diffusion_models	Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf	nvme
+QuantStack/Wan2.2-T2V-A14B-GGUF	LowNoise/Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf	diffusion_models	Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf	nvme

@@ -1,0 +1,568 @@
+{
+ "description": "Synthetic Anima UNets in TQ1_0/TQ2_0 and IQ2_XS/IQ2_XXS/IQ1_S (llama.cpp b3962 + city96 patch, IQ exclusion removed, uniform importance matrix), and the Advanced loader's patch_on_device / patch_dtype with a LoRA (anima-base Q8_0 + turbo LoRA).",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "leejet",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00",
+   "pack": "nif00"
+  },
+  {
+   "id": "rebel",
+   "pack": "rebel"
+  },
+  {
+   "id": "chriscole",
+   "pack": "chriscole"
+  },
+  {
+   "id": "calcuis",
+   "pack": "calcuis"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "lowq_TQ1_0_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-TQ1_0-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "TQ1_0 (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_TQ1_0_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-TQ1_0-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "TQ1_0 (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_TQ2_0_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-TQ2_0-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "TQ2_0 (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_TQ2_0_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-TQ2_0-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "TQ2_0 (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_IQ2_XS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ2_XS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ2_XS (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_IQ2_XS_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ2_XS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ2_XS (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_IQ2_XXS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ2_XXS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ2_XXS (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_IQ2_XXS_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ2_XXS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ2_XXS (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_IQ1_S_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ1_S-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ1_S (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "lowq_IQ1_S_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ1_S-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "IQ1_S (synthetic, uniform imatrix)"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "chriscole",
+    "calcuis"
+   ]
+  },
+  {
+   "id": "adv_pod-0_pd-default_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "default",
+    "patch_on_device": false,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-0_pd-float16_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "float16",
+    "patch_on_device": false,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-0_pd-bfloat16_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "bfloat16",
+    "patch_on_device": false,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-0_pd-float32_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "float32",
+    "patch_on_device": false,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-1_pd-default_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "default",
+    "patch_on_device": true,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-1_pd-float16_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "float16",
+    "patch_on_device": true,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-1_pd-bfloat16_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "bfloat16",
+    "patch_on_device": true,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "adv_pod-1_pd-float32_lora_A3_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-base-v1.0-Q8_0.gguf",
+    "unet_loader": "gguf_adv",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "dequant_dtype": "default",
+    "patch_dtype": "float32",
+    "patch_on_device": true,
+    "lora": "anima-turbo-lora-v0.2.safetensors",
+    "lora_strength": 1.0
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  }
+ ],
+ "name": "16b_quants_opts"
+}

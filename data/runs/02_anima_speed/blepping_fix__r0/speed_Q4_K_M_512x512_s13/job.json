@@ -1,0 +1,141 @@
+{
+  "suite": "02_anima_speed",
+  "group": "blepping_fix__r0",
+  "job": "speed_Q4_K_M_512x512_s13",
+  "index_in_group": 2,
+  "workflow": "anima_t2i",
+  "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 13,
+    "width": 512,
+    "height": 512,
+    "quant": "Q4_K_M"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "anima-turbo-v1.1-Q4_K_M.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_3_06b_base.safetensors",
+        "type": "stable_diffusion",
+        "device": "default"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 512,
+        "height": 512,
+        "batch_size": 1
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 13,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "speed_Q4_K_M_512x512_s13/img"
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "speed_Q4_K_M_512x512_s13/latent"
+      }
+    }
+  },
+  "pack_id": "blepping_fix",
+  "pack_sha": "8b5182df43eb7ab29a4e4007f53f14abb33f599c",
+  "pack_repo": "https://github.com/blepping/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

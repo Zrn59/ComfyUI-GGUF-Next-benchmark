@@ -1,0 +1,42 @@
+{
+ "clip": {
+  "class_type": "ClipLoaderGGUF",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_obres/Qwen3-VL-32B-Instruct-MiniMax-H3-L0-49-UD-Q2_K_XL.gguf",
+   "type": "minimax"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "i2v": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "prompt": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot. Snow crunches under its paws, a soft wind moves through the pines.",
+   "width": 608,
+   "height": 352,
+   "length": 22
+  }
+ },
+ "save_cond": {
+  "class_type": "BenchSaveConditioning",
+  "inputs": {
+   "conditioning": [
+    "i2v",
+    0
+   ],
+   "name": "mm_fox__calcuis__novram"
+  }
+ }
+}

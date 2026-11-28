@@ -1,0 +1,131 @@
+{
+ "description": "MiniMax H3 text encoder Qwen3-VL-32B UD-Q2_K_XL (+ BF16 mmproj), video_minimax_h3_t2v template node MiniMaxH3ImageToVideo, default mode and --novram. Conditioning saved per pack.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96_h",
+   "pack": "city96",
+   "helpers": true,
+   "params_suffix": "city96"
+  },
+  {
+   "id": "city96_h__novram",
+   "pack": "city96",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "city96__novram"
+  },
+  {
+   "id": "next_h",
+   "pack": "next",
+   "helpers": true,
+   "params_suffix": "next"
+  },
+  {
+   "id": "next_h__novram",
+   "pack": "next",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "next__novram"
+  },
+  {
+   "id": "leejet_h",
+   "pack": "leejet",
+   "helpers": true,
+   "params_suffix": "leejet"
+  },
+  {
+   "id": "leejet_h__novram",
+   "pack": "leejet",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "leejet__novram"
+  },
+  {
+   "id": "molbal_h",
+   "pack": "molbal",
+   "helpers": true,
+   "params_suffix": "molbal"
+  },
+  {
+   "id": "molbal_h__novram",
+   "pack": "molbal",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "molbal__novram"
+  },
+  {
+   "id": "nif00_h",
+   "pack": "nif00",
+   "helpers": true,
+   "params_suffix": "nif00"
+  },
+  {
+   "id": "nif00_h__novram",
+   "pack": "nif00",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "nif00__novram"
+  },
+  {
+   "id": "chriscole_h",
+   "pack": "chriscole",
+   "helpers": true,
+   "params_suffix": "chriscole"
+  },
+  {
+   "id": "chriscole_h__novram",
+   "pack": "chriscole",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "chriscole__novram"
+  },
+  {
+   "id": "calcuis_h",
+   "pack": "calcuis",
+   "helpers": true,
+   "params_suffix": "calcuis"
+  },
+  {
+   "id": "calcuis_h__novram",
+   "pack": "calcuis",
+   "helpers": true,
+   "comfy_args": [
+    "--novram"
+   ],
+   "params_suffix": "calcuis__novram"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "mm_encode_fox_608x352x22",
+   "workflow": "minimax_encode",
+   "timeout": 7200,
+   "params": {
+    "te": "qwen3vl_32b_obres/Qwen3-VL-32B-Instruct-MiniMax-H3-L0-49-UD-Q2_K_XL.gguf",
+    "prompt": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot. Snow crunches under its paws, a soft wind moves through the pines.",
+    "prompt_id": "FOX",
+    "width": 608,
+    "height": 352,
+    "frames": 22,
+    "cond_name": "mm_fox"
+   }
+  }
+ ],
+ "name": "12b_minimax_encode"
+}

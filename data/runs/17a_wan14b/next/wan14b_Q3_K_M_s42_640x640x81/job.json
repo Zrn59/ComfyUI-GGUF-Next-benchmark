@@ -1,0 +1,250 @@
+{
+  "suite": "17a_wan14b",
+  "group": "next",
+  "job": "wan14b_Q3_K_M_s42_640x640x81",
+  "index_in_group": 0,
+  "workflow": "wan14b_t2v",
+  "params": {
+    "unet_high": "Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf",
+    "unet_low": "Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf",
+    "quant": "Q3_K_M",
+    "clip": {
+      "kind": "single",
+      "names": [
+        "umt5-xxl-encoder-Q8_0.gguf"
+      ],
+      "type": "wan"
+    },
+    "vae": "wan_2.1_vae.safetensors",
+    "loras_high": [
+      [
+        "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        1.0
+      ]
+    ],
+    "loras_low": [
+      [
+        "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+        1.0
+      ]
+    ],
+    "prompt": "Beautiful young European woman with honey blonde hair gracefully turning her head back over shoulder, gentle smile, bright eyes looking at camera. Hair flowing in slow motion as she turns. Soft natural lighting, clean background, cinematic slow-motion portrait.",
+    "negative": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，裸露，NSFW",
+    "seed": 42,
+    "width": 640,
+    "height": 640,
+    "frames": 81,
+    "template": "video_wan2_2_14B_t2v"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf"
+      }
+    },
+    "unet_lo": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "umt5-xxl-encoder-Q8_0.gguf",
+        "type": "wan"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan_2.1_vae.safetensors"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "Beautiful young European woman with honey blonde hair gracefully turning her head back over shoulder, gentle smile, bright eyes looking at camera. Hair flowing in slow motion as she turns. Soft natural lighting, clean background, cinematic slow-motion portrait.",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，裸露，NSFW",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptyHunyuanLatentVideo",
+      "inputs": {
+        "width": 640,
+        "height": 640,
+        "length": 81,
+        "batch_size": 1
+      }
+    },
+    "lora_hi0": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "lora_lo0": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "unet_lo",
+          0
+        ],
+        "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "ms_hi": {
+      "class_type": "ModelSamplingSD3",
+      "inputs": {
+        "model": [
+          "lora_hi0",
+          0
+        ],
+        "shift": 5.0
+      }
+    },
+    "ms_lo": {
+      "class_type": "ModelSamplingSD3",
+      "inputs": {
+        "model": [
+          "lora_lo0",
+          0
+        ],
+        "shift": 5.0
+      }
+    },
+    "sampler_hi": {
+      "class_type": "KSamplerAdvanced",
+      "inputs": {
+        "model": [
+          "ms_hi",
+          0
+        ],
+        "add_noise": "enable",
+        "noise_seed": 42,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "start_at_step": 0,
+        "end_at_step": 2,
+        "return_with_leftover_noise": "enable"
+      }
+    },
+    "sampler": {
+      "class_type": "KSamplerAdvanced",
+      "inputs": {
+        "model": [
+          "ms_lo",
+          0
+        ],
+        "add_noise": "disable",
+        "noise_seed": 0,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "sampler_hi",
+          0
+        ],
+        "start_at_step": 2,
+        "end_at_step": 10000,
+        "return_with_leftover_noise": "disable"
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "wan14b_Q3_K_M_s42_640x640x81/latent"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "video": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "fps": 16
+      }
+    },
+    "save_video": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "video",
+          0
+        ],
+        "filename_prefix": "wan14b_Q3_K_M_s42_640x640x81/save_video",
+        "format": "auto",
+        "codec": "auto"
+      }
+    }
+  },
+  "pack_id": "next",
+  "pack_sha": "29360ec14789022466fae4bfa8af261315d59c66",
+  "pack_repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": true
+}

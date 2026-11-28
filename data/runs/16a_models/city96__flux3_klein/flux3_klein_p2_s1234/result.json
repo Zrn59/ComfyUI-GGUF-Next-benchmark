@@ -1,0 +1,44 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "unet",
+    "node_type": "UnetLoaderGGUF",
+    "exception_type": "ValueError",
+    "exception_message": "This model is not currently supported - (Unknown model architecture!)\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__city96/custom_nodes/ComfyUI-GGUF/nodes.py\", line 169, in load_unet\n    sd, extra = gguf_sd_loader(unet_path)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__city96/custom_nodes/ComfyUI-GGUF/loader.py\", line 105, in gguf_sd_loader\n    raise ValueError(f\"This model is not currently supported - ({e})\")\n"
+  ],
+  "prompt_id": "205398ec-c126-41fd-95c0-b5fa95ad64b2",
+  "t_submit": 1795808589.4756818,
+  "t_exec_start": 1795808589.4783065,
+  "t_end": 1795808589.5005605,
+  "wall_s": 0.024878740310668945,
+  "cached_nodes": [
+    "vae",
+    "latent"
+  ],
+  "node_s": {
+    "unet": 0.0220794677734375
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 102.0,
+    "rss_anon_peak_mib": 651.62109375,
+    "rss_file_peak_mib": 467.3828125,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 11581.52734375,
+    "sys_swap_used_max_mib": 8451.19140625,
+    "swap_in_pages": null,
+    "swap_out_pages": null,
+    "major_faults": null,
+    "temp_max": 63.66,
+    "sm_clock_mean": 1500.0,
+    "samples": 1
+  }
+}

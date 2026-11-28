@@ -1,0 +1,191 @@
+{
+ "description": "Run-to-run determinism: the same Z-Image Q8_0 and Anima Q4_K_M jobs 3x in one server (city96, next, stock-free). Checks whether the single Next != city96 Z-Image Q8_0 Z4 case is non-determinism.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "z_Q8_0_Z4_s42_1024__rep1",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": null
+  },
+  {
+   "id": "z_Q8_0_Z1_s42_1024__rep1",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": null
+  },
+  {
+   "id": "anima_Q4_K_M_A3_s42_1024x1024__rep1",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": null
+  },
+  {
+   "id": "z_Q8_0_Z4_s42_1024__rep2",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": null
+  },
+  {
+   "id": "z_Q8_0_Z1_s42_1024__rep2",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": null
+  },
+  {
+   "id": "anima_Q4_K_M_A3_s42_1024x1024__rep2",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": null
+  },
+  {
+   "id": "z_Q8_0_Z4_s42_1024__rep3",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": null
+  },
+  {
+   "id": "z_Q8_0_Z1_s42_1024__rep3",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": null
+  },
+  {
+   "id": "anima_Q4_K_M_A3_s42_1024x1024__rep3",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": null
+  }
+ ],
+ "name": "11_determinism"
+}

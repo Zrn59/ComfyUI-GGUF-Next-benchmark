@@ -1,0 +1,87 @@
+{
+  "status": "ok",
+  "prompt_id": "6573086f-6cbf-4cb2-9bfd-629b170e03ab",
+  "t_submit": 1795764486.0011725,
+  "t_exec_start": 1795764486.0034277,
+  "t_end": 1795764500.617768,
+  "wall_s": 14.61659550666809,
+  "cached_nodes": [
+    "unet",
+    "clip",
+    "vae",
+    "neg",
+    "latent"
+  ],
+  "node_s": {
+    "pos": 0.08249807357788086,
+    "sampler": 13.457605600357056,
+    "save_latent": 0.004186153411865234,
+    "decode": 0.9416816234588623,
+    "save_image": 0.12799978256225586
+  },
+  "sampler": {
+    "n_progress": 8,
+    "max": 8,
+    "first_step_s": 1.928267240524292,
+    "steps_s": [
+      1.928267240524292,
+      1.6419167518615723,
+      1.6424012184143066,
+      1.6417536735534668,
+      1.6427626609802246,
+      1.6493070125579834,
+      1.6409926414489746,
+      1.6503520011901855
+    ],
+    "steady_mean_s": 1.644212280000959,
+    "steady_median_s": 1.6424012184143066,
+    "sampling_s": 13.437753200531006
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "lowq_TQ1_0_A3_s42_1024",
+      "type": "output"
+    },
+    {
+      "node": "save_image",
+      "kind": "images",
+      "filename": "img_00001_.png",
+      "subfolder": "lowq_TQ1_0_A3_s42_1024",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "lowq_TQ1_0_A3_s42_1024/img_00001_.png",
+      "bytes": 2166240,
+      "sha256": "8dd25a082ce02f6c4effd8f27cb6d5c144345b89c5ae8af4a14604f147ec9112"
+    },
+    {
+      "path": "lowq_TQ1_0_A3_s42_1024/latent_00001_.latent",
+      "bytes": 1050520,
+      "sha256": "aba4dda8617337cee4e8fa215fd9c431b86950feb9a6247a8f4238f9810abc70"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3066.0,
+    "rss_anon_peak_mib": 3750.05859375,
+    "rss_file_peak_mib": 567.0390625,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 7639.56640625,
+    "sys_swap_used_max_mib": 8160.75390625,
+    "swap_in_pages": 6542,
+    "swap_out_pages": 0,
+    "major_faults": 9643,
+    "temp_max": 75.47,
+    "sm_clock_mean": 1909.6379310344828,
+    "samples": 58
+  }
+}

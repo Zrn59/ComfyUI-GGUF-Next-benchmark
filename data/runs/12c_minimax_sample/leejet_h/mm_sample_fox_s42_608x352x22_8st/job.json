@@ -1,0 +1,120 @@
+{
+  "suite": "12c_minimax_sample",
+  "group": "leejet_h",
+  "job": "mm_sample_fox_s42_608x352x22_8st",
+  "index_in_group": 0,
+  "workflow": "minimax_sample",
+  "params": {
+    "unet": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+    "cond_name": "mm_fox__next__novram",
+    "width": 608,
+    "height": 352,
+    "frames": 22,
+    "steps": 8,
+    "seed": 42,
+    "out_name": "mm_out__leejet",
+    "quant": "Q4_K"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned-Q4_K.gguf"
+      }
+    },
+    "cond": {
+      "class_type": "BenchLoadConditioning",
+      "inputs": {
+        "name": "mm_fox__next__novram"
+      }
+    },
+    "lat": {
+      "class_type": "BenchMiniMaxEmptyLatent",
+      "inputs": {
+        "width": 608,
+        "height": 352,
+        "length": 22
+      }
+    },
+    "guider": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "conditioning": [
+          "cond",
+          0
+        ]
+      }
+    },
+    "sched": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    "ksel": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "noise": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 42
+      }
+    },
+    "sampler": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "noise",
+          0
+        ],
+        "guider": [
+          "guider",
+          0
+        ],
+        "sampler": [
+          "ksel",
+          0
+        ],
+        "sigmas": [
+          "sched",
+          0
+        ],
+        "latent_image": [
+          "lat",
+          0
+        ]
+      }
+    },
+    "save_lat": {
+      "class_type": "BenchSaveLatentAny",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "name": "mm_out__leejet"
+      }
+    }
+  },
+  "pack_id": "leejet",
+  "pack_sha": "ff8d48666758866bcc9e93b22e1e07cb636e084f",
+  "pack_repo": "https://github.com/leejet/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": true
+}

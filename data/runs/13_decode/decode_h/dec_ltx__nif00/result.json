@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "prompt_id": "cb0ac828-5b78-4357-b951-7c9843486738",
+  "t_submit": 1795699238.1408925,
+  "t_exec_start": 1795699238.1523247,
+  "t_end": 1795699257.2950726,
+  "wall_s": 19.15418004989624,
+  "cached_nodes": [
+    "vae",
+    "avae"
+  ],
+  "node_s": {
+    "alat": 0.013158082962036133,
+    "adecode": 0.7827582359313965,
+    "vlat": 0.00170135498046875,
+    "decode": 17.691169023513794,
+    "video": 0.001094818115234375,
+    "save_video": 0.6527693271636963
+  },
+  "outputs": [
+    {
+      "node": "save_video",
+      "kind": "images",
+      "filename": "save_video_00001_.mp4",
+      "subfolder": "dec_ltx__nif00",
+      "type": "output",
+      "metadata": {
+        "kind": "video",
+        "width": 640,
+        "height": 352,
+        "duration": 4.041666666666667,
+        "fps": 24.0,
+        "frame_count": 97
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "dec_ltx__nif00/save_video_00001_.mp4",
+      "bytes": 889960,
+      "sha256": "5f9e5f314c201b2d40b91113dcbf1c0b0d6a13c1e8fe651447839aace55551d6"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3034.0,
+    "rss_anon_peak_mib": 2333.6953125,
+    "rss_file_peak_mib": 565.0703125,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 8132.65234375,
+    "sys_swap_used_max_mib": 7254.45703125,
+    "swap_in_pages": 109,
+    "swap_out_pages": 0,
+    "major_faults": 125,
+    "temp_max": 72.81,
+    "sm_clock_mean": 1877.7631578947369,
+    "samples": 76
+  }
+}

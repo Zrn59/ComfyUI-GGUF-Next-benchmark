@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "prompt_id": "56f9ef27-e350-4a15-96c3-5cbf59d77700",
+  "t_submit": 1795774646.219793,
+  "t_exec_start": 1795774648.2085943,
+  "t_end": 1795774868.6293643,
+  "wall_s": 222.40957117080688,
+  "cached_nodes": [
+    "vae"
+  ],
+  "node_s": {
+    "latent": 0.004292488098144531,
+    "clip": 3.9152352809906006,
+    "neg": 10.724085330963135,
+    "pos": 1.5237793922424316,
+    "unet": 0.1582183837890625,
+    "lora0": 0.08014059066772461,
+    "sampler": 198.28865337371826,
+    "save_latent": 0.07209300994873047,
+    "decode": 1.525282859802246,
+    "save_image": 4.117377519607544
+  },
+  "sampler": {
+    "n_progress": 20,
+    "max": 20,
+    "first_step_s": 18.22368860244751,
+    "steps_s": [
+      18.22368860244751,
+      9.436476469039917,
+      9.435673713684082,
+      9.460625171661377,
+      9.46037483215332,
+      9.44901990890503,
+      9.453545570373535,
+      9.47417664527893,
+      9.477145195007324,
+      9.486899852752686,
+      9.471751928329468,
+      9.48276662826538,
+      9.494237661361694,
+      9.49055290222168,
+      9.479788303375244,
+      9.48145842552185,
+      9.468016386032104,
+      9.470903873443604,
+      9.473098278045654,
+      9.47275710105896
+    ],
+    "steady_mean_s": 9.469435202447992,
+    "steady_median_s": 9.47275710105896,
+    "sampling_s": 198.14295744895935
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "fluxdev_Q4_K_S_details_F2",
+      "type": "output"
+    },
+    {
+      "node": "save_image",
+      "kind": "images",
+      "filename": "img_00001_.png",
+      "subfolder": "fluxdev_Q4_K_S_details_F2",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "fluxdev_Q4_K_S_details_F2/img_00001_.png",
+      "bytes": 1912040,
+      "sha256": "21a443a246da2edf6f9adf9fbf23439711273c88f0756434d96376818e871895"
+    },
+    {
+      "path": "fluxdev_Q4_K_S_details_F2/latent_00001_.latent",
+      "bytes": 1050536,
+      "sha256": "d8770656c1d45ec10e7fab0b3fa1262eb09826a183bad06e558a0a16b991fb99"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3160.0,
+    "rss_anon_peak_mib": 9513.984375,
+    "rss_file_peak_mib": 3232.55078125,
+    "vm_swap_peak_mib": 5349.3984375,
+    "sys_avail_min_mib": 1841.1796875,
+    "sys_swap_used_max_mib": 15281.796875,
+    "swap_in_pages": 157117,
+    "swap_out_pages": 103921,
+    "major_faults": 832565,
+    "temp_max": 79.53,
+    "sm_clock_mean": 1827.4268018018017,
+    "samples": 888
+  }
+}

@@ -1,0 +1,683 @@
+{
+ "description": "LoRAs beyond Anima: FLUX schnell Q8_0/Q4_K_S with the XLabs realism LoRA and realism + add-details (two LoRAs), FLUX dev Q4_K_S + add-details, Z-Image Q8_0/Q4_K_M with a pixel-art LoRA and pixel-art + classic-painting. Each with its no-LoRA twin in the same server (speed cost of the LoRA).",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 3600,
+ "groups": [
+  {
+   "id": "city96__flux",
+   "pack": "city96"
+  },
+  {
+   "id": "city96__z",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux",
+   "pack": "next"
+  },
+  {
+   "id": "next__z",
+   "pack": "next"
+  },
+  {
+   "id": "leejet__flux",
+   "pack": "leejet"
+  },
+  {
+   "id": "leejet__z",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal__flux",
+   "pack": "molbal"
+  },
+  {
+   "id": "molbal__z",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00__flux",
+   "pack": "nif00"
+  },
+  {
+   "id": "nif00__z",
+   "pack": "nif00"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "flux_Q8_0_nolora_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_realism_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": [
+     [
+      "flux_xlabs_realism_lora.safetensors",
+      1.0
+     ]
+    ],
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_realism+details_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": [
+     [
+      "flux_xlabs_realism_lora.safetensors",
+      0.8
+     ],
+     [
+      "FLUX-dev-lora-add_details.safetensors",
+      0.8
+     ]
+    ],
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_nolora_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_realism_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": [
+     [
+      "flux_xlabs_realism_lora.safetensors",
+      1.0
+     ]
+    ],
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_realism+details_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": [
+     [
+      "flux_xlabs_realism_lora.safetensors",
+      0.8
+     ],
+     [
+      "FLUX-dev-lora-add_details.safetensors",
+      0.8
+     ]
+    ],
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "fluxdev_Q4_K_S_details_F2",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-dev-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "loras": [
+     [
+      "FLUX-dev-lora-add_details.safetensors",
+      1.0
+     ]
+    ],
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "leejet__flux",
+    "molbal__flux",
+    "nif00__flux"
+   ]
+  },
+  {
+   "id": "z_Q8_0_nolora_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": null,
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "leejet__z",
+    "molbal__z",
+    "nif00__z"
+   ]
+  },
+  {
+   "id": "z_Q8_0_pixel_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": [
+     [
+      "pixel_art_style_z_image_turbo.safetensors",
+      1.0
+     ]
+    ],
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "leejet__z",
+    "molbal__z",
+    "nif00__z"
+   ]
+  },
+  {
+   "id": "z_Q8_0_pixel+painting_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": [
+     [
+      "pixel_art_style_z_image_turbo.safetensors",
+      0.7
+     ],
+     [
+      "Classic_Painting_Z_Image_Turbo_v1.safetensors",
+      0.7
+     ]
+    ],
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "leejet__z",
+    "molbal__z",
+    "nif00__z"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_nolora_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": null,
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "leejet__z",
+    "molbal__z",
+    "nif00__z"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_pixel_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": [
+     [
+      "pixel_art_style_z_image_turbo.safetensors",
+      1.0
+     ]
+    ],
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "leejet__z",
+    "molbal__z",
+    "nif00__z"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_pixel+painting_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": [
+     [
+      "pixel_art_style_z_image_turbo.safetensors",
+      0.7
+     ],
+     [
+      "Classic_Painting_Z_Image_Turbo_v1.safetensors",
+      0.7
+     ]
+    ],
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "leejet__z",
+    "molbal__z",
+    "nif00__z"
+   ]
+  }
+ ],
+ "name": "18a_lora"
+}

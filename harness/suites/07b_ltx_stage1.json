@@ -1,0 +1,36 @@
+{
+ "description": "LTX-2.5 22B distilled Q4_K_M, stage 1 of the official t2v template (8 sigmas, 640x352, 97 frames, audio+video), default memory mode, identical conditioning (from 07a, GGUF-Next encoding). 2 rounds, packs alternated.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 2,
+ "timeout": 14400,
+ "groups": [
+  {
+   "id": "city96_h",
+   "pack": "city96",
+   "helpers": true
+  },
+  {
+   "id": "next_h",
+   "pack": "next",
+   "helpers": true
+  }
+ ],
+ "jobs": [
+  {
+   "id": "ltx_Q4_K_M_fox_s42_640x352x97",
+   "workflow": "ltx25_stage1",
+   "timeout": 14400,
+   "params": {
+    "unet": "LTX-2.5-Distilled-Q4_K_M.gguf",
+    "cond_name": "ltx_fox",
+    "width": 640,
+    "height": 352,
+    "frames": 97,
+    "seed": 42,
+    "quant": "Q4_K_M"
+   }
+  }
+ ],
+ "name": "07b_ltx_stage1"
+}

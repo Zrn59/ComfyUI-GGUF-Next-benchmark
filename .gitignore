@@ -1,0 +1,7 @@
+# binary outputs live in the Hugging Face dataset (bash verify/fetch_data.sh)
+data/**/*.png
+data/**/*.latent
+data/**/*.pt
+data/**/*.mp4
+data/**/*.webp
+__pycache__/

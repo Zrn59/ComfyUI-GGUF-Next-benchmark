@@ -1,0 +1,230 @@
+{
+ "description": "gguf-py versions: E1 (0.19.0) vs 0.17.1 and llama.cpp master (ed2153e, 2026-11-26) put first on PYTHONPATH. Same jobs, outputs must not change.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 3600,
+ "groups": [
+  {
+   "id": "city96__gguf-0.19.0",
+   "pack": "city96"
+  },
+  {
+   "id": "next__gguf-0.19.0",
+   "pack": "next"
+  },
+  {
+   "id": "city96__gguf-0.17.1",
+   "pack": "city96",
+   "env_vars": {
+    "PYTHONPATH": "/home/zrn59/gguf-bench-venvs/gguf-overlays/gguf-0.17.1"
+   }
+  },
+  {
+   "id": "next__gguf-0.17.1",
+   "pack": "next",
+   "env_vars": {
+    "PYTHONPATH": "/home/zrn59/gguf-bench-venvs/gguf-overlays/gguf-0.17.1"
+   }
+  },
+  {
+   "id": "city96__gguf-master",
+   "pack": "city96",
+   "env_vars": {
+    "PYTHONPATH": "/home/zrn59/gguf-bench-venvs/gguf-overlays/gguf-master"
+   }
+  },
+  {
+   "id": "next__gguf-master",
+   "pack": "next",
+   "env_vars": {
+    "PYTHONPATH": "/home/zrn59/gguf-bench-venvs/gguf-overlays/gguf-master"
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "anima_Q4_K_M_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  },
+  {
+   "id": "anima_IQ3_XXS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ3_XXS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  },
+  {
+   "id": "anima_TQ1_0_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-TQ1_0-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  },
+  {
+   "id": "anima_IQ2_XS_A1_s42_1024",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-IQ2_XS-synthetic.gguf",
+    "unet_loader": "gguf",
+    "prompt": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "prompt_id": "A1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ1_S_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ1_S.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ1_S"
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ2_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ2_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ2_M"
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+   },
+   "groups": [
+    "city96__gguf-0.19.0",
+    "next__gguf-0.19.0",
+    "city96__gguf-0.17.1",
+    "next__gguf-0.17.1",
+    "city96__gguf-master",
+    "next__gguf-master"
+   ]
+  }
+ ],
+ "name": "16c_gguf_versions"
+}

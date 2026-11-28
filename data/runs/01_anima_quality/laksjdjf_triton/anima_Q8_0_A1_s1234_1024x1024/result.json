@@ -1,0 +1,43 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "unet",
+    "node_type": "UnetLoaderGGUF",
+    "exception_type": "ValueError",
+    "exception_message": "Unexpected architecture type in GGUF file: 'cosmos'\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__laksjdjf_triton/custom_nodes/ComfyUI-GGUF-triton/nodes.py\", line 152, in load_unet\n    sd = gguf_sd_loader(unet_path)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__laksjdjf_triton/custom_nodes/ComfyUI-GGUF-triton/loader.py\", line 86, in gguf_sd_loader\n    raise ValueError(f\"Unexpected architecture type in GGUF file: {arch_str!r}\")\n"
+  ],
+  "prompt_id": "a684d875-e018-4324-bf8f-67ab0709ad96",
+  "t_submit": 1795629231.4420378,
+  "t_exec_start": 1795629231.4440303,
+  "t_end": 1795629231.5734608,
+  "wall_s": 0.1314229965209961,
+  "cached_nodes": [],
+  "node_s": {
+    "vae": 0.0808558464050293,
+    "latent": 0.0013589859008789062,
+    "unet": 0.04560542106628418
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 102.0,
+    "rss_anon_peak_mib": 841.16015625,
+    "rss_file_peak_mib": 469.47265625,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 8622.640625,
+    "sys_swap_used_max_mib": 6695.4140625,
+    "swap_in_pages": null,
+    "swap_out_pages": null,
+    "major_faults": null,
+    "temp_max": 60.03,
+    "sm_clock_mean": 1500.0,
+    "samples": 1
+  }
+}

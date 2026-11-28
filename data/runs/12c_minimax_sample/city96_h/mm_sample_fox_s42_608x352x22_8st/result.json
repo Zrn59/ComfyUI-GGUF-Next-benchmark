@@ -1,0 +1,31 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "unet",
+    "node_type": "UnetLoaderGGUF",
+    "exception_type": "ValueError",
+    "exception_message": "This model is not currently supported - (Unknown model architecture!)\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__city96__h/custom_nodes/ComfyUI-GGUF/nodes.py\", line 169, in load_unet\n    sd, extra = gguf_sd_loader(unet_path)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__city96__h/custom_nodes/ComfyUI-GGUF/loader.py\", line 105, in gguf_sd_loader\n    raise ValueError(f\"This model is not currently supported - ({e})\")\n"
+  ],
+  "prompt_id": "f5df8469-ea19-467b-baac-c3c3f43cbe38",
+  "t_submit": 1795697762.0026975,
+  "t_exec_start": 1795697762.0049608,
+  "t_end": 1795697762.0589986,
+  "wall_s": 0.056301116943359375,
+  "cached_nodes": [],
+  "node_s": {
+    "lat": 0.007233619689941406,
+    "ksel": 0.0010707378387451172,
+    "noise": 0.000728607177734375,
+    "unet": 0.04326629638671875
+  },
+  "files": [],
+  "mem": {}
+}

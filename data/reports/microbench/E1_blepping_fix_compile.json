@@ -1,0 +1,267 @@
+{
+ "pack": "blepping_fix",
+ "sha": "8b5182df43eb7ab29a4e4007f53f14abb33f599c",
+ "compile": true,
+ "torch": "2.12.1+cu132",
+ "gguf": null,
+ "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "results": [
+  {
+   "qtype": "IQ1_M",
+   "file": "Qwen3-4B-UD-IQ1_M.gguf",
+   "tensor": "blk.2.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "error": "KeyError: <GGMLQuantizationType.IQ1_M: 29>"
+  },
+  {
+   "qtype": "IQ1_S",
+   "file": "Qwen3-4B-UD-IQ1_S.gguf",
+   "tensor": "blk.0.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "error": "KeyError: <GGMLQuantizationType.IQ1_S: 19>"
+  },
+  {
+   "qtype": "IQ2_S",
+   "file": "Qwen3-4B-UD-IQ2_M.gguf",
+   "tensor": "blk.2.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "error": "KeyError: <GGMLQuantizationType.IQ2_S: 22>"
+  },
+  {
+   "qtype": "IQ2_XS",
+   "file": "Qwen3-4B-UD-IQ2_M.gguf",
+   "tensor": "blk.7.attn_k.weight",
+   "shape": [
+    1024,
+    2560
+   ],
+   "numel": 2621440,
+   "error": "KeyError: <GGMLQuantizationType.IQ2_XS: 17>"
+  },
+  {
+   "qtype": "IQ2_XXS",
+   "file": "Qwen3-4B-UD-IQ2_XXS.gguf",
+   "tensor": "blk.0.ffn_gate.weight",
+   "shape": [
+    9728,
+    2560
+   ],
+   "numel": 24903680,
+   "error": "KeyError: <GGMLQuantizationType.IQ2_XXS: 16>"
+  },
+  {
+   "qtype": "IQ3_S",
+   "file": "anima-turbo-v1.1-IQ3_M-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "error": "KeyError: <GGMLQuantizationType.IQ3_S: 21>"
+  },
+  {
+   "qtype": "IQ3_XXS",
+   "file": "anima-turbo-v1.1-IQ3_XXS-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "error": "KeyError: <GGMLQuantizationType.IQ3_XXS: 18>"
+  },
+  {
+   "qtype": "IQ4_NL",
+   "file": "anima-turbo-v1.1-IQ4_NL-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 5.861482000909746,
+   "ms_fp32": 5.997174012009054,
+   "path": "torch"
+  },
+  {
+   "qtype": "IQ4_XS",
+   "file": "anima-turbo-v1.1-IQ4_XS-synthetic.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 6.292720965575427,
+   "ms_fp32": 6.354179990012199,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q2_K",
+   "file": "anima-turbo-v1.1-Q2_K-city96tools.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.46827198821119964,
+   "ms_fp32": 0.8395560143981129,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q3_K",
+   "file": "anima-turbo-v1.1-Q3_K_M.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.48890651669353247,
+   "ms_fp32": 0.8580599969718605,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q4_0",
+   "file": "anima-turbo-v1.1-Q4_0.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.5050894687883556,
+   "ms_fp32": 0.8730720146559179,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q4_1",
+   "file": "anima-turbo-v1.1-Q4_0.gguf",
+   "tensor": "blocks.0.mlp.layer2.weight",
+   "shape": [
+    2048,
+    8192
+   ],
+   "numel": 16777216,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.28102449141442776,
+   "ms_fp32": 0.4688709741458297,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q4_K",
+   "file": "flux1-schnell-Q4_K_S.gguf",
+   "tensor": "double_blocks.0.img_mlp.0.weight",
+   "shape": [
+    12288,
+    3072
+   ],
+   "numel": 37748736,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.5808465066365898,
+   "ms_fp32": 1.0164094856008887,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q5_0",
+   "file": "anima-turbo-v1.1-Q5_0.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.5261889891698956,
+   "ms_fp32": 0.8941995038185269,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q5_1",
+   "file": "anima-turbo-v1.1-Q5_0.gguf",
+   "tensor": "blocks.0.mlp.layer2.weight",
+   "shape": [
+    2048,
+    8192
+   ],
+   "numel": 16777216,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.2929924812633544,
+   "ms_fp32": 0.47987946891225874,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q5_K",
+   "file": "anima-turbo-v1.1-Q5_K_M.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.5473119963426143,
+   "ms_fp32": 0.9799899999052286,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q6_K",
+   "file": "anima-turbo-v1.1-Q6_K.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.585237517952919,
+   "ms_fp32": 0.9718935179989785,
+   "path": "torch"
+  },
+  {
+   "qtype": "Q8_0",
+   "file": "anima-turbo-v1.1-Q8_0.gguf",
+   "tensor": "llm_adapter.embed.weight",
+   "shape": [
+    32128,
+    1024
+   ],
+   "numel": 32899072,
+   "exact_fp32": true,
+   "max_abs_fp32": 0.0,
+   "ms_fp16": 0.5920779949519783,
+   "ms_fp32": 0.9610859560780227,
+   "path": "torch"
+  }
+ ]
+}

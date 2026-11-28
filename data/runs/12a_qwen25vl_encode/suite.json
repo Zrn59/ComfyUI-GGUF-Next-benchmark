@@ -1,0 +1,82 @@
+{
+ "description": "Qwen2.5-VL-7B Q4_K_M (+ mmproj in the folder) as the Qwen-Image text encoder (CLIPLoader(GGUF) type qwen_image), default memory mode. Conditioning saved per pack -> compat + bit identity.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 3600,
+ "groups": [
+  {
+   "id": "city96_h",
+   "pack": "city96",
+   "helpers": true,
+   "params_suffix": "city96"
+  },
+  {
+   "id": "next_h",
+   "pack": "next",
+   "helpers": true,
+   "params_suffix": "next"
+  },
+  {
+   "id": "leejet_h",
+   "pack": "leejet",
+   "helpers": true,
+   "params_suffix": "leejet"
+  },
+  {
+   "id": "molbal_h",
+   "pack": "molbal",
+   "helpers": true,
+   "params_suffix": "molbal"
+  },
+  {
+   "id": "nif00_h",
+   "pack": "nif00",
+   "helpers": true,
+   "params_suffix": "nif00"
+  },
+  {
+   "id": "chriscole_h",
+   "pack": "chriscole",
+   "helpers": true,
+   "params_suffix": "chriscole"
+  },
+  {
+   "id": "calcuis_h",
+   "pack": "calcuis",
+   "helpers": true,
+   "params_suffix": "calcuis"
+  },
+  {
+   "id": "rebel_h",
+   "pack": "rebel",
+   "helpers": true,
+   "params_suffix": "rebel"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "qwen25vl_F1",
+   "workflow": "qwenvl_encode",
+   "timeout": 3600,
+   "params": {
+    "te": "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "cond_name": "qwen25vl_F1"
+   }
+  },
+  {
+   "id": "qwen25vl_F2",
+   "workflow": "qwenvl_encode",
+   "timeout": 3600,
+   "params": {
+    "te": "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "cond_name": "qwen25vl_F2"
+   }
+  }
+ ],
+ "name": "12a_qwen25vl_encode"
+}

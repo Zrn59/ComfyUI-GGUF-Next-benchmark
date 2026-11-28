@@ -1,0 +1,105 @@
+{
+  "suite": "13_decode",
+  "group": "decode_h",
+  "job": "dec_ltx__nif00",
+  "index_in_group": 1,
+  "workflow": "ltx_decode",
+  "params": {
+    "video_latent": "/mnt/nvme-data/gguf-bench/runs/07c_ltx_stage1_forks/nif00_h/outputs/ltx_Q4_K_M_fox_s42_640x352x97/latent_00001_.latent",
+    "audio_latent": "/mnt/nvme-data/gguf-bench/runs/07c_ltx_stage1_forks/nif00_h/outputs/ltx_Q4_K_M_fox_s42_640x352x97/save_alatent_00001_.latent",
+    "tile": 256,
+    "overlap": 32,
+    "ttile": 32,
+    "toverlap": 8
+  },
+  "api_prompt": {
+    "vlat": {
+      "class_type": "BenchLoadLatentFile",
+      "inputs": {
+        "path": "/mnt/nvme-data/gguf-bench/runs/07c_ltx_stage1_forks/nif00_h/outputs/ltx_Q4_K_M_fox_s42_640x352x97/latent_00001_.latent"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecodeTiled",
+      "inputs": {
+        "samples": [
+          "vlat",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ],
+        "tile_size": 256,
+        "overlap": 32,
+        "temporal_size": 32,
+        "temporal_overlap": 8
+      }
+    },
+    "alat": {
+      "class_type": "BenchLoadLatentFile",
+      "inputs": {
+        "path": "/mnt/nvme-data/gguf-bench/runs/07c_ltx_stage1_forks/nif00_h/outputs/ltx_Q4_K_M_fox_s42_640x352x97/save_alatent_00001_.latent"
+      }
+    },
+    "avae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+      }
+    },
+    "adecode": {
+      "class_type": "LTXVAudioVAEDecode",
+      "inputs": {
+        "samples": [
+          "alat",
+          0
+        ],
+        "audio_vae": [
+          "avae",
+          0
+        ]
+      }
+    },
+    "video": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "audio": [
+          "adecode",
+          0
+        ],
+        "fps": 24
+      }
+    },
+    "save_video": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "video",
+          0
+        ],
+        "filename_prefix": "dec_ltx__nif00/save_video",
+        "format": "auto",
+        "codec": "auto"
+      }
+    }
+  },
+  "pack_id": "next",
+  "pack_sha": "29360ec14789022466fae4bfa8af261315d59c66",
+  "pack_repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

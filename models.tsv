@@ -1,0 +1,120 @@
+# category	file	size_bytes_approx_GB	sha256	source	suites
+vae	ae.safetensors	0.34	afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38	Comfy-Org/z_image_turbo/split_files/vae/ae.safetensors	04,05,08,09,10,11,15a,15c,16a,16c,17b,17c,17d,18a,20a,20b,20c,20g
+diffusion_models	anima-base-v1.0-Q4_K_M.gguf	1.38	bd56586c0d40bddc52395de1a2cab5dab2344d13012b0a8677fdca5905a4bcdc	Abiray/Anima-base-v1.0-GGUF/anima-base-v1.0-Q4_K_M.gguf	03
+diffusion_models	anima-base-v1.0-Q8_0.gguf	2.24	462b913268313ea64924d84de0889867fcb24a129d0940e33d4648d4d6286fa9	Abiray/Anima-base-v1.0-GGUF/anima-base-v1.0-Q8_0.gguf	03,16b
+diffusion_models	anima-base-v1.0.safetensors	4.18	bd43b7cffe1ed1153d9c41e7beb2f18cb1273eafbaa3af3edd6a173dc90a006e	circlestone-labs/Anima/split_files/diffusion_models/anima-base-v1.0.safetensors	03
+loras	anima-turbo-lora-v0.2.safetensors	0.15	1b55e40bdb1d0e5a78cb498f245fccfdaae97823265db957d2aabdcf4cd3caf1	рабочая установка автора Next (турбо-LoRA для Anima base; источник в стенде не записан)	03,16b
+diffusion_models	anima-turbo-v1.1-BF16-city96convert.gguf	4.18	68c37dd2c527c6c53c612f15b11e63f16323b7efe2f6732bc7749b1a418032c8	собран для теста: city96 tools/convert.py (no quantization)	03
+diffusion_models	anima-turbo-v1.1-IQ1_S-synthetic.gguf	0.44	be4fc54afe54d7543e906fe393cb19e85ed356e8d69ff5b444a937933c63945b	собран для теста: llama.cpp b3962 `llama-quantize` (патч city96, запрет IQ снят) из `anima-turbo-v1.1.safetensors`, равномерная imatrix	16b
+diffusion_models	anima-turbo-v1.1-IQ2_XS-synthetic.gguf	0.64	475829f2e5d779466dc062582ffcbebdd5de12f28549f262e667839eed4faf45	собран для теста: llama.cpp b3962 `llama-quantize` (патч city96, запрет IQ снят) из `anima-turbo-v1.1.safetensors`, равномерная imatrix	16b,16c
+diffusion_models	anima-turbo-v1.1-IQ2_XXS-synthetic.gguf	0.57	cf0aa2ad1adf5eebabf3ee0e3fdbbc3ec6d8690c2b6da63e7b54d8d750dc778b	собран для теста: llama.cpp b3962 `llama-quantize` (патч city96, запрет IQ снят) из `anima-turbo-v1.1.safetensors`, равномерная imatrix	16b
+diffusion_models	anima-turbo-v1.1-IQ3_M-synthetic.gguf	0.93	86db8e7f2caca263ab06e2085e06e567b90d65960cdc4cd031eebcb416e0a181	собран для теста: city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	03
+diffusion_models	anima-turbo-v1.1-IQ3_XXS-synthetic.gguf	0.83	794caa8c752e7710f2abd3e54699311e135178fdb549be28393e891016a981e5	собран для теста: city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	03,08,16c,20e
+diffusion_models	anima-turbo-v1.1-IQ4_NL-synthetic.gguf	1.20	bd3b7be6af4504d188a61a62b1a7d2e48ae015488fd6bfdd4858ecd823c28fa7	собран для теста: city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	03
+diffusion_models	anima-turbo-v1.1-IQ4_XS-synthetic.gguf	1.14	7651883a6664905da0170361a6687718860a4657271201c43327a5620d764f2a	собран для теста: city96 convert.py + llama.cpp b3962 + city96 lcpp.patch (IQ exclusion removed)	03,08
+diffusion_models	anima-turbo-v1.1-Q2_K-city96tools.gguf	0.74	13b9244aa7c4b59f4b0ac752bb053d4c86b74f1ac95c1946a6e46cc7ce488afc	собран для теста: city96 convert.py + llama.cpp b3962 + city96 lcpp.patch	03
+diffusion_models	anima-turbo-v1.1-Q3_K_M.gguf	1.02	69af190a5ac1befeea4afe0d0c87fb38b81c0fa753d22069199cf629e3b4fe03	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q3_K_M.gguf	01,02,08,10
+diffusion_models	anima-turbo-v1.1-Q4_0.gguf	1.24	8e57a293c36788ea646460108e6f9c43d80e608f82f24fe1adf110dd2114c712	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q4_0.gguf	01
+diffusion_models	anima-turbo-v1.1-Q4_K_M.gguf	1.38	709fceeec6b4f0eb155330c83fd2539406e86c01e431407276a1f31095484782	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q4_K_M.gguf	00,01,02,03,08,09,10,11,16c,20c,20e
+diffusion_models	anima-turbo-v1.1-Q5_0.gguf	1.49	fccd191beb53d3f0d600612670c00b4eff99d17888baa4c7de8f13f4eb41c94e	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q5_0.gguf	01
+diffusion_models	anima-turbo-v1.1-Q5_K_M.gguf	1.56	1169ea9a0e9fafde7c8cb6c70c1bf62e3d7512fef0174e47b740acb6ea0d5678	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q5_K_M.gguf	01
+diffusion_models	anima-turbo-v1.1-Q6_K.gguf	1.74	0b916b1544542895fcac368fda60c3ff206d2cdb39cb47aba8f7329c3dce6b13	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q6_K.gguf	01
+diffusion_models	anima-turbo-v1.1-Q8_0.gguf	2.24	74d6c9251f34bc4152fda460dd7befaa9cec79946c270a378fee3d33048153bd	vanes430/Anima-Turbo-V1.1-GGUF/anima-turbo-v1.1-Q8_0.gguf	01,02,03,08,10,20e
+diffusion_models	anima-turbo-v1.1-TQ1_0-synthetic.gguf	0.47	d0166904dbf54aab55d4386238cecbae74a2e105a5e3e9ea4a72722dcf638797	собран для теста: llama.cpp b3962 `llama-quantize` (патч city96, запрет IQ снят) из `anima-turbo-v1.1.safetensors`, равномерная imatrix	16b,16c
+diffusion_models	anima-turbo-v1.1-TQ2_0-synthetic.gguf	0.57	209bcc70fd654061bb0f86a65985ccc877ec22f2c85cac4b71adc740a7db6db4	собран для теста: llama.cpp b3962 `llama-quantize` (патч city96, запрет IQ снят) из `anima-turbo-v1.1.safetensors`, равномерная imatrix	16b
+diffusion_models	anima-turbo-v1.1.safetensors	4.18	fba11953276b57edf59d1dc4f1857ac05aa079c56f982b4d7c20298d57d3f7eb	circlestone-labs/Anima/split_files/diffusion_models/anima-turbo-v1.1.safetensors	00,01,03,08,10,20e
+text_encoders	byt5_small_glyphxl_fp16.safetensors	0.44	516910bb4c9b225370290e40585d1b0e6c8cd3583690f7eec2f7fb593990fb48	Comfy-Org/HunyuanVideo_1.5_repackaged/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors	16a
+diffusion_models	Chroma1-HD-Q4_K_M.gguf	5.57	086f561e371d442b82b2c3689149da75046754c62a35293932cda397fc2bf9d2	silveroxides/Chroma1-HD-GGUF/Chroma1-HD-Q4_K_M.gguf	16a
+loras	Classic_Painting_Z_Image_Turbo_v1.safetensors	0.17	8beebb73725ec10ad21155d91c1d7667cb9a05544e8b2dfa0cbd72f5fa64a27b	renderartist/Classic-Painting-Z-Image-Turbo-LoRA/Classic_Painting_Z_Image_Turbo_v1_renderartist_1750.safetensors	18a
+text_encoders	clip_g.safetensors	1.39	ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4	Comfy-Org/stable-diffusion-3.5-fp8/text_encoders/clip_g.safetensors	16a
+text_encoders	clip_g_hidream.safetensors	1.39	3771e70e36450e5199f30bad61a53faae85a2e02606974bcda0a6a573c0519d5	Comfy-Org/HiDream-I1_ComfyUI/split_files/text_encoders/clip_g_hidream.safetensors	16a
+text_encoders	clip_l.safetensors	0.25	660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd	comfyanonymous/flux_text_encoders/clip_l.safetensors	05,15a,15c,16a,16c,17b,17c,17d,18a,20a,20b,20c
+text_encoders	clip_l_hidream.safetensors	0.25	706fdb88e22e18177b207837c02f4b86a652abca0302821f2bfa24ac6aea4f71	Comfy-Org/HiDream-I1_ComfyUI/split_files/text_encoders/clip_l_hidream.safetensors	16a
+diffusion_models	ernie-image-turbo-Q4_K_M.gguf	5.02	ed3e035b631da47b0469b314dcce0afc3618fc9386f1af3d3e28710181e21d93	unsloth/ERNIE-Image-Turbo-GGUF/ernie-image-turbo-Q4_K_M.gguf	16a,20f
+diffusion_models	flux-2-klein-4b-Q4_0.gguf	2.46	d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4	leejet/FLUX.2-klein-4B-GGUF/flux-2-klein-4b-Q4_0.gguf	16a
+loras	FLUX-dev-lora-add_details.safetensors	0.69	6f0d6648babfeafa79d67559c163b8f8639a067e6d30d87e0c65b4071db2bca0	Shakker-Labs/FLUX.1-dev-LoRA-add-details/FLUX-dev-lora-add_details.safetensors	18a
+diffusion_models	flux1-dev-Q4_K_S.gguf	6.81	75bb19459b5240c9f373b5af527584af15b675867fa142efadf7478d6abbf62b	city96/FLUX.1-dev-gguf/flux1-dev-Q4_K_S.gguf	16a,17b,18a
+diffusion_models	flux1-schnell-bf16.safetensors	23.78	9403429e0052277ac2a87ad800adece5481eecefd9ed334e1f348723621d2a0a	black-forest-labs/FLUX.1-schnell/flux1-schnell.safetensors	20b
+diffusion_models	flux1-schnell-Q2_K.gguf	4.01	a385011cab7487d5a04785446e59b405ffb642f0de867b4c8f3a7a0a077599b0	city96/FLUX.1-schnell-gguf/flux1-schnell-Q2_K.gguf	05
+diffusion_models	flux1-schnell-Q4_K_S.gguf	6.78	4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973	city96/FLUX.1-schnell-gguf/flux1-schnell-Q4_K_S.gguf	05,16c,18a,20a,20c
+diffusion_models	flux1-schnell-Q8_0.gguf	12.69	f6694941193b10148dbf1f0f498d4ccd3e9875c127fc53946213b68580c66f10	city96/FLUX.1-schnell-gguf/flux1-schnell-Q8_0.gguf	05,15a,15c,17b,17c,17d,18a,20a
+vae	flux2-vae.safetensors	0.34	d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5	Comfy-Org/flux2-dev/split_files/vae/flux2-vae.safetensors	16a,20f
+diffusion_models	flux3-image-klein-Q4_0.gguf	3.51	22d0b1fa05f5ef63fa68eebe801a680e0456cb786af28be5952e10fb5c9004b2	leejet/flux-3-image-klein-GGUF/flux3-image-klein-Q4_0.gguf	16a
+loras	flux_xlabs_realism_lora.safetensors	0.02	0a83a924b822b70b5e458d27935ebfa7713edaee04ff9f194209525354031eca	XLabs-AI/flux-RealismLora/lora.safetensors	18a
+text_encoders	gemma-2-2b-it-Q8_0.gguf	2.78	2d448a9aab894b8e8e18168cf3f490cb9f65632222f29f93514ac9ecc754debe	bartowski/gemma-2-2b-it-GGUF/gemma-2-2b-it-Q8_0.gguf	16a,20d
+text_encoders	gemma-3-4b-it-Q8_0.gguf	4.13	81bf0583ab5bad155a5a3b15d155a880a1a1e4f7de2de5c06f10f64ac49f8336	unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf	16a,20g
+text_encoders	gemma4-12b-with-proj-ltx-2.5-Q5_K_M.gguf	9.51	1d35d4fbfa34cca1513d8e9fdd77c0573778b21ffdcbe4ca9c906f37a8c502f9	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	07a
+diffusion_models	hidream-i1-fast-Q3_K_M.gguf	8.77	a68cffe2b34e2b54c73e7d7ad15b6c28ccb014b8c0a7e115b6d36915be06e617	city96/HiDream-I1-Fast-gguf/hidream-i1-fast-Q3_K_M.gguf	16a
+diffusion_models	hunyuanvideo1.5_480p_t2v-Q4_K_M.gguf	5.09	3b6c3a2703b07e14538993cadca08a5364822f93a303665204c055ffe254aea8	jayn7/HunyuanVideo-1.5_T2V_480p-GGUF/480p/hunyuanvideo1.5_480p_t2v-Q4_K_M.gguf	16a
+loras	hunyuanvideo1.5_t2v_480p_lightx2v_4step_lora_rank_32_bf16.safetensors	0.34	8fef6f9b9f2f6aa5259166e78b10a022485391dababc6a8c68585fddd31d5d62	Comfy-Org/HunyuanVideo_1.5_repackaged/split_files/loras/hunyuanvideo1.5_t2v_480p_lightx2v_4step_lora_rank_32_bf16.safetensors	16a
+vae	hunyuanvideo15_vae_fp16.safetensors	2.52	e7c3091949c27e2d55ae6d5df917b99dadfebbf308e5a50d0ade0d16c90297ae	Comfy-Org/HunyuanVideo_1.5_repackaged/split_files/vae/hunyuanvideo15_vae_fp16.safetensors	16a
+diffusion_models	ideogram4-Q4_0.gguf	5.64	08431d93824e56513cccc84a4d10d327df992cff5b5a0dcfdc739f4d50c2cc9e	leejet/ideogram-4-GGUF/ideogram4-Q4_0.gguf	16a,20f
+diffusion_models	ideogram4_uncond-Q4_0.gguf	5.64	2ac9c57c32dead6953da2985656cadd801991a993bd3d5205d3ac1a96686b45a	leejet/ideogram-4-GGUF/ideogram4_uncond-Q4_0.gguf	16a,20f
+text_encoders	jina_clip_v2_bf16.safetensors	1.12	149c302aecd9cda9985f16f1330611925f1f7875dcdbe57df296f210e6ab0d73	Comfy-Org/NewBie-Image-Exp0.1/split_files/text_encoders/jina_clip_v2_bf16.safetensors	16a,20g
+diffusion_models	Krea-2-Turbo-Q4_K_M.gguf	7.22	273a98be1afe317bc7228403b6434647eaf866cebe6aff1980c401b950473807	realrebelai/KREA-2_GGUFs/TURBO/Krea-2-Turbo-Q4_K_M.gguf	16a
+loras	krea2_darkbrush.safetensors	0.47	f47c4316dd93af66e0518c93b582f459571d4925b519133770c73a52cd5db7c6	Comfy-Org/Krea-2/loras/krea2_darkbrush.safetensors	16a
+vae	ltx-2.5-audio-vae-bf16.safetensors	0.36	c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	07b,07c,13,15b,16d,17e
+diffusion_models	LTX-2.5-Distilled-Q4_K_M.gguf	15.69	0f51eb0d82b19bddbfb3b0371a65217844ea03750f27dd733528f22152e0e0d0	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	07b,07c,15b,16d,17e
+latent_upscale_models	ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors	1.00	eb5a71fe4068ee87ccdb1c3aa635e547ca76bd2d30ae20ae889f2c325c0677e8	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	16d
+vae	ltx-2.5-video-vae-bf16.safetensors	1.47	847e14ca7f3355debca0cea4eaa24ac0fbcdf0061da054ac89ca638a869ddba3	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	07b,07c,13,15b,16d,17e
+text_encoders	Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf	4.92	7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c	bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf	16a,20d
+vae	minimax_h3_audio_vae_fp32.safetensors	0.61	8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	13,14,18b
+loras	minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors	1.96	2339acdf19bfe123f46b971ea35d367a84adb85de43627e1eceafa5a5b2b111e	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	14,18b
+diffusion_models	minimax_h3_fl2va_pruned-Q4_K.gguf	11.42	dd948e08ad0ba3c71bd42f368e283dd82e790f5122a63b276e22a3e0283d0c10	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	12c,14,15b,17e,18b
+vae	minimax_h3_video_vae_fp16.safetensors	5.21	7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	12b,12d,13,14,18b
+text_encoders	Ministral-3-3B-Base-2512.Q8_0.gguf	3.65	c1ebaae8988cf02733a6eaa8d2b1e805f04bc232dd7003a7c28b9b944e77b085	mradermacher/Ministral-3-3B-Base-2512-GGUF/Ministral-3-3B-Base-2512.Q8_0.gguf	16a,20d,20f
+text_encoders	mmproj-F16.gguf (Qwen3-VL-4B)	0.84	1b9f4e92f0fbda14d7d7b58baed86039b8a980fe503d9d6a9393f25c0028f1fc	unsloth/Qwen3-VL-4B-Instruct-GGUF/mmproj-F16.gguf	16a,20d
+text_encoders	mmproj-F16.gguf (Qwen3-VL-8B)	1.16	d406d03ebabefdef86a2c86bf0c1b65f9e046f7a81c218f25de4931b46a07fc4	unsloth/Qwen3-VL-8B-Instruct-GGUF/mmproj-F16.gguf	16a,20d,20f
+diffusion_models	NetaYumev2plus_unet_q4_k_m.gguf	2.13	bf99651268b87be78f1e5af5bf7ff98b516b14e60e8fc286cd65e28b4b364769	Immac/NetaYume-Lumina-Image-2.0-GGUF/NetaYumev2plus_unet_q4_k_m.gguf	16a
+diffusion_models	NewBie-Image-Exp0.1-bf16.safetensors	6.97	b8ed0f26c0b90b70a5a2ef0f69041529af7fbfef206f773c07d6cd1d56d77ef8	Comfy-Org/NewBie-Image-Exp0.1/split_files/diffusion_models/NewBie-Image-Exp0.1-bf16.safetensors	16a,20g
+loras	pixel_art_style_z_image_turbo.safetensors	0.17	09b1b45ceed0202929bca528e51b50208d0160f4e9d2ba0f42cb7e739a43577f	tarn59/pixel_art_style_lora_z_image_turbo/pixel_art_style_z_image_turbo.safetensors	18a
+diffusion_models	qwen-image-2.1-turbo-Q4_K_M.gguf	4.20	8940e8b522af886e0c0f5afddf720e82dd223cb9a43580b5f61c4d740452ac20	unsloth/Qwen-Image-2.1-Turbo-GGUF/qwen-image-2.1-turbo-Q4_K_M.gguf	16a,20f
+loras	Qwen-Image-Lightning-8steps-V1.0.safetensors	1.70	07b5a999881437f63124979844ba1949ce2438f65b6220628a196a7d30a4fff9	lightx2v/Qwen-Image-Lightning/Qwen-Image-Lightning-8steps-V1.0.safetensors	16a
+text_encoders	Qwen2.5-VL-7B-Instruct-abliterated.mmproj-f16.gguf	1.35	9aba1fb82e0faa1643da54d1dbfc90958e2f2b71ebd2f9ccad0a354713c435df	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	12a,16a,20d
+text_encoders	Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf	4.68	adc8b3a0478606fc1a5dd3b61bff9756f9f66ca9affd92e91ff4135e553621c9	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	12a,16a,20d
+text_encoders	Qwen3-0.6B-Base.IQ4_XS.gguf	0.37	0ac59732046acd63dfe74050e76946f686e1b2580dcf8de01c2a387b3efc5b84	mradermacher/Qwen3-0.6B-Base-GGUF/Qwen3-0.6B-Base.IQ4_XS.gguf	03
+text_encoders	Qwen3-0.6B-Base.Q4_K_M.gguf	0.40	1c728e4fe4abb28cde33b59cd66396e62b2ef755f53db44cdb54e9655b863782	mradermacher/Qwen3-0.6B-Base-GGUF/Qwen3-0.6B-Base.Q4_K_M.gguf	03
+text_encoders	Qwen3-0.6B-Base.Q8_0.gguf	0.64	4b088f1793f6cba9f0c2f77ab835ef6734f205c2159168698c6e1a51b7df168a	mradermacher/Qwen3-0.6B-Base-GGUF/Qwen3-0.6B-Base.Q8_0.gguf	03
+text_encoders	Qwen3-4B-IQ4_XS.gguf	2.27	82aa8394fd5b43eea0c287c88ae932b22f90e192e1288cff94bc39e2d5a97c01	unsloth/Qwen3-4B-GGUF/Qwen3-4B-IQ4_XS.gguf	04
+text_encoders	Qwen3-4B-Q4_K_M.gguf	2.50	f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a	unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf	04,08,10
+text_encoders	Qwen3-4B-Q8_0.gguf	4.28	eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d	unsloth/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf	04,16a,20d
+text_encoders	Qwen3-4B-UD-IQ1_M.gguf	1.14	be85300f9bee244206991b46631eb937ff46917a241ad5e396fcb8beee4fc55b	unsloth/Qwen3-4B-GGUF/Qwen3-4B-UD-IQ1_M.gguf	04
+text_encoders	Qwen3-4B-UD-IQ1_S.gguf	1.08	bdc1138cb754d50dd4cc226597d307dd1f011710a8ddf8c68bb25e7fd215e470	unsloth/Qwen3-4B-GGUF/Qwen3-4B-UD-IQ1_S.gguf	04,16c,20d
+text_encoders	Qwen3-4B-UD-IQ2_M.gguf	1.53	c9ae27462f4edf0fdce39d41f6c129be7907d1c4ebe26c1298b30bc1bbac6c9f	unsloth/Qwen3-4B-GGUF/Qwen3-4B-UD-IQ2_M.gguf	04,16c
+text_encoders	Qwen3-4B-UD-IQ2_XXS.gguf	1.26	2c41173a2bcd7a5c1f53524cb0efef1f5ee647523d8c1988be71a943d9a70e5c	unsloth/Qwen3-4B-GGUF/Qwen3-4B-UD-IQ2_XXS.gguf	04,08,10,20d
+text_encoders	Qwen3-4B-UD-IQ3_XXS.gguf	1.67	f288d0748fca57526304df6e4648b126f7e900ef48b4adbea4ac553063593306	unsloth/Qwen3-4B-GGUF/Qwen3-4B-UD-IQ3_XXS.gguf	04
+text_encoders	Qwen3-4B-UD-Q4_K_XL.gguf	2.55	f6e3fb6c2cdc869d16e66c719e94f2c02095d195967230e759a2d77fe814c71f	unsloth/Qwen3-4B-GGUF/Qwen3-4B-UD-Q4_K_XL.gguf	04
+text_encoders	Qwen3-VL-32B-Instruct-MiniMax-H3-L0-49-mmproj-BF16.gguf	1.20	f42400deb87085f1e76159a92aedd276050c665c72423597413d341c36c18c71	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	12b,12d,14,18b
+text_encoders	Qwen3-VL-32B-Instruct-MiniMax-H3-L0-49-UD-Q2_K_XL.gguf	9.57	1ec1ff5754c465f4218ea799a26aaaf3911313550c95a1e77dbf0e45a4a100c5	рабочая установка автора Next (репозиторий-источник в стенде не записан, идентичность — по sha256)	12b,12d,14,18b
+text_encoders	Qwen3-VL-4B-Instruct-Q4_K_M.gguf	2.50	d4dcd426bfba75752a312b266b80fec8136fbaca13c62d93b7ac41fa67f0492b	unsloth/Qwen3-VL-4B-Instruct-GGUF/Qwen3-VL-4B-Instruct-Q4_K_M.gguf	16a,20d
+text_encoders	Qwen3-VL-8B-Instruct-Q4_K_M.gguf	5.03	108e7ff92b78eefd3db4741885104acba514255c11b617d3c7b197a5f46efe89	unsloth/Qwen3-VL-8B-Instruct-GGUF/Qwen3-VL-8B-Instruct-Q4_K_M.gguf	16a,20d,20f
+text_encoders	qwen_3_06b_base.safetensors	1.19	cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba	circlestone-labs/Anima/split_files/text_encoders/qwen_3_06b_base.safetensors	00,01,02,03,08,09,10,11,16b,16c,20c,20e
+text_encoders	qwen_3_4b.safetensors	8.04	6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a	Comfy-Org/z_image_turbo/split_files/text_encoders/qwen_3_4b.safetensors	04,09,10,11,15a,15c,17b,17c,17d,18a,20a
+diffusion_models	Qwen_Image-Q3_K_M.gguf	9.68	d9958f02f4ff618de4c81e35c2455e1718c24e0b64825fff5d4add5567712830	QuantStack/Qwen-Image-GGUF/Qwen_Image-Q3_K_M.gguf	16a
+diffusion_models	qwen_image_2.1-Q4_0.gguf	4.20	8d992dc95dcbf13196a4aca893697fb56a5c9263e19e7b40c898be2cf29e9147	leejet/Qwen-Image-2.1-GGUF/qwen_image_2.1-Q4_0.gguf	16a,20f
+vae	qwen_image_2.1_vae_bf16.safetensors	0.68	bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9	Comfy-Org/Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors	16a,20f
+vae	qwen_image_vae.safetensors	0.25	a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f	circlestone-labs/Anima/split_files/vae/qwen_image_vae.safetensors	00,01,02,03,08,09,10,11,16a,16b,16c,20c,20e
+diffusion_models	sd3.5_large_turbo-Q4_0.gguf	4.77	ac5e330d0e37a95771cee03efe50370dce79bf08119b6a74c5739196b9906678	city96/stable-diffusion-3.5-large-turbo-gguf/sd3.5_large_turbo-Q4_0.gguf	16a
+diffusion_models	sd3.5_medium-Q4_K_M.gguf	1.79	52583387a77ebb5d3bcadf06403e3d4fde117dbb6c6cea6a50a2c7dd3521020a	city96/stable-diffusion-3.5-medium-gguf/sd3.5_medium-Q4_K_M.gguf	16a
+vae	sd35_vae.safetensors	0.17	8f53304a79335b55e13ec50f63e5157fee4deb2f30d5fae0654e2b2653c109dc	stabilityai/stable-diffusion-3.5-medium/vae/diffusion_pytorch_model.safetensors	16a
+text_encoders	t5-v1_1-xxl-encoder-Q4_K_M.gguf	2.90	6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4	city96/t5-v1_1-xxl-encoder-gguf/t5-v1_1-xxl-encoder-Q4_K_M.gguf	05
+text_encoders	t5-v1_1-xxl-encoder-Q8_0.gguf	5.06	9ec60f6028534b7fe5af439fcb535d75a68592a9ca3fcdeb175ef89e3ee99825	city96/t5-v1_1-xxl-encoder-gguf/t5-v1_1-xxl-encoder-Q8_0.gguf	05,15a,15c,16a,16c,17b,17c,17d,18a,20a,20b,20c,20d
+text_encoders	umt5-xxl-encoder-Q4_K_M.gguf	3.66	17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40	city96/umt5-xxl-encoder-gguf/umt5-xxl-encoder-Q4_K_M.gguf	06
+text_encoders	umt5-xxl-encoder-Q8_0.gguf	6.04	2521d4de0bf9e1cc6549866463ceae85e4ec3239bc6063f7488810be39033bbc	city96/umt5-xxl-encoder-gguf/umt5-xxl-encoder-Q8_0.gguf	06,17a,20a,20d
+diffusion_models	Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf	7.17	0a1166c9429630be04d5a9351abae7972acd18cee34ea52c130986ff1ab827b6	QuantStack/Wan2.2-T2V-A14B-GGUF/HighNoise/Wan2.2-T2V-A14B-HighNoise-Q3_K_M.gguf	17a
+diffusion_models	Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf	7.17	13bf25ca46c94d210bd20796093f2f6cec35d3331004c0e50ff0f961c7b68947	QuantStack/Wan2.2-T2V-A14B-GGUF/LowNoise/Wan2.2-T2V-A14B-LowNoise-Q3_K_M.gguf	17a
+diffusion_models	Wan2.2-TI2V-5B-Q3_K_S.gguf	2.29	2cc11c77652b47de2c5e47a3631fa09963404772879fdc006903abf6b2460e21	QuantStack/Wan2.2-TI2V-5B-GGUF/Wan2.2-TI2V-5B-Q3_K_S.gguf	06
+diffusion_models	Wan2.2-TI2V-5B-Q4_K_M.gguf	3.43	95b19697b7f98e65b0a543640e9ca7b4dfec32e2a6e3731e8e10708be52655e2	QuantStack/Wan2.2-TI2V-5B-GGUF/Wan2.2-TI2V-5B-Q4_K_M.gguf	06,20a
+diffusion_models	Wan2.2-TI2V-5B-Q8_0.gguf	5.40	57bece983817ab2f957546683bb670f13be7d99022d45674840cd999a050ea8f	QuantStack/Wan2.2-TI2V-5B-GGUF/Wan2.2-TI2V-5B-Q8_0.gguf	06
+loras	wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors	1.23	698321cb86bd30c4af06c9b84e656a1048c8cb54e06d50694536fb5de37fde41	Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors	17a
+loras	wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors	1.23	ec95216e614b3c132c11bfb387b11feedf62163150ccc9068bca8a189771e75a	Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors	17a
+diffusion_models	wan2.2_ti2v_5B_fp16.safetensors	10.00	456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e	Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors	06
+vae	wan2.2_vae.safetensors	1.41	e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156	Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/vae/wan2.2_vae.safetensors	06,20a
+vae	wan_2.1_vae.safetensors	0.25	2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b	Comfy-Org/Wan_2.2_ComfyUI_Repackaged/split_files/vae/wan_2.1_vae.safetensors	17a
+diffusion_models	z-image-turbo-Q2_K.gguf	2.31	84e9fc7512a783b07b86fa7f096ed0a27d33b1649e3da352bf5303775e6571b3	unsloth/Z-Image-Turbo-GGUF/z-image-turbo-Q2_K.gguf	04
+diffusion_models	z-image-turbo-Q3_K_M.gguf	2.70	398853e879a1323759ccdf277790d7892680975f929f43f6d2fc852d3d8ab2ab	unsloth/Z-Image-Turbo-GGUF/z-image-turbo-Q3_K_M.gguf	04
+diffusion_models	z-image-turbo-Q4_0.gguf	4.59	3da2a7650cbe4d18857c41ec3c6742c6dfd690c55d47a8b7ab0f01293740eb66	unsloth/Z-Image-Turbo-GGUF/z-image-turbo-Q4_0.gguf	04
+diffusion_models	z-image-turbo-Q4_K_M.gguf	3.85	4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c	unsloth/Z-Image-Turbo-GGUF/z-image-turbo-Q4_K_M.gguf	04,08,09,10,16c,18a,20a
+diffusion_models	z-image-turbo-Q5_K_M.gguf	4.62	53b6f401c922192403e362e342d84e80b39703a4debd93a45191b4dcee9a1bff	unsloth/Z-Image-Turbo-GGUF/z-image-turbo-Q5_K_M.gguf	04
+diffusion_models	z-image-turbo-Q8_0.gguf	7.22	f163d60b0eb427469510b8226243d196574a18139a2e40c017409cfbda95ecfe	unsloth/Z-Image-Turbo-GGUF/z-image-turbo-Q8_0.gguf	04,10,11,15a,15c,17b,17c,17d,18a,20a
+diffusion_models	z_image_turbo_bf16.safetensors	12.31	2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6	Comfy-Org/z_image_turbo/split_files/diffusion_models/z_image_turbo_bf16.safetensors	04

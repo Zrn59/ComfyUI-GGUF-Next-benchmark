@@ -1,0 +1,59 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "pos",
+    "node_type": "CLIPTextEncode",
+    "exception_type": "RuntimeError",
+    "exception_message": "mat1 and mat2 shapes cannot be multiplied (50x2560 and 1440x4096)\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/nodes.py\", line 79, in encode\n    return (clip.encode_from_tokens_scheduled(tokens), )\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 347, in encode_from_tokens_scheduled\n    pooled_dict = self.encode_from_tokens(tokens, return_pooled=return_pooled, return_dict=True)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 418, in encode_from_tokens\n    o = self.cond_stage_model.encode_token_weights(tokens)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd1_clip.py\", line 743, in encode_token_weights\n    out = getattr(self, self.clip).encode_token_weights(token_weight_pairs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd1_clip.py\", line 45, in encode_token_weights\n    o = self.encode(to_encode)\n        ^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd1_clip.py\", line 306, in encode\n    return self(tokens)\n           ^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd1_clip.py\", line 279, in forward\n    outputs = self.transformer(None, attention_mask_model, embeds=embeds, num_tokens=num_tokens, intermediate_output=intermediate_output, final_layer_norm_intermediate=self.layer_norm_hidden_state, dtype=torch.float32, embeds_info=embeds_info)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/llama.py\", line 1137, in forward\n    return self.model(input_ids, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/llama.py\", line 1057, in forward\n    comfy.model_prefetch.prefetch_queue_pop(\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/model_prefetch.py\", line 186, in prefetch_queue_pop\n    core()\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/llama.py\", line 1043, in core\n    output, current_kv = layer(\n                         ^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/llama.py\", line 802, in forward\n    x, present_key_value = self.self_attn(\n                           ^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/llama.py\", line 677, in forward\n    xq = self.q_proj(hidden_states)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ops.py\", line 597, in forward\n    return self.forward_comfy_cast_weights(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__blepping_fix/custom_nodes/ComfyUI-GGUF/ops.py\", line 292, in forward_comfy_cast_weights\n    out = self.forward_ggml_cast_weights(input, *args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__blepping_fix/custom_nodes/ComfyUI-GGUF/ops.py\", line 705, in forward_ggml_cast_weights\n    return torch.nn.functional.linear(input, weight, bias)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/_tensor.py\", line 1699, in __torch_function__\n    ret = func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^\n"
+  ],
+  "prompt_id": "61e92b84-67e1-4f6b-aafd-2ad5e463935e",
+  "t_submit": 1795651593.8969624,
+  "t_exec_start": 1795651593.899757,
+  "t_end": 1795651594.0679886,
+  "wall_s": 0.17102622985839844,
+  "cached_nodes": [
+    "clip",
+    "vae",
+    "latent"
+  ],
+  "node_s": {
+    "pos": 0.16792011260986328
+  },
+  "files": [],
+  "mem": {}
+}

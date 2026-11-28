@@ -1,0 +1,328 @@
+
+===== START 2026-11-28 01:13:26 cmd: /home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/bin/python main.py --base-directory /mnt/nvme-data/gguf-bench/instances/E1__molbal --output-directory /mnt/nvme-data/gguf-bench/runs/16a_models/molbal__qwen_image21_turbo/outputs --extra-model-paths-config /mnt/nvme-data/gguf-bench/instances/E1__molbal/extra_model_paths.yaml --listen 127.0.0.1 --port 48207 env+: {}
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[32m[INFO][0m Adding extra search path diffusion_models /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path unet /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path text_encoders /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path clip /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path vae /mnt/nvme-data/gguf-bench/models/vae
+[32m[INFO][0m Adding extra search path loras /mnt/nvme-data/gguf-bench/models/loras
+[32m[INFO][0m Adding extra search path latent_upscale_models /mnt/nvme-data/gguf-bench/models/latent_upscale_models
+[32m[INFO][0m Adding extra search path upscale_models /mnt/nvme-data/gguf-bench/models/upscale_models
+[32m[INFO][0m Setting base directory to: /mnt/nvme-data/gguf-bench/instances/E1__molbal
+[32m[INFO][0m Setting output directory to: /mnt/nvme-data/gguf-bench/runs/16a_models/molbal__qwen_image21_turbo/outputs
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 3790 MB, total RAM 15525 MB
+[32m[INFO][0m pytorch version: 2.12.1+cu132
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 3050 Laptop GPU : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 11428
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 3050 Laptop GPU (VRAM: 3790 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.8 (main, Aug 18 2026, 20:37:59) [GCC 15.3.0]
+[32m[INFO][0m ComfyUI version: 0.42.1
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfyui-frontend-package version: 1.55.18
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.89
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.14
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m [Prompt Server] web root: /home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[32m[INFO][0m ComfyUI-GGUF: Allowing full torch compile
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.1 seconds: /mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF
+[32m[INFO][0m 
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:48207
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/home/zrn59/gguf-bench-models2/Comfy-Org__Qwen-Image-2.1/vae/qwen_image_2.1_vae_bf16.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[32m[INFO][0m gguf qtypes: Q6_K (37), F32 (145), Q4_K (217)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[31m[ERROR][0m Error: Can't find mmproj file for 'Qwen3-VL-8B-Instruct-Q4_K_M.gguf' (matching:'qwen3-vl-8b-instruct')! Qwen-Image-Edit will be broken!
+[32m[INFO][0m qwen3vl GGUF: injected visual marker tensor (lm_hidden=4096, merge_dim=4608)
+[1m[33m[WARNING][0m Dequantizing lm_head.weight to prevent raw-block matmul.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[1m[33m[WARNING][0m clip missing: ['visual.patch_embed.proj.weight', 'visual.patch_embed.proj.bias', 'visual.pos_embed.weight', 'visual.blocks.0.norm1.weight', 'visual.blocks.0.norm1.bias', 'visual.blocks.0.norm2.weight', 'visual.blocks.0.norm2.bias', 'visual.blocks.0.attn.qkv.weight', 'visual.blocks.0.attn.proj.weight', 'visual.blocks.0.mlp.linear_fc1.weight', 'visual.blocks.0.mlp.linear_fc2.weight', 'visual.blocks.1.norm1.weight', 'visual.blocks.1.norm1.bias', 'visual.blocks.1.norm2.weight', 'visual.blocks.1.norm2.bias', 'visual.blocks.1.attn.qkv.weight', 'visual.blocks.1.attn.proj.weight', 'visual.blocks.1.mlp.linear_fc1.weight', 'visual.blocks.1.mlp.linear_fc2.weight', 'visual.blocks.2.norm1.weight', 'visual.blocks.2.norm1.bias', 'visual.blocks.2.norm2.weight', 'visual.blocks.2.norm2.bias', 'visual.blocks.2.attn.qkv.weight', 'visual.blocks.2.attn.proj.weight', 'visual.blocks.2.mlp.linear_fc1.weight', 'visual.blocks.2.mlp.linear_fc2.weight', 'visual.blocks.3.norm1.weight', 'visual.blocks.3.norm1.bias', 'visual.blocks.3.norm2.weight', 'visual.blocks.3.norm2.bias', 'visual.blocks.3.attn.qkv.weight', 'visual.blocks.3.attn.proj.weight', 'visual.blocks.3.mlp.linear_fc1.weight', 'visual.blocks.3.mlp.linear_fc2.weight', 'visual.blocks.4.norm1.weight', 'visual.blocks.4.norm1.bias', 'visual.blocks.4.norm2.weight', 'visual.blocks.4.norm2.bias', 'visual.blocks.4.attn.qkv.weight', 'visual.blocks.4.attn.proj.weight', 'visual.blocks.4.mlp.linear_fc1.weight', 'visual.blocks.4.mlp.linear_fc2.weight', 'visual.blocks.5.norm1.weight', 'visual.blocks.5.norm1.bias', 'visual.blocks.5.norm2.weight', 'visual.blocks.5.norm2.bias', 'visual.blocks.5.attn.qkv.weight', 'visual.blocks.5.attn.proj.weight', 'visual.blocks.5.mlp.linear_fc1.weight', 'visual.blocks.5.mlp.linear_fc2.weight', 'visual.blocks.6.norm1.weight', 'visual.blocks.6.norm1.bias', 'visual.blocks.6.norm2.weight', 'visual.blocks.6.norm2.bias', 'visual.blocks.6.attn.qkv.weight', 'visual.blocks.6.attn.proj.weight', 'visual.blocks.6.mlp.linear_fc1.weight', 'visual.blocks.6.mlp.linear_fc2.weight', 'visual.blocks.7.norm1.weight', 'visual.blocks.7.norm1.bias', 'visual.blocks.7.norm2.weight', 'visual.blocks.7.norm2.bias', 'visual.blocks.7.attn.qkv.weight', 'visual.blocks.7.attn.proj.weight', 'visual.blocks.7.mlp.linear_fc1.weight', 'visual.blocks.7.mlp.linear_fc2.weight', 'visual.blocks.8.norm1.weight', 'visual.blocks.8.norm1.bias', 'visual.blocks.8.norm2.weight', 'visual.blocks.8.norm2.bias', 'visual.blocks.8.attn.qkv.weight', 'visual.blocks.8.attn.proj.weight', 'visual.blocks.8.mlp.linear_fc1.weight', 'visual.blocks.8.mlp.linear_fc2.weight', 'visual.blocks.9.norm1.weight', 'visual.blocks.9.norm1.bias', 'visual.blocks.9.norm2.weight', 'visual.blocks.9.norm2.bias', 'visual.blocks.9.attn.qkv.weight', 'visual.blocks.9.attn.proj.weight', 'visual.blocks.9.mlp.linear_fc1.weight', 'visual.blocks.9.mlp.linear_fc2.weight', 'visual.blocks.10.norm1.weight', 'visual.blocks.10.norm1.bias', 'visual.blocks.10.norm2.weight', 'visual.blocks.10.norm2.bias', 'visual.blocks.10.attn.qkv.weight', 'visual.blocks.10.attn.proj.weight', 'visual.blocks.10.mlp.linear_fc1.weight', 'visual.blocks.10.mlp.linear_fc2.weight', 'visual.blocks.11.norm1.weight', 'visual.blocks.11.norm1.bias', 'visual.blocks.11.norm2.weight', 'visual.blocks.11.norm2.bias', 'visual.blocks.11.attn.qkv.weight', 'visual.blocks.11.attn.proj.weight', 'visual.blocks.11.mlp.linear_fc1.weight', 'visual.blocks.11.mlp.linear_fc2.weight', 'visual.blocks.12.norm1.weight', 'visual.blocks.12.norm1.bias', 'visual.blocks.12.norm2.weight', 'visual.blocks.12.norm2.bias', 'visual.blocks.12.attn.qkv.weight', 'visual.blocks.12.attn.proj.weight', 'visual.blocks.12.mlp.linear_fc1.weight', 'visual.blocks.12.mlp.linear_fc2.weight', 'visual.blocks.13.norm1.weight', 'visual.blocks.13.norm1.bias', 'visual.blocks.13.norm2.weight', 'visual.blocks.13.norm2.bias', 'visual.blocks.13.attn.qkv.weight', 'visual.blocks.13.attn.proj.weight', 'visual.blocks.13.mlp.linear_fc1.weight', 'visual.blocks.13.mlp.linear_fc2.weight', 'visual.blocks.14.norm1.weight', 'visual.blocks.14.norm1.bias', 'visual.blocks.14.norm2.weight', 'visual.blocks.14.norm2.bias', 'visual.blocks.14.attn.qkv.weight', 'visual.blocks.14.attn.proj.weight', 'visual.blocks.14.mlp.linear_fc1.weight', 'visual.blocks.14.mlp.linear_fc2.weight', 'visual.blocks.15.norm1.weight', 'visual.blocks.15.norm1.bias', 'visual.blocks.15.norm2.weight', 'visual.blocks.15.norm2.bias', 'visual.blocks.15.attn.qkv.weight', 'visual.blocks.15.attn.proj.weight', 'visual.blocks.15.mlp.linear_fc1.weight', 'visual.blocks.15.mlp.linear_fc2.weight', 'visual.blocks.16.norm1.weight', 'visual.blocks.16.norm1.bias', 'visual.blocks.16.norm2.weight', 'visual.blocks.16.norm2.bias', 'visual.blocks.16.attn.qkv.weight', 'visual.blocks.16.attn.proj.weight', 'visual.blocks.16.mlp.linear_fc1.weight', 'visual.blocks.16.mlp.linear_fc2.weight', 'visual.blocks.17.norm1.weight', 'visual.blocks.17.norm1.bias', 'visual.blocks.17.norm2.weight', 'visual.blocks.17.norm2.bias', 'visual.blocks.17.attn.qkv.weight', 'visual.blocks.17.attn.proj.weight', 'visual.blocks.17.mlp.linear_fc1.weight', 'visual.blocks.17.mlp.linear_fc2.weight', 'visual.blocks.18.norm1.weight', 'visual.blocks.18.norm1.bias', 'visual.blocks.18.norm2.weight', 'visual.blocks.18.norm2.bias', 'visual.blocks.18.attn.qkv.weight', 'visual.blocks.18.attn.proj.weight', 'visual.blocks.18.mlp.linear_fc1.weight', 'visual.blocks.18.mlp.linear_fc2.weight', 'visual.blocks.19.norm1.weight', 'visual.blocks.19.norm1.bias', 'visual.blocks.19.norm2.weight', 'visual.blocks.19.norm2.bias', 'visual.blocks.19.attn.qkv.weight', 'visual.blocks.19.attn.proj.weight', 'visual.blocks.19.mlp.linear_fc1.weight', 'visual.blocks.19.mlp.linear_fc2.weight', 'visual.blocks.20.norm1.weight', 'visual.blocks.20.norm1.bias', 'visual.blocks.20.norm2.weight', 'visual.blocks.20.norm2.bias', 'visual.blocks.20.attn.qkv.weight', 'visual.blocks.20.attn.proj.weight', 'visual.blocks.20.mlp.linear_fc1.weight', 'visual.blocks.20.mlp.linear_fc2.weight', 'visual.blocks.21.norm1.weight', 'visual.blocks.21.norm1.bias', 'visual.blocks.21.norm2.weight', 'visual.blocks.21.norm2.bias', 'visual.blocks.21.attn.qkv.weight', 'visual.blocks.21.attn.proj.weight', 'visual.blocks.21.mlp.linear_fc1.weight', 'visual.blocks.21.mlp.linear_fc2.weight', 'visual.blocks.22.norm1.weight', 'visual.blocks.22.norm1.bias', 'visual.blocks.22.norm2.weight', 'visual.blocks.22.norm2.bias', 'visual.blocks.22.attn.qkv.weight', 'visual.blocks.22.attn.proj.weight', 'visual.blocks.22.mlp.linear_fc1.weight', 'visual.blocks.22.mlp.linear_fc2.weight', 'visual.blocks.23.norm1.weight', 'visual.blocks.23.norm1.bias', 'visual.blocks.23.norm2.weight', 'visual.blocks.23.norm2.bias', 'visual.blocks.23.attn.qkv.weight', 'visual.blocks.23.attn.proj.weight', 'visual.blocks.23.mlp.linear_fc1.weight', 'visual.blocks.23.mlp.linear_fc2.weight', 'visual.blocks.24.norm1.weight', 'visual.blocks.24.norm1.bias', 'visual.blocks.24.norm2.weight', 'visual.blocks.24.norm2.bias', 'visual.blocks.24.attn.qkv.weight', 'visual.blocks.24.attn.proj.weight', 'visual.blocks.24.mlp.linear_fc1.weight', 'visual.blocks.24.mlp.linear_fc2.weight', 'visual.blocks.25.norm1.weight', 'visual.blocks.25.norm1.bias', 'visual.blocks.25.norm2.weight', 'visual.blocks.25.norm2.bias', 'visual.blocks.25.attn.qkv.weight', 'visual.blocks.25.attn.proj.weight', 'visual.blocks.25.mlp.linear_fc1.weight', 'visual.blocks.25.mlp.linear_fc2.weight', 'visual.blocks.26.norm1.weight', 'visual.blocks.26.norm1.bias', 'visual.blocks.26.norm2.weight', 'visual.blocks.26.norm2.bias', 'visual.blocks.26.attn.qkv.weight', 'visual.blocks.26.attn.proj.weight', 'visual.blocks.26.mlp.linear_fc1.weight', 'visual.blocks.26.mlp.linear_fc2.weight', 'visual.merger.norm.weight', 'visual.merger.norm.bias', 'visual.merger.linear_fc1.weight', 'visual.deepstack_merger_list.0.norm.bias', 'visual.deepstack_merger_list.0.linear_fc1.weight', 'visual.deepstack_merger_list.0.linear_fc2.weight', 'visual.deepstack_merger_list.1.norm.weight', 'visual.deepstack_merger_list.1.norm.bias', 'visual.deepstack_merger_list.1.linear_fc1.weight', 'visual.deepstack_merger_list.1.linear_fc2.weight', 'visual.deepstack_merger_list.2.norm.weight', 'visual.deepstack_merger_list.2.norm.bias', 'visual.deepstack_merger_list.2.linear_fc1.weight', 'visual.deepstack_merger_list.2.linear_fc2.weight']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load QwenImage21TEModel_
+[32m[INFO][0m loaded partially; 2469.68 MB usable, 0.00 MB loaded, 8538.89 MB offloaded, 4829.00 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Attempting to release mmap (145)
+[32m[INFO][0m ComfyUI-GGUF: enabled K-quant backend .kquant_triton_backend
+[32m[INFO][0m loaded partially; 2417.55 MB usable, 0.00 MB loaded, 8538.89 MB offloaded, 4829.00 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m gguf qtypes: BF16 (4), Q5_K (28), F32 (65), Q8_0 (4), Q4_K (163), Q6_K (1)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLUX
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load QwenImage21
+[32m[INFO][0m loaded partially; 2417.55 MB usable, 2332.88 MB loaded, 1864.12 MB offloaded, 81.00 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:04<?, ?it/s,   Model Initializing ...  ]
+[32m[INFO][0m Comfy model compiler graph breaks: 7, rogues: 0
+[1m[31m[ERROR][0m !!! Exception during processing !!! Allocation on device 0 would exceed allowed memory. (out of memory)
+Currently allocated     : 2.49 GiB
+Requested               : 192.00 MiB
+Device limit            : 3.70 GiB
+Free (according to CUDA): 50.88 MiB
+PyTorch limit (set by user-supplied memory fraction)
+                        : 17179869184.00 GiB
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy_api/internal/__init__.py", line 149, in wrapped_func
+    return method(locked_class, **inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy_api/latest/_io.py", line 2219, in EXECUTE_NORMALIZED
+    to_return = cls.execute(*args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy_extras/nodes_custom_sampler.py", line 1055, in execute
+    samples = guider.sample(noise.generate_noise(latent), latent_image, sampler, sigmas, denoise_mask=noise_mask, callback=callback, disable_pbar=disable_pbar, seed=noise.seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1335, in sample
+    output = executor.execute(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1262, in outer_sample
+    output = self.inner_sample(noise, latent_image, device, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1237, in inner_sample
+    samples = executor.execute(self, sigmas, extra_args, callback, noise, latent_image, denoise_mask, disable_pbar)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1005, in sample
+    samples = self.sampler_function(model_k, noise, sigmas, extra_args=extra_args, callback=k_callback, disable=disable_pbar, **self.extra_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/k_diffusion/sampling.py", line 205, in sample_euler
+    denoised = model(x, sigma_hat * s_in, **extra_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 640, in __call__
+    out = self.inner_model(x, sigma, model_options=model_options, seed=seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1208, in __call__
+    return self.outer_predict_noise(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1215, in outer_predict_noise
+    ).execute(x, timestep, model_options, seed)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 1218, in predict_noise
+    return sampling_function(self.inner_model, x, timestep, self.conds.get("negative", None), self.conds.get("positive", None), self.cfg, model_options=model_options, seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 620, in sampling_function
+    out = calc_cond_batch(model, conds, x, timestep, model_options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 211, in calc_cond_batch
+    return _calc_cond_batch_outer(model, conds, x_in, timestep, model_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 219, in _calc_cond_batch_outer
+    return executor.execute(model, conds, x_in, timestep, model_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/samplers.py", line 335, in _calc_cond_batch
+    output = model.apply_model(input_x, timestep_, **c).chunk(batch_chunks)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/model_base.py", line 212, in apply_model
+    return comfy.patcher_extension.WrapperExecutor.new_class_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/model_base.py", line 256, in _apply_model
+    model_output = self.diffusion_model(xc, t, context=context, control=control, transformer_options=transformer_options, **extra_conds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/qwen_image21/model.py", line 342, in forward
+    return comfy.patcher_extension.WrapperExecutor.new_class_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/qwen_image21/model.py", line 393, in _forward
+    prefix_states = block(prefix_states, mod, prefix_pe, prefix_attn, prefix_states.shape[1], transformer_options)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/qwen_image21/model.py", line 147, in forward
+    x = _gated_residual(x, self.img_mlp(_modulated_norm(self.img_norm2, x, scale2, prefix_len, zero)), gate2, prefix_len)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/qwen_image21/model.py", line 65, in forward
+    return comfy.ops.linear_input_act(self.out, self.gate_up(x), "swiglu")
+                                                ^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ops.py", line 597, in forward
+    return self.forward_comfy_cast_weights(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/ops.py", line 542, in forward_comfy_cast_weights
+    out = self.forward_ggml_cast_weights(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/ops.py", line 607, in forward_ggml_cast_weights
+    weight, bias = self.cast_bias_weight(input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/ops.py", line 536, in cast_bias_weight
+    weight = s.get_weight(s.weight.to(device), dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/ops.py", line 504, in get_weight
+    weight = dequantize_tensor(tensor, dtype, self.dequant_dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/dequant.py", line 55, in dequantize_tensor
+    return dequantize(tensor.data, qtype, oshape, dtype=dequant_dtype).to(dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/dequant.py", line 75, in dequantize
+    blocks = dequantize_blocks(blocks, block_size, type_size, dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme-data/gguf-bench/instances/E1__molbal/custom_nodes/ComfyUI-GGUF/dequant.py", line 227, in dequantize_blocks_Q4_K
+    return (d * qs - dm).reshape((n_blocks, QK_K))
+            ~~~~~~~^~~~
+  File "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/_tensor.py", line 1699, in __torch_function__
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: Allocation on device 0 would exceed allowed memory. (out of memory)
+Currently allocated     : 2.49 GiB
+Requested               : 192.00 MiB
+Device limit            : 3.70 GiB
+Free (according to CUDA): 50.88 MiB
+PyTorch limit (set by user-supplied memory fraction)
+                        : 17179869184.00 GiB
+
+[32m[INFO][0m Memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 0            |        cudaMalloc retries: 0         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |   2509 MiB |   2742 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Active memory         |   2509 MiB |   2742 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Requested memory      |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |   2656 MiB |   2912 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Non-releasable memory |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Allocations           |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Active allocs         |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+[1m[31m[ERROR][0m Got an OOM, unloading all loaded models.
+[32m[INFO][0m [32mPrompt executed in 44.45 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load QwenImage21TEModel_
+[32m[INFO][0m loaded partially; 2407.55 MB usable, 0.00 MB loaded, 8538.89 MB offloaded, 4829.00 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m loaded partially; 2407.55 MB usable, 0.00 MB loaded, 8538.89 MB offloaded, 4829.00 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Requested to load QwenImage21
+[32m[INFO][0m loaded partially; 2407.55 MB usable, 2326.38 MB loaded, 1870.62 MB offloaded, 81.00 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:08<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:08<00:59,  8.53s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:12<00:59,  8.53s/it]                                    25%|██▌       | 2/8 [00:12<00:37,  6.19s/it] 38%|███▊      | 3/8 [00:18<00:31,  6.24s/it] 50%|█████     | 4/8 [00:24<00:25,  6.27s/it] 62%|██████▎   | 5/8 [00:31<00:18,  6.28s/it] 75%|███████▌  | 6/8 [00:37<00:12,  6.28s/it] 88%|████████▊ | 7/8 [00:43<00:06,  6.29s/it]100%|██████████| 8/8 [00:50<00:00,  6.29s/it]100%|██████████| 8/8 [00:50<00:00,  6.25s/it]
+[32m[INFO][0m Comfy model compiler graph breaks: 12, rogues: 0
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m Unloaded partially: 1530.38 MB freed, 796.00 MB remains loaded, 162.00 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 644MB Staged. 0 patches attached. Force pre-loaded 68 weights: 102 KB.
+[32m[INFO][0m 
+Stopped server
+terminate called without an active exception
+Fatal Python error: Aborted
+
+Stack (most recent call first):
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/asyncio/base_events.py", line 1993 in _run_once
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/asyncio/base_events.py", line 640 in run_forever
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/asyncio/base_events.py", line 673 in run_until_complete
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/asyncio/runners.py", line 118 in run
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/asyncio/runners.py", line 194 in run
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py", line 731 in execute
+  File "/mnt/nvme-data/gguf-bench/src/ComfyUI-src/main.py", line 377 in prompt_worker
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/threading.py", line 1012 in run
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/home/zrn59/.pyenv/versions/3.12.8/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Extension modules: yaml._yaml, sqlalchemy.util._collections_cy, sqlalchemy.util._immutabledict_cy, sqlalchemy.sql._util_cy, sqlalchemy.sql._cache_key_cy, sqlalchemy.engine._processors_cy, sqlalchemy.engine._util_cy, sqlalchemy.engine._row_cy, sqlalchemy.engine._result_cy, markupsafe._speedups, PIL._imaging, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, psutil._psutil_linux, PIL._imagingft, _cyutility, scipy._cyutility, scipy._lib._ccallback_c, charset_normalizer.md, charset_normalizer.cd, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, scipy.special._ufuncs_cxx, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg._batched_linalg, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._internal_matfuncs, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg.cython_lapack, scipy.linalg._decomp_update, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, _ni_label, scipy.ndimage._ni_label, regex._regex, scipy.signal._sigtools, scipy._lib._uarray._uarray, scipy.signal._max_len_seq_inner, scipy.signal._upfirdn_apply, scipy.signal._spline, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.spatial._ckdtree, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy._lib.messagestream, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial.transform._rotation_cy, scipy.spatial.transform._rigid_transform_cy, scipy.interpolate._fitpack, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpacklib, scipy.sparse.linalg._propack, scipy.optimize._group_columns, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.signal._sosfilt, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._levy_stable.levyst, scipy.stats._stats_pythran, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.signal._peak_finding_utils, av._core, _cyutil, av._cyutil, av.logging, av.buffer, av.error, av.dictionary, av.container.pyio, av.format, av.index, av.rational, av.utils, av.stream, av.container.streams, av.opaque, av.packet, av.container.input, av.bitstream, av.container.output, av.container.core, av.codec.context, av.video.format, av.video.reformatter, av.sidedata.encparams, av.sidedata.motionvectors, av.sidedata.sidedata, av.plane, av.video.plane, av.video.frame, av.video.stream, av.codec.hwaccel, av.audio.format, av.codec.codec, av.frame, av.audio.layout, av.audio.plane, av.audio.frame, av.audio.stream, av.filter.link, av.filter.context, av.filter.graph, av.filter.filter, av.filter.loudnorm, av.audio.resampler, av.audio.codeccontext, av.audio.fifo, av.device, av.video.codeccontext, av.subtitles.stream, multidict._multidict, yarl._quoting_c, propcache._helpers_c, aiohttp._http_writer, aiohttp._http_parser, aiohttp._websocket.mask, aiohttp._websocket.reader_c, frozenlist._frozenlist, requests.packages.charset_normalizer.md, requests.packages.chardet.md, requests.packages.charset_normalizer.cd, requests.packages.chardet.cd, cuda_utils (total: 193)
+===== STOP 2026-11-28 01:16:21 rc=-6

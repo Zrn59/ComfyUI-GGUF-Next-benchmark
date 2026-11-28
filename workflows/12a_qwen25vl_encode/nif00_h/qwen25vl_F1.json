@@ -1,0 +1,29 @@
+{
+ "clip": {
+  "class_type": "CLIPLoaderGGUF",
+  "inputs": {
+   "clip_name": "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+   "type": "qwen_image"
+  }
+ },
+ "enc": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it"
+  }
+ },
+ "save_cond": {
+  "class_type": "BenchSaveConditioning",
+  "inputs": {
+   "conditioning": [
+    "enc",
+    0
+   ],
+   "name": "qwen25vl_F1__nif00"
+  }
+ }
+}

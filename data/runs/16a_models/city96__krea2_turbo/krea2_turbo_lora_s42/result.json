@@ -1,0 +1,47 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "unet",
+    "node_type": "UnetLoaderGGUF",
+    "exception_type": "ValueError",
+    "exception_message": "Unexpected architecture type in GGUF file: 'krea2'\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__city96/custom_nodes/ComfyUI-GGUF/nodes.py\", line 169, in load_unet\n    sd, extra = gguf_sd_loader(unet_path)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__city96/custom_nodes/ComfyUI-GGUF/loader.py\", line 110, in gguf_sd_loader\n    raise ValueError(f\"Unexpected architecture type in GGUF file: {arch_str!r}\")\n"
+  ],
+  "prompt_id": "d82b2c6e-0f6c-4080-a2f8-6a7ceb7b4dba",
+  "t_submit": 1795808818.065968,
+  "t_exec_start": 1795808818.0674129,
+  "t_end": 1795808830.437987,
+  "wall_s": 12.372019052505493,
+  "cached_nodes": [
+    "latent"
+  ],
+  "node_s": {
+    "vae": 0.07222700119018555,
+    "clip": 8.153077840805054,
+    "pos": 3.911991596221924,
+    "neg": 0.0012934207916259766,
+    "unet": 0.23075246810913086
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 1102.0,
+    "rss_anon_peak_mib": 3711.44140625,
+    "rss_file_peak_mib": 2595.59375,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 8490.87890625,
+    "sys_swap_used_max_mib": 8457.20703125,
+    "swap_in_pages": 692,
+    "swap_out_pages": 0,
+    "major_faults": 1185,
+    "temp_max": 66.09,
+    "sm_clock_mean": 1633.64,
+    "samples": 50
+  }
+}

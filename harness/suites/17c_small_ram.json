@@ -1,0 +1,360 @@
+{
+ "description": "An 8 GB RAM machine, emulated with a cgroup limit on the ComfyUI process (memory.max=8G; page cache counts too), with swap allowed and with swap off (memory.swap.max=0). Z-Image Q8_0 (7.2 GB) and FLUX schnell Q8_0 (12.7 GB).",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96__ram8_swap__z",
+   "pack": "city96",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G"
+   ]
+  },
+  {
+   "id": "city96__ram8_swap__flux",
+   "pack": "city96",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G"
+   ]
+  },
+  {
+   "id": "next__ram8_swap__z",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G"
+   ]
+  },
+  {
+   "id": "next__ram8_swap__flux",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G"
+   ]
+  },
+  {
+   "id": "next_relmmap__ram8_swap__z",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G"
+   ],
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  },
+  {
+   "id": "next_relmmap__ram8_swap__flux",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G"
+   ],
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  },
+  {
+   "id": "city96__ram8_noswap__z",
+   "pack": "city96",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0"
+   ]
+  },
+  {
+   "id": "city96__ram8_noswap__flux",
+   "pack": "city96",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0"
+   ]
+  },
+  {
+   "id": "next__ram8_noswap__z",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0"
+   ]
+  },
+  {
+   "id": "next__ram8_noswap__flux",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0"
+   ]
+  },
+  {
+   "id": "next_relmmap__ram8_noswap__z",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0"
+   ],
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  },
+  {
+   "id": "next_relmmap__ram8_noswap__flux",
+   "pack": "next",
+   "cmd_prefix": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "-q",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0"
+   ],
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "z_Q8_0_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": null,
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__ram8_swap__z",
+    "next__ram8_swap__z",
+    "next_relmmap__ram8_swap__z",
+    "city96__ram8_noswap__z",
+    "next__ram8_noswap__z",
+    "next_relmmap__ram8_noswap__z"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z2",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "loras": null,
+    "template": "image_z_image_turbo"
+   },
+   "groups": [
+    "city96__ram8_swap__z",
+    "next__ram8_swap__z",
+    "next_relmmap__ram8_swap__z",
+    "city96__ram8_noswap__z",
+    "next__ram8_noswap__z",
+    "next_relmmap__ram8_noswap__z"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__ram8_swap__flux",
+    "next__ram8_swap__flux",
+    "next_relmmap__ram8_swap__flux",
+    "city96__ram8_noswap__flux",
+    "next__ram8_noswap__flux",
+    "next_relmmap__ram8_noswap__flux"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F2",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   },
+   "groups": [
+    "city96__ram8_swap__flux",
+    "next__ram8_swap__flux",
+    "next_relmmap__ram8_swap__flux",
+    "city96__ram8_noswap__flux",
+    "next__ram8_noswap__flux",
+    "next_relmmap__ram8_noswap__flux"
+   ]
+  }
+ ],
+ "name": "17c_small_ram"
+}

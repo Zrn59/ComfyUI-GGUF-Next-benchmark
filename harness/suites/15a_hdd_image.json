@@ -1,0 +1,136 @@
+{
+ "description": "Z-Image Turbo Q8_0 (7.2 GB, fits in RAM) and FLUX.1 schnell Q8_0 (12.7 GB, close to RAM) read from a 5400 rpm HDD. Per (model, pack): job 1 = cold load from the HDD, job 2 = warm. 2 rounds, packs alternated.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 2,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96__z",
+   "pack": "city96"
+  },
+  {
+   "id": "next__z",
+   "pack": "next"
+  },
+  {
+   "id": "nif00__z",
+   "pack": "nif00"
+  },
+  {
+   "id": "next_relmmap__z",
+   "pack": "next",
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  },
+  {
+   "id": "city96__flux",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux",
+   "pack": "next"
+  },
+  {
+   "id": "nif00__flux",
+   "pack": "nif00"
+  },
+  {
+   "id": "next_relmmap__flux",
+   "pack": "next",
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "z_Q8_0_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "hdd/z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "nif00__z",
+    "next_relmmap__z"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "hdd/z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96__z",
+    "next__z",
+    "nif00__z",
+    "next_relmmap__z"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "hdd/flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "nif00__flux",
+    "next_relmmap__flux"
+   ]
+  },
+  {
+   "id": "flux_Q8_0_F2_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "hdd/flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96__flux",
+    "next__flux",
+    "nif00__flux",
+    "next_relmmap__flux"
+   ]
+  }
+ ],
+ "name": "15a_hdd_image"
+}

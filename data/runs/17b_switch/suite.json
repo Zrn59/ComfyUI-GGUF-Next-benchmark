@@ -1,0 +1,249 @@
+{
+ "description": "A user switching workflows in one ComfyUI session: FLUX schnell Q8_0 -> Z-Image Q8_0 -> FLUX dev Q4_K_S -> FLUX schnell Q8_0 -> Z-Image Q8_0 -> FLUX schnell Q8_0 (26.7 GB of distinct models, more than RAM). Every switch time and RAM/swap use is recorded.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "next_relmmap",
+   "pack": "next",
+   "env_vars": {
+    "GGUF_RELEASE_MMAP": "1"
+   }
+  },
+  {
+   "id": "nif00",
+   "pack": "nif00"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "s1_flux_Q8_0_F1",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   }
+  },
+  {
+   "id": "s2_z_Q8_0_Z1",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "loras": null,
+    "template": "image_z_image_turbo"
+   }
+  },
+  {
+   "id": "s3_fluxdev_Q4_K_S_F2",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-dev-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 20,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   }
+  },
+  {
+   "id": "s4_flux_Q8_0_F2",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   }
+  },
+  {
+   "id": "s5_z_Q8_0_Z2",
+   "workflow": "gen",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen_3_4b.safetensors"
+     ],
+     "type": "lumina2",
+     "loader": "stock"
+    },
+    "vae": "ae.safetensors",
+    "msamp": [
+     "AuraFlow",
+     3
+    ],
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "res_multistep",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "loras": null,
+    "template": "image_z_image_turbo"
+   }
+  },
+  {
+   "id": "s6_flux_Q8_0_F3",
+   "workflow": "gen",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "quant": "Q8_0",
+    "clip": {
+     "kind": "dual",
+     "names": [
+      "clip_l.safetensors",
+      "t5-v1_1-xxl-encoder-Q8_0.gguf"
+     ],
+     "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+     "class": "EmptySD3LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 4,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "F3",
+    "seed": 42,
+    "loras": null,
+    "template": "flux_schnell"
+   }
+  }
+ ],
+ "name": "17b_switch"
+}

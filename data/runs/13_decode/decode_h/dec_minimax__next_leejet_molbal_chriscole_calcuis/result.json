@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "prompt_id": "68fbe3e5-50ad-470c-b826-bcfdabef2dbe",
+  "t_submit": 1795699177.475849,
+  "t_exec_start": 1795699177.4785607,
+  "t_end": 1795699184.2231536,
+  "wall_s": 6.747304677963257,
+  "cached_nodes": [],
+  "node_s": {
+    "avae": 0.16037607192993164,
+    "lat": 0.02073192596435547,
+    "adecode": 0.4971137046813965,
+    "vae": 0.08154129981994629,
+    "decode": 5.752905607223511,
+    "video": 0.0019419193267822266,
+    "save_video": 0.21425700187683105
+  },
+  "outputs": [
+    {
+      "node": "save_video",
+      "kind": "images",
+      "filename": "save_video_00001_.mp4",
+      "subfolder": "dec_minimax__next_leejet_molbal_chriscole_calcuis",
+      "type": "output",
+      "metadata": {
+        "kind": "video",
+        "width": 608,
+        "height": 352,
+        "duration": 0.9166666666666666,
+        "fps": 24.0,
+        "frame_count": 22
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "dec_minimax__next_leejet_molbal_chriscole_calcuis/save_video_00001_.mp4",
+      "bytes": 266416,
+      "sha256": "b960552ca926a99fd38677c05374a38d34aef0aa0f552c9ae309475a6dfd2ef7"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3768.0,
+    "rss_anon_peak_mib": 8398.1484375,
+    "rss_file_peak_mib": 577.9921875,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 2048.703125,
+    "sys_swap_used_max_mib": 7267.7578125,
+    "swap_in_pages": 11,
+    "swap_out_pages": 0,
+    "major_faults": 219,
+    "temp_max": 62.09,
+    "sm_clock_mean": 1913.9259259259259,
+    "samples": 27
+  }
+}

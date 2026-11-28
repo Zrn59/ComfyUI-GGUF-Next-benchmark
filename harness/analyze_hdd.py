@@ -1,0 +1,127 @@
+"""Slow-disk (HDD) vs NVMe comparison: suites 15a/15c (image, matched twins) and 15b (video) vs 07b/07c/12c (NVMe).
+Writes reports/hdd.md and reports/hdd.json."""
+import json, statistics, sys
+import os
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0, str(Path(__file__).parent))
+from condload import load as load_pt  # noqa: E402
+
+B = Path(os.environ.get("GGUF_BENCH_ROOT", "/mnt/nvme-data/gguf-bench"))  # package: GGUF_BENCH_ROOT=<package>/data
+OUT = Path(os.environ.get("GGUF_BENCH_REPORTS") or B / "reports")  # package: output dir override
+R = B / "runs"
+CC = B / "condcache"
+
+
+def res(d):
+    f = d / "result.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def row(r, disk, model, pack, rnd, job, idx, odir=None):
+    if r is None:
+        return None
+    s, m = r.get("sampler") or {}, r.get("mem") or {}
+    steps = s.get("steps_s") or []
+    shas = {Path(f["path"]).name.split("_0")[0]: f["sha256"] for f in r.get("files", [])}
+    return dict(disk=disk, model=model, pack=pack, round=rnd, job=job, kind="cold" if idx == 0 else "warm", status=r["status"],
+                wall=r["wall_s"], sampling=s.get("sampling_s"), first=steps[0] if steps else None,
+                rest_med=statistics.median(steps[1:]) if len(steps) > 1 else None, steps=steps,
+                anon=m.get("rss_anon_peak_mib"), file=m.get("rss_file_peak_mib"), majflt=m.get("major_faults"),
+                swapin=m.get("swap_in_pages"), avail_min=m.get("sys_avail_min_mib"), sha=shas, dir=odir)
+
+
+rows = []
+# ---- images: 15a (HDD) and 15c (NVMe), same groups, 2 rounds
+for suite, disk in (("15a_hdd_image", "HDD"), ("15c_nvme_image", "NVMe")):
+    sj = json.loads((Path(__file__).resolve().parent / "suites" / f"{suite}.json").read_text())
+    for g in sj["groups"]:
+        pack, model = g["id"].split("__")
+        jobs = [j["id"] for j in sj["jobs"] if g["id"] in j["groups"]]
+        for rnd in range(sj["rounds"]):
+            gd = R / suite / f"{g['id']}__r{rnd}"
+            for i, jid in enumerate(jobs):
+                x = row(res(gd / jid), disk, model, pack, rnd, jid, i, gd / "outputs" / jid)
+                if x:
+                    rows.append(x)
+# ---- video: 15b (HDD) vs NVMe suites
+VID = {("ltx", "city96"): ["07b_ltx_stage1/city96_h__r0", "07b_ltx_stage1/city96_h__r1"],
+       ("ltx", "next"): ["07b_ltx_stage1/next_h__r0", "07b_ltx_stage1/next_h__r1"],
+       ("ltx", "nif00"): ["07c_ltx_stage1_forks/nif00_h"], ("ltx", "next_relmmap"): ["07c_ltx_stage1_forks/next_relmmap_h"],
+       ("mm", "leejet"): ["12c_minimax_sample/leejet_h"], ("mm", "next"): ["12c_minimax_sample/next_h"],
+       ("mm", "molbal"): ["12c_minimax_sample/molbal_h"], ("mm", "next_relmmap"): ["12c_minimax_sample/next_relmmap_h"]}
+JOB = {"ltx": "ltx_Q4_K_M_fox_s42_640x352x97", "mm": "mm_sample_fox_s42_608x352x22_8st"}
+for (model, pack), nv in VID.items():
+    for i, gd in enumerate(nv):
+        x = row(res(R / gd / JOB[model]), "NVMe", model, pack, i, JOB[model], 0, R / gd / "outputs" / JOB[model])
+        if x:
+            rows.append(x)
+    x = row(res(R / "15b_hdd_video" / f"{pack}__{model}" / JOB[model]), "HDD", model, pack, 0, JOB[model], 0, R / "15b_hdd_video" / f"{pack}__{model}" / "outputs" / JOB[model])
+    if x:
+        rows.append(x)
+
+
+# ---- output identity HDD vs NVMe
+def same_mm(pack):
+    a, b = CC / f"mm_out_hdd__{pack}.latent.pt", CC / f"mm_out__{pack}.latent.pt"
+    if not (a.exists() and b.exists()):
+        return None
+    ta, tb = load_pt(a), load_pt(b)
+    return all(torch.equal(x, y) for x, y in zip(ta, tb))
+
+
+
+def content(x):
+    """sha256 of the decoded pixels / latent tensors (files embed the workflow, whose model path differs: hdd/...)."""
+    import hashlib
+    import numpy as np
+    from PIL import Image
+    from safetensors.torch import load_file
+    d = x["dir"]
+    h = hashlib.sha256()
+    for f in sorted(d.glob("*.png")):
+        h.update(np.asarray(Image.open(f)).tobytes())
+    for f in sorted(d.glob("*.latent")):
+        for k, t in sorted(load_file(str(f)).items()):
+            h.update(k.encode()); h.update(t.contiguous().view(torch.uint8).numpy().tobytes())
+    return h.hexdigest()
+
+ident = {}
+for x in rows:
+    if x["disk"] != "HDD":
+        continue
+    key = (x["model"], x["pack"], x["job"])
+    if x["model"] == "mm":
+        ident[key] = same_mm(x["pack"])
+        continue
+    twins = [y for y in rows if y["disk"] == "NVMe" and (y["model"], y["pack"], y["job"]) == key]
+    if twins:
+        ident[key] = all(content(x) == content(y) for y in twins)
+
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "hdd.json").write_text(json.dumps({"rows": [{k: v for k, v in r.items() if k != "dir"} for r in rows], "identical": {"|".join(k): v for k, v in ident.items()}}, indent=1))
+
+
+def f(v, nd=1):
+    return "—" if v is None else (f"{v:.{nd}f}" if isinstance(v, float) else str(v))
+
+
+out = ["# HDD vs NVMe (auto-generated by bench/analyze_hdd.py)", ""]
+out.append("| model | pack | disk | job | rnd | status | wall s | sampling s | 1st step s | median rest s | anon peak MiB | file peak MiB | major faults | swap-in pages |")
+out.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+for x in sorted(rows, key=lambda x: (x["model"], x["pack"], x["job"], x["disk"], x["round"])):
+    out.append(f"| {x['model']} | {x['pack']} | {x['disk']} | {x['kind']} {x['job']} | {x['round']} | {x['status']} | {f(x['wall'])} | {f(x['sampling'])} | "
+               f"{f(x['first'])} | {f(x['rest_med'], 2)} | {f(x['anon'], 0)} | {f(x['file'], 0)} | {f(x['majflt'])} | {f(x['swapin'])} |")
+out += ["", "## Summary: mean wall per (model, pack, job kind, disk)", "",
+        "| model | pack | kind | NVMe wall s | HDD wall s | HDD/NVMe | output HDD == NVMe |", "|---|---|---|---|---|---|---|"]
+keys = sorted({(x["model"], x["pack"], x["kind"]) for x in rows})
+for k in keys:
+    w = {d: [x["wall"] for x in rows if (x["model"], x["pack"], x["kind"]) == k and x["disk"] == d] for d in ("NVMe", "HDD")}
+    mn = {d: (statistics.mean(v) if v else None) for d, v in w.items()}
+    ratio = mn["HDD"] / mn["NVMe"] if mn["HDD"] and mn["NVMe"] else None
+    idv = [v for kk, v in ident.items() if kk[:2] == k[:2]]
+    out.append(f"| {k[0]} | {k[1]} | {k[2]} | {f(mn['NVMe'])} | {f(mn['HDD'])} | {f(ratio, 2)} | {'yes' if idv and all(idv) else ('no' if idv else '—')} |")
+(OUT / "hdd.md").write_text("\n".join(out) + "\n")
+print("\n".join(out))

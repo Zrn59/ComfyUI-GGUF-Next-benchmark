@@ -1,0 +1,337 @@
+{
+ "name": "20f_tekken_fix",
+ "description": "Next with the one-line tekken tokenizer fix (local branch bench-tekken-fix): Ministral-3 3B GGUF encoder alone (20d jobs) and the ERNIE-Image Turbo template (16a jobs). Plus the 16a jobs that hit CUDA OOM on 4 GB (Ideogram 4, Qwen-Image 2.1) re-run with --reserve-vram 1 in Next and city96.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 3600,
+ "groups": [
+  {
+   "id": "next_tk_h",
+   "pack": "next_tk",
+   "helpers": true,
+   "params_suffix": "next_tk"
+  },
+  {
+   "id": "next_tk__ernie_turbo",
+   "pack": "next_tk"
+  },
+  {
+   "id": "next_rv__ideogram4",
+   "pack": "next",
+   "comfy_args": [
+    "--reserve-vram",
+    "1"
+   ]
+  },
+  {
+   "id": "next_rv__qwen_image21_turbo",
+   "pack": "next",
+   "comfy_args": [
+    "--reserve-vram",
+    "1"
+   ]
+  },
+  {
+   "id": "next_rv__qwen_image21_sdcpp",
+   "pack": "next",
+   "comfy_args": [
+    "--reserve-vram",
+    "1"
+   ]
+  },
+  {
+   "id": "city96_rv__ideogram4",
+   "pack": "city96",
+   "comfy_args": [
+    "--reserve-vram",
+    "1"
+   ]
+  },
+  {
+   "id": "city96_rv__qwen_image21_turbo",
+   "pack": "city96",
+   "comfy_args": [
+    "--reserve-vram",
+    "1"
+   ]
+  },
+  {
+   "id": "city96_rv__qwen_image21_sdcpp",
+   "pack": "city96",
+   "comfy_args": [
+    "--reserve-vram",
+    "1"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "id": "enc_ministral3_3b_Q8_0_F1",
+   "workflow": "encode_only",
+   "params": {
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Ministral-3-3B-Base-2512.Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "cond_name": "enc_ministral3_3b_Q8_0_F1",
+    "te": "Ministral-3-3B-Base-2512.Q8_0.gguf"
+   },
+   "groups": [
+    "next_tk_h"
+   ]
+  },
+  {
+   "id": "enc_ministral3_3b_Q8_0_F2",
+   "workflow": "encode_only",
+   "params": {
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Ministral-3-3B-Base-2512.Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "cond_name": "enc_ministral3_3b_Q8_0_F2",
+    "te": "Ministral-3-3B-Base-2512.Q8_0.gguf"
+   },
+   "groups": [
+    "next_tk_h"
+   ]
+  },
+  {
+   "id": "ernie_turbo_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "ernie-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Ministral-3-3B-Base-2512.Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A stylized cinematic side-profile medium shot portrait of a young European woman with sleek dark hair in a tight low bun, wearing a crisp white ruffled-collar shirt, eyes closed in serene contemplation, standing against a moody, dark gradient deep indigo-blue twilight sky with layered misty mountain silhouettes in the background, extreme high-contrast split neon lighting: 95% of the scene bathed in deep, saturated cool cyan-blue ambient light (dim, moody, low-key), with a sharp, intense, vivid neon pink-orange rim light tracing her facial profile, neck, and collar, creating bold color blocking and a surreal, artistic aesthetic, minimalist composition, high-fashion editorial, 8K, ultra-sharp focus on subject, moody desaturated blue tones, dramatic contrast, atmospheric depth, tranquil introspective vibe, dark atmospheric background, no overexposure, stylized color grading, neon rim light glow, low-key cool fill light.",
+    "seed": 42,
+    "template": "image_ernie_image_turbo",
+    "model": "ernie_turbo"
+   },
+   "groups": [
+    "next_tk__ernie_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "ernie_turbo_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "ernie-image-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "Ministral-3-3B-Base-2512.Q8_0.gguf"
+     ],
+     "type": "flux2"
+    },
+    "vae": "flux2-vae.safetensors",
+    "latent": {
+     "class": "EmptyFlux2LatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 8,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": null,
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "image_ernie_image_turbo",
+    "model": "ernie_turbo"
+   },
+   "groups": [
+    "next_tk__ernie_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "ideogram4_p1_s42",
+   "workflow": "ideogram4",
+   "params": {
+    "unet": "ideogram4-Q4_0.gguf",
+    "unet_uncond": "ideogram4_uncond-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp files)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "ideogram4"
+    },
+    "vae": "flux2-vae.safetensors",
+    "width": 1024,
+    "height": 1024,
+    "steps": 20,
+    "prompt": "{\n    \"high_level_description\": \"A surreal streetwear mixed-media collage poster featuring a relaxed skateboarder mid-air against a vibrant blue sky, backed by giant puffy 3D letters spelling 'COMFY'. The composition blends retro magazine cutout aesthetics with grunge elements like torn paper banners and distressed red stamps, conveying an effortless, cozy vibe.\",\n    \"style_description\": {\n        \"aesthetics\": \"Retro magazine cutout style, mixed-media digital collage, high-contrast streetwear graphic, featuring rough ripped paper edges and distressed grunge textures.\",\n        \"lighting\": \"High-contrast flash mixed with harsh midday sunlight on the skater cutout, contrasting with flat, bright graphic lighting on the 3D typography.\",\n        \"photo\": \"Vintage grainy 35mm film with distressed halftone scan textures and subtle light leaks.\",\n        \"medium\": \"Mixed-media digital collage\",\n        \"color_palette\": [\"#1E73BE\", \"#FDFDFD\", \"#C82A2A\", \"#657C9C\", \"#EFEFEF\"]\n    },\n    \"compositional_deconstruction\": {\n        \"background\": \"A vibrant, clear blue sky layered with a vintage grainy film texture and subtle halftone dot patterns, transitioning down to an implied pale gray concrete ramp at the very bottom edge.\",\n        \"elements\": [\n            {\n                \"type\": \"obj\",\n                \"bbox\": [128, 149, 354, 810],\n                \"desc\": \"Massive 3D puffy, inflatable white typography spelling 'COMFY'. The letters stretch across the upper half of the canvas, acting as a surreal, soft cloud-like backdrop.\",\n                \"color_palette\": [\"#FDFDFD\", \"#E0E0E0\", \"#D3DBE2\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [459, 37, 727, 264],\n                \"desc\": \"A cluster of oversized, distressed red stamped circles and dots, applied loosely to the midground like a grunge ink stamp, partially obscuring the bottom left of the text.\",\n                \"color_palette\": [\"#C82A2A\", \"#A11D1D\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [23, 366, 153, 666],\n                \"desc\": \"A vertically oriented, torn paper side banner pinned to the left edge. The rough-edged paper displays the bold, stamped text 'STAY COZY' in high-contrast black ink.\",\n                \"color_palette\": [\"#EFEFEF\", \"#1A1A1A\", \"#C82A2A\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [287, 210, 756, 819],\n                \"desc\": \"A sharp photographic cutout of a skateboarder mid-air in a relaxed pose. He wears loose-fitting washed denim jeans and a plain white tee, appearing to effortlessly float above the concrete ramp. A distinct white cutout border surrounds his silhouette.\",\n                \"color_palette\": [\"#FDFDFD\", \"#657C9C\", \"#2B2B2B\", \"#DCA57D\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [773, 39, 973, 187],\n                \"desc\": \"A surreal, miniature floating skateboard cutout, positioned playfully in the upper right sky as if defying gravity.\",\n                \"color_palette\": [\"#D2A679\", \"#2B2B2B\", \"#C82A2A\"]\n            },\n            {\n                \"type\": \"obj\",\n                \"bbox\": [105, 830, 905, 980],\n                \"desc\": \"A wide, horizontal strip of heavily textured torn paper spanning the lower third of the composition. It features the bold typographic phrase 'BEYOND THE COMFORT ZONE' intermixed with 'EFFORTLESS RIDE' alongside ripped edges that reveal the background.\",\n                \"color_palette\": [\"#EFEFEF\", \"#1A1A1A\", \"#999999\"]\n            }\n        ]\n    }\n}",
+    "seed": 42,
+    "template": "image_ideogram4_t2i",
+    "model": "ideogram4"
+   },
+   "groups": [
+    "next_rv__ideogram4",
+    "city96_rv__ideogram4"
+   ],
+   "timeout": 7200
+  },
+  {
+   "id": "qwen_image21_turbo_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "manual",
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+     },
+     "sampler": "euler"
+    },
+    "negative": "",
+    "prompt": "Underground techno event poster: black background, a two-line headline in heavy white grotesque capitals where the first line reads \"QWEN IMAGE\" and the second line reads \"2.1 TURBO\", both lines the same very large size and each spanning the full poster width edge to edge, stacked tightly one above the other in the upper half, the decimal point in \"2.1\" rendered as a clearly visible full-size square dot, a scattered pile of overlapping black-and-white halftone portrait photos showing a mixed cast of different people, an elderly man, a young woman, a child and a bearded man among them, arranged in two loose rows across the lower half, every face is razor sharp and crisply in focus with fine detailed halftone dots, high micro-contrast, thin white grid lines, small fluorescent orange accent shapes, two-colour risograph print texture, square 1:1 poster format, both headline lines equally prominent, spelling exactly correct letter by letter, no other readable words, no watermark",
+    "seed": 42,
+    "template": "image_qwen_image_2_1_turbo_t2i",
+    "model": "qwen_image21_turbo"
+   },
+   "groups": [
+    "next_rv__qwen_image21_turbo",
+    "city96_rv__qwen_image21_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "qwen_image21_turbo_p2_s1234",
+   "workflow": "gen",
+   "params": {
+    "unet": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+    "quant": "Q4_K_M",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "custom",
+     "guider": 1.0,
+     "sigmas": {
+      "type": "manual",
+      "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+     },
+     "sampler": "euler"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "image_qwen_image_2_1_turbo_t2i",
+    "model": "qwen_image21_turbo"
+   },
+   "groups": [
+    "next_rv__qwen_image21_turbo",
+    "city96_rv__qwen_image21_turbo"
+   ],
+   "timeout": 3600
+  },
+  {
+   "id": "qwen_image21_sdcpp_p1_s42",
+   "workflow": "gen",
+   "params": {
+    "unet": "qwen_image_2.1-Q4_0.gguf",
+    "quant": "Q4_0 (sd.cpp file)",
+    "clip": {
+     "kind": "single",
+     "names": [
+      "qwen3vl_8b/Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+     ],
+     "type": "qwen_image"
+    },
+    "vae": "qwen_image_2.1_vae_bf16.safetensors",
+    "enc": "qwen21",
+    "qwen21_cache": true,
+    "latent": {
+     "class": "EmptyLatentImage",
+     "width": 1024,
+     "height": 1024
+    },
+    "sampling": {
+     "mode": "ksampler",
+     "steps": 25,
+     "cfg": 1.0,
+     "sampler": "euler",
+     "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "Underground techno event poster: black background, a two-line headline in heavy white grotesque capitals where the first line reads \"QWEN IMAGE\" and the second line reads \"2.1 TURBO\", both lines the same very large size and each spanning the full poster width edge to edge, stacked tightly one above the other in the upper half, the decimal point in \"2.1\" rendered as a clearly visible full-size square dot, a scattered pile of overlapping black-and-white halftone portrait photos showing a mixed cast of different people, an elderly man, a young woman, a child and a bearded man among them, arranged in two loose rows across the lower half, every face is razor sharp and crisply in focus with fine detailed halftone dots, high micro-contrast, thin white grid lines, small fluorescent orange accent shapes, two-colour risograph print texture, square 1:1 poster format, both headline lines equally prominent, spelling exactly correct letter by letter, no other readable words, no watermark",
+    "seed": 42,
+    "template": "image_qwen_image_2_1_t2i",
+    "model": "qwen_image21_sdcpp"
+   },
+   "groups": [
+    "next_rv__qwen_image21_sdcpp",
+    "city96_rv__qwen_image21_sdcpp"
+   ],
+   "timeout": 3600
+  }
+ ]
+}

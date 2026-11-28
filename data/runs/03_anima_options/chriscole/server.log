@@ -1,0 +1,644 @@
+
+===== START 2026-11-26 01:14:35 cmd: /home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132/bin/python main.py --base-directory /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole --output-directory /mnt/nvme-data/gguf-bench/runs/03_anima_options/chriscole/outputs --extra-model-paths-config /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/extra_model_paths.yaml --listen 127.0.0.1 --port 51173 env+: {}
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[32m[INFO][0m Adding extra search path diffusion_models /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path unet /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path text_encoders /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path clip /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path vae /mnt/nvme-data/gguf-bench/models/vae
+[32m[INFO][0m Adding extra search path loras /mnt/nvme-data/gguf-bench/models/loras
+[32m[INFO][0m Adding extra search path latent_upscale_models /mnt/nvme-data/gguf-bench/models/latent_upscale_models
+[32m[INFO][0m Adding extra search path upscale_models /mnt/nvme-data/gguf-bench/models/upscale_models
+[32m[INFO][0m Setting base directory to: /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole
+[32m[INFO][0m Setting output directory to: /mnt/nvme-data/gguf-bench/runs/03_anima_options/chriscole/outputs
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 3790 MB, total RAM 15525 MB
+[32m[INFO][0m pytorch version: 2.12.1+cu132
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 3050 Laptop GPU : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 11428
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 3050 Laptop GPU (VRAM: 3790 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.8 (main, Aug 18 2026, 20:37:59) [GCC 15.3.0]
+[32m[INFO][0m ComfyUI version: 0.42.1
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfyui-frontend-package version: 1.55.18
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.89
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.14
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m [Prompt Server] web root: /home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[32m[INFO][0m ComfyUI-GGUF: Allowing full torch compile
+[1m[31m[ERROR][0m Qwen3-TTS nodes disabled: importing the 'qwen-tts' package failed (it is either not installed, or version-incompatible with the installed transformers). Every other node in this pack still works. See the traceback below.
+Traceback (most recent call last):
+  File "/mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/custom_nodes/ComfyUI-GGUF-Loader/nodes/qwen_tts.py", line 242, in <module>
+    from qwen_tts import Qwen3TTSModel
+ModuleNotFoundError: No module named 'qwen_tts'
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.4 seconds: /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/custom_nodes/ComfyUI-GGUF-Loader
+[32m[INFO][0m 
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:51173
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/mnt/nvme-data/gguf-bench/models/vae/qwen_image_vae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[32m[INFO][0m gguf qtypes: IQ4_XS (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/mnt/nvme-data/gguf-bench/models/text_encoders/qwen_3_06b_base.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1267.42 MB usable, 1109.73 MB loaded, full load: True
+[1;34m[CCTech Suite]: 🤖🤖🤖 [96m[3mCircuit party started![0m 🤖🤖🤖
+[1;34m[CCTech Suite]:[0m Activated [96m101[0m GGUF loader nodes (🤖 CCTech/GGUF).
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:11,  1.63s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:11,  1.63s/it]                                    25%|██▌       | 2/8 [00:03<00:10,  1.74s/it] 38%|███▊      | 3/8 [00:05<00:08,  1.76s/it] 50%|█████     | 4/8 [00:07<00:07,  1.76s/it] 62%|██████▎   | 5/8 [00:08<00:05,  1.76s/it] 75%|███████▌  | 6/8 [00:10<00:03,  1.76s/it] 88%|████████▊ | 7/8 [00:12<00:01,  1.77s/it]100%|██████████| 8/8 [00:14<00:00,  1.77s/it]100%|██████████| 8/8 [00:14<00:00,  1.76s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 22.17 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1225.37 MB usable, 1109.73 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:11,  1.58s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:11,  1.58s/it]                                    25%|██▌       | 2/8 [00:03<00:10,  1.77s/it] 38%|███▊      | 3/8 [00:05<00:08,  1.77s/it] 50%|█████     | 4/8 [00:07<00:07,  1.77s/it] 62%|██████▎   | 5/8 [00:08<00:05,  1.78s/it] 75%|███████▌  | 6/8 [00:10<00:03,  1.78s/it] 88%|████████▊ | 7/8 [00:12<00:01,  1.78s/it]100%|██████████| 8/8 [00:14<00:00,  1.78s/it]100%|██████████| 8/8 [00:14<00:00,  1.78s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 16.22 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m gguf qtypes: IQ4_NL (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1289.42 MB usable, 1171.49 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:09,  1.33s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:09,  1.33s/it]                                    25%|██▌       | 2/8 [00:03<00:10,  1.75s/it] 38%|███▊      | 3/8 [00:05<00:08,  1.75s/it] 50%|█████     | 4/8 [00:07<00:07,  1.76s/it] 62%|██████▎   | 5/8 [00:08<00:05,  1.76s/it] 75%|███████▌  | 6/8 [00:10<00:03,  1.76s/it] 88%|████████▊ | 7/8 [00:12<00:01,  1.76s/it]100%|██████████| 8/8 [00:14<00:00,  1.76s/it]100%|██████████| 8/8 [00:14<00:00,  1.75s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 19.50 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1289.42 MB usable, 1171.49 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:09,  1.32s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:09,  1.32s/it]                                    25%|██▌       | 2/8 [00:03<00:10,  1.76s/it] 38%|███▊      | 3/8 [00:05<00:08,  1.76s/it] 50%|█████     | 4/8 [00:07<00:07,  1.76s/it] 62%|██████▎   | 5/8 [00:08<00:05,  1.76s/it] 75%|███████▌  | 6/8 [00:10<00:03,  1.76s/it] 88%|████████▊ | 7/8 [00:12<00:01,  1.76s/it]100%|██████████| 8/8 [00:14<00:00,  1.76s/it]100%|██████████| 8/8 [00:14<00:00,  1.76s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 15.77 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m gguf qtypes: IQ3_S (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1065.37 MB usable, 909.00 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:03<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:21,  3.03s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:06<00:21,  3.03s/it]                                    25%|██▌       | 2/8 [00:06<00:18,  3.06s/it] 38%|███▊      | 3/8 [00:09<00:15,  3.06s/it] 50%|█████     | 4/8 [00:12<00:12,  3.06s/it] 62%|██████▎   | 5/8 [00:15<00:09,  3.06s/it] 75%|███████▌  | 6/8 [00:18<00:06,  3.06s/it] 88%|████████▊ | 7/8 [00:21<00:03,  3.06s/it]100%|██████████| 8/8 [00:24<00:00,  3.06s/it]100%|██████████| 8/8 [00:24<00:00,  3.06s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 29.36 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1065.37 MB usable, 909.00 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:03<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:21,  3.04s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:06<00:21,  3.04s/it]                                    25%|██▌       | 2/8 [00:06<00:18,  3.06s/it] 38%|███▊      | 3/8 [00:09<00:15,  3.06s/it] 50%|█████     | 4/8 [00:12<00:12,  3.06s/it] 62%|██████▎   | 5/8 [00:15<00:09,  3.06s/it] 75%|███████▌  | 6/8 [00:18<00:06,  3.06s/it] 88%|████████▊ | 7/8 [00:21<00:03,  3.07s/it]100%|██████████| 8/8 [00:24<00:00,  3.06s/it]100%|██████████| 8/8 [00:24<00:00,  3.06s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 26.26 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m gguf qtypes: IQ3_XXS (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1065.37 MB usable, 816.36 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:03<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:21,  3.09s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:06<00:21,  3.09s/it]                                    25%|██▌       | 2/8 [00:06<00:18,  3.11s/it] 38%|███▊      | 3/8 [00:09<00:15,  3.12s/it] 50%|█████     | 4/8 [00:12<00:12,  3.11s/it] 62%|██████▎   | 5/8 [00:15<00:09,  3.11s/it] 75%|███████▌  | 6/8 [00:18<00:06,  3.12s/it] 88%|████████▊ | 7/8 [00:21<00:03,  3.12s/it]100%|██████████| 8/8 [00:24<00:00,  3.11s/it]100%|██████████| 8/8 [00:24<00:00,  3.11s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 29.48 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1065.37 MB usable, 816.36 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:03<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:21,  3.09s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:06<00:21,  3.09s/it]                                    25%|██▌       | 2/8 [00:06<00:18,  3.11s/it] 38%|███▊      | 3/8 [00:09<00:15,  3.11s/it] 50%|█████     | 4/8 [00:12<00:12,  3.11s/it] 62%|██████▎   | 5/8 [00:15<00:09,  3.11s/it] 75%|███████▌  | 6/8 [00:18<00:06,  3.11s/it] 88%|████████▊ | 7/8 [00:21<00:03,  3.11s/it]100%|██████████| 8/8 [00:24<00:00,  3.11s/it]100%|██████████| 8/8 [00:24<00:00,  3.11s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 26.61 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m gguf qtypes: Q2_K (442), F32 (169), Q3_K (68), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1065.37 MB usable, 726.56 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:09,  1.36s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:09,  1.36s/it]                                    25%|██▌       | 2/8 [00:03<00:09,  1.65s/it] 38%|███▊      | 3/8 [00:04<00:08,  1.65s/it] 50%|█████     | 4/8 [00:06<00:06,  1.65s/it] 62%|██████▎   | 5/8 [00:08<00:04,  1.65s/it] 75%|███████▌  | 6/8 [00:09<00:03,  1.65s/it] 88%|████████▊ | 7/8 [00:11<00:01,  1.65s/it]100%|██████████| 8/8 [00:13<00:00,  1.65s/it]100%|██████████| 8/8 [00:13<00:00,  1.65s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 15.36 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1065.37 MB usable, 726.56 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:09,  1.36s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:09,  1.36s/it]                                    25%|██▌       | 2/8 [00:03<00:09,  1.65s/it] 38%|███▊      | 3/8 [00:04<00:08,  1.65s/it] 50%|█████     | 4/8 [00:06<00:06,  1.65s/it] 62%|██████▎   | 5/8 [00:08<00:04,  1.65s/it] 75%|███████▌  | 6/8 [00:09<00:03,  1.65s/it] 88%|████████▊ | 7/8 [00:11<00:01,  1.65s/it]100%|██████████| 8/8 [00:13<00:00,  1.65s/it]100%|██████████| 8/8 [00:13<00:00,  1.65s/it]
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.70 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m gguf qtypes: Q8_0 (510), F32 (169), F16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:12,  1.75s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:12,  1.75s/it]                                    25%|██▌       | 2/8 [00:03<00:10,  1.77s/it] 38%|███▊      | 3/8 [00:05<00:08,  1.77s/it] 50%|█████     | 4/8 [00:07<00:07,  1.77s/it] 62%|██████▎   | 5/8 [00:08<00:05,  1.78s/it] 75%|███████▌  | 6/8 [00:10<00:03,  1.78s/it] 88%|████████▊ | 7/8 [00:12<00:01,  1.78s/it]100%|██████████| 8/8 [00:14<00:00,  1.78s/it]100%|██████████| 8/8 [00:14<00:00,  1.78s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 24.14 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:12,  1.75s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:12,  1.75s/it]                                    25%|██▌       | 2/8 [00:03<00:10,  1.79s/it] 38%|███▊      | 3/8 [00:05<00:08,  1.79s/it] 50%|█████     | 4/8 [00:07<00:07,  1.79s/it] 62%|██████▎   | 5/8 [00:08<00:05,  1.79s/it] 75%|███████▌  | 6/8 [00:10<00:03,  1.79s/it] 88%|████████▊ | 7/8 [00:12<00:01,  1.79s/it]100%|██████████| 8/8 [00:14<00:00,  1.79s/it]100%|██████████| 8/8 [00:14<00:00,  1.79s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 17.59 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m gguf qtypes: Q4_K (386), Q6_K (124), F32 (169), F16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1545.42 MB usable, 1382.97 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:13,  1.96s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:13,  1.96s/it]                                    25%|██▌       | 2/8 [00:03<00:11,  1.98s/it] 38%|███▊      | 3/8 [00:05<00:09,  1.98s/it] 50%|█████     | 4/8 [00:07<00:07,  1.98s/it] 62%|██████▎   | 5/8 [00:09<00:05,  1.98s/it] 75%|███████▌  | 6/8 [00:11<00:03,  1.99s/it] 88%|████████▊ | 7/8 [00:13<00:01,  1.99s/it]100%|██████████| 8/8 [00:15<00:00,  1.99s/it]100%|██████████| 8/8 [00:15<00:00,  1.98s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 23.18 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 1545.42 MB usable, 1382.97 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:01<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:01<00:13,  1.96s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:13,  1.96s/it]                                    25%|██▌       | 2/8 [00:03<00:11,  1.99s/it] 38%|███▊      | 3/8 [00:05<00:09,  1.99s/it] 50%|█████     | 4/8 [00:07<00:07,  1.99s/it] 62%|██████▎   | 5/8 [00:09<00:05,  1.99s/it] 75%|███████▌  | 6/8 [00:11<00:03,  1.99s/it] 88%|████████▊ | 7/8 [00:13<00:01,  1.99s/it]100%|██████████| 8/8 [00:15<00:00,  1.99s/it]100%|██████████| 8/8 [00:15<00:00,  1.99s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 17.78 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: Q8_0 (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m gguf qtypes: F32 (113), Q8_0 (197)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.Q8_0.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.20it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.20it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.47s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.48s/it] 50%|█████     | 4/8 [00:05<00:05,  1.48s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.48s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.48s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 43.63 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.22it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.22it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.49s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.49s/it] 50%|█████     | 4/8 [00:05<00:05,  1.49s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.49s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.50s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.43 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: F32 (113), Q6_K (29), Q4_K (168)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.Q4_K_M.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.48s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.48s/it] 50%|█████     | 4/8 [00:05<00:05,  1.48s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.48s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 36.22 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.22it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.22it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.49s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.49s/it] 50%|█████     | 4/8 [00:05<00:05,  1.49s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.49s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.52 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: F32 (113), Q6_K (1), IQ4_XS (193), Q5_K (3)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.IQ4_XS.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.48s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.48s/it] 50%|█████     | 4/8 [00:05<00:05,  1.48s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.48s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.48s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 36.10 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2217.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.22it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.22it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.49s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.49s/it] 50%|█████     | 4/8 [00:05<00:05,  1.50s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.49s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.50s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.41 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/mnt/nvme-data/gguf-bench/models/text_encoders/qwen_3_06b_base.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.22it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.22it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.50s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.50s/it] 50%|█████     | 4/8 [00:05<00:05,  1.50s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.50s/it] 75%|███████▌  | 6/8 [00:08<00:03,  1.50s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.50s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 15.67 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m Model AnimaTEModel_ prepared for dynamic VRAM loading. 1136MB Staged. 0 patches attached. Force pre-loaded 113 weights: 128 KB.
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2409.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.21it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:05,  1.21it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.50s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.50s/it] 50%|█████     | 4/8 [00:06<00:06,  1.50s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.50s/it] 75%|███████▌  | 6/8 [00:09<00:03,  1.50s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.50s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 15.20 seconds[0m
+[32m[INFO][0m 
+Stopped server
+===== STOP 2026-11-26 01:23:09 rc=0
+
+===== START 2026-11-26 14:13:12 cmd: /home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132/bin/python main.py --base-directory /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole --output-directory /mnt/nvme-data/gguf-bench/runs/03_anima_options/chriscole/outputs --extra-model-paths-config /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/extra_model_paths.yaml --listen 127.0.0.1 --port 35117 env+: {}
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[32m[INFO][0m Adding extra search path diffusion_models /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path unet /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path text_encoders /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path clip /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path vae /mnt/nvme-data/gguf-bench/models/vae
+[32m[INFO][0m Adding extra search path loras /mnt/nvme-data/gguf-bench/models/loras
+[32m[INFO][0m Adding extra search path latent_upscale_models /mnt/nvme-data/gguf-bench/models/latent_upscale_models
+[32m[INFO][0m Adding extra search path upscale_models /mnt/nvme-data/gguf-bench/models/upscale_models
+[32m[INFO][0m Setting base directory to: /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole
+[32m[INFO][0m Setting output directory to: /mnt/nvme-data/gguf-bench/runs/03_anima_options/chriscole/outputs
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 3790 MB, total RAM 15525 MB
+[32m[INFO][0m pytorch version: 2.12.1+cu132
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 3050 Laptop GPU : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 11428
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 3050 Laptop GPU (VRAM: 3790 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.8 (main, Aug 18 2026, 20:37:59) [GCC 15.3.0]
+[32m[INFO][0m ComfyUI version: 0.42.1
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfyui-frontend-package version: 1.55.18
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.89
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.14
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m [Prompt Server] web root: /home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[32m[INFO][0m ComfyUI-GGUF: Allowing full torch compile
+[1m[31m[ERROR][0m Qwen3-TTS nodes disabled: importing the 'qwen-tts' package failed (it is either not installed, or version-incompatible with the installed transformers). Every other node in this pack still works. See the traceback below.
+Traceback (most recent call last):
+  File "/mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/custom_nodes/ComfyUI-GGUF-Loader/nodes/qwen_tts.py", line 242, in <module>
+    from qwen_tts import Qwen3TTSModel
+ModuleNotFoundError: No module named 'qwen_tts'
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.4 seconds: /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/custom_nodes/ComfyUI-GGUF-Loader
+[32m[INFO][0m 
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:35117
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/mnt/nvme-data/gguf-bench/models/vae/qwen_image_vae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[32m[INFO][0m gguf qtypes: Q8_0 (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m gguf qtypes: F32 (113), Q8_0 (197)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.Q8_0.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2469.68 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2421.55 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m Unloaded partially: 743.25 MB freed, 0.00 MB remains loaded, 896.62 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m loaded completely; 2421.55 MB usable, 2198.43 MB loaded, full load: True
+[1;34m[CCTech Suite]: 🤖🤖🤖 [96m[3mResistor raving![0m 🤖🤖🤖
+[1;34m[CCTech Suite]:[0m Activated [96m101[0m GGUF loader nodes (🤖 CCTech/GGUF).
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:06,  1.12it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:06,  1.12it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.46s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.46s/it] 50%|█████     | 4/8 [00:05<00:05,  1.47s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.47s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.47s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.47s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 44.76 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.48s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.48s/it] 50%|█████     | 4/8 [00:05<00:05,  1.48s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.48s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.67 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: F32 (113), Q6_K (29), Q4_K (168)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.Q4_K_M.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.48s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.48s/it] 50%|█████     | 4/8 [00:05<00:05,  1.48s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.48s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.48s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 36.35 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.49s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.49s/it] 50%|█████     | 4/8 [00:05<00:05,  1.49s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.49s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.50s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.57 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: F32 (113), Q6_K (1), IQ4_XS (193), Q5_K (3)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.IQ4_XS.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.48s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.48s/it] 50%|█████     | 4/8 [00:05<00:05,  1.48s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.48s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.48s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 36.43 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.23it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:02<00:05,  1.23it/s]                                    25%|██▌       | 2/8 [00:02<00:08,  1.49s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.49s/it] 50%|█████     | 4/8 [00:05<00:05,  1.49s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.49s/it] 75%|███████▌  | 6/8 [00:08<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]100%|██████████| 8/8 [00:11<00:00,  1.49s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 14.46 seconds[0m
+[32m[INFO][0m 
+Stopped server
+===== STOP 2026-11-26 14:16:16 rc=0
+
+===== START 2026-11-26 15:53:10 cmd: /home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132/bin/python main.py --base-directory /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole --output-directory /mnt/nvme-data/gguf-bench/runs/03_anima_options/chriscole/outputs --extra-model-paths-config /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/extra_model_paths.yaml --listen 127.0.0.1 --port 33429 env+: {}
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[32m[INFO][0m Adding extra search path diffusion_models /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path unet /mnt/nvme-data/gguf-bench/models/diffusion_models
+[32m[INFO][0m Adding extra search path text_encoders /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path clip /mnt/nvme-data/gguf-bench/models/text_encoders
+[32m[INFO][0m Adding extra search path vae /mnt/nvme-data/gguf-bench/models/vae
+[32m[INFO][0m Adding extra search path loras /mnt/nvme-data/gguf-bench/models/loras
+[32m[INFO][0m Adding extra search path latent_upscale_models /mnt/nvme-data/gguf-bench/models/latent_upscale_models
+[32m[INFO][0m Adding extra search path upscale_models /mnt/nvme-data/gguf-bench/models/upscale_models
+[32m[INFO][0m Setting base directory to: /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole
+[32m[INFO][0m Setting output directory to: /mnt/nvme-data/gguf-bench/runs/03_anima_options/chriscole/outputs
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'int8_linear', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 3790 MB, total RAM 15525 MB
+[32m[INFO][0m pytorch version: 2.12.1+cu132
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 3050 Laptop GPU : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 11428
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce RTX 3050 Laptop GPU (VRAM: 3790 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.8 (main, Aug 18 2026, 20:37:59) [GCC 15.3.0]
+[32m[INFO][0m ComfyUI version: 0.42.1
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfyui-frontend-package version: 1.55.18
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.89
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.14
+[32m[INFO][0m comfy-kitchen version: 0.2.39
+[32m[INFO][0m comfy-aimdo version: 0.5.6
+[32m[INFO][0m [Prompt Server] web root: /home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[32m[INFO][0m ComfyUI-GGUF: Allowing full torch compile
+[1m[31m[ERROR][0m Qwen3-TTS nodes disabled: importing the 'qwen-tts' package failed (it is either not installed, or version-incompatible with the installed transformers). Every other node in this pack still works. See the traceback below.
+Traceback (most recent call last):
+  File "/mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/custom_nodes/ComfyUI-GGUF-Loader/nodes/qwen_tts.py", line 242, in <module>
+    from qwen_tts import Qwen3TTSModel
+ModuleNotFoundError: No module named 'qwen_tts'
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.4 seconds: /mnt/nvme-data/gguf-bench/instances/E1chris__chriscole/custom_nodes/ComfyUI-GGUF-Loader
+[32m[INFO][0m 
+[32m[INFO][0m Using RAM pressure cache.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:33429
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: Q8_0 (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/mnt/nvme-data/gguf-bench/models/vae/qwen_image_vae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[32m[INFO][0m gguf qtypes: F32 (113), Q8_0 (197)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.Q8_0.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2469.68 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2421.55 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m Unloaded partially: 743.25 MB freed, 0.00 MB remains loaded, 896.62 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m loaded completely; 2421.55 MB usable, 2198.43 MB loaded, full load: True
+[1;34m[CCTech Suite]: 🤖🤖🤖 [96m[3mCapacitor doing the cha-cha![0m 🤖🤖🤖
+[1;34m[CCTech Suite]:[0m Activated [96m101[0m GGUF loader nodes (🤖 CCTech/GGUF).
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:06,  1.05it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:06,  1.05it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.54s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.56s/it] 50%|█████     | 4/8 [00:06<00:06,  1.52s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.50s/it] 75%|███████▌  | 6/8 [00:09<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.52s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 49.40 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 743.25 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:06,  1.16it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:06,  1.16it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.57s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.58s/it] 50%|█████     | 4/8 [00:06<00:06,  1.56s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.50s/it] 75%|███████▌  | 6/8 [00:09<00:03,  1.51s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.54s/it]100%|██████████| 8/8 [00:12<00:00,  1.56s/it]100%|██████████| 8/8 [00:12<00:00,  1.55s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 15.86 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m gguf qtypes: F32 (113), Q6_K (29), Q4_K (168)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.Q4_K_M.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.17it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:05,  1.17it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.55s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.56s/it] 50%|█████     | 4/8 [00:06<00:06,  1.52s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.50s/it] 75%|███████▌  | 6/8 [00:09<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.56s/it]100%|██████████| 8/8 [00:12<00:00,  1.53s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 40.26 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 547.69 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:06,  1.17it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:06,  1.17it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.57s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.58s/it] 50%|█████     | 4/8 [00:06<00:06,  1.52s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.51s/it] 75%|███████▌  | 6/8 [00:09<00:03,  1.50s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.51s/it]100%|██████████| 8/8 [00:12<00:00,  1.51s/it]100%|██████████| 8/8 [00:12<00:00,  1.53s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m got prompt
+[32m[INFO][0m [32mPrompt executed in 16.14 seconds[0m
+[32m[INFO][0m gguf qtypes: Q8_0 (510), F32 (169), BF16 (6)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m gguf qtypes: F32 (113), Q6_K (1), IQ4_XS (193), Q5_K (3)
+[1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[1m[33m[WARNING][0m Can't find mmproj file for 'Qwen3-0.6B-Base.IQ4_XS.gguf' (matching:'qwen3-0.6b-base.'); vision path will not work.
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:06,  1.16it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:06,  1.16it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.54s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.54s/it] 50%|█████     | 4/8 [00:06<00:06,  1.52s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.50s/it] 75%|███████▌  | 6/8 [00:09<00:02,  1.49s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]100%|██████████| 8/8 [00:12<00:00,  1.55s/it]100%|██████████| 8/8 [00:12<00:00,  1.52s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 50.63 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Requested to load AnimaTEModel_
+[32m[INFO][0m loaded completely; 2219.49 MB usable, 521.53 MB loaded, full load: True
+[32m[INFO][0m Requested to load Anima
+[32m[INFO][0m loaded completely; 2411.55 MB usable, 2198.43 MB loaded, full load: True
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/8 [00:00<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:00<00:05,  1.17it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:03<00:05,  1.17it/s]                                    25%|██▌       | 2/8 [00:03<00:09,  1.57s/it] 38%|███▊      | 3/8 [00:04<00:07,  1.58s/it] 50%|█████     | 4/8 [00:06<00:06,  1.53s/it] 62%|██████▎   | 5/8 [00:07<00:04,  1.51s/it] 75%|███████▌  | 6/8 [00:09<00:03,  1.50s/it] 88%|████████▊ | 7/8 [00:10<00:01,  1.51s/it]100%|██████████| 8/8 [00:12<00:00,  1.51s/it]100%|██████████| 8/8 [00:12<00:00,  1.53s/it]
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.
+[32m[INFO][0m [32mPrompt executed in 15.55 seconds[0m
+[32m[INFO][0m 
+Stopped server
+===== STOP 2026-11-26 15:56:50 rc=0

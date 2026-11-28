@@ -1,0 +1,288 @@
+{
+ "description": "ComfyUI launch flags: default (dynamic VRAM), --disable-dynamic-vram, --lowvram (legacy), --novram, the user's own flags (minus flash/sage attention, not installed in E1), --fast-disk. Anima Q4_K_M 1024 and Z-Image Q4_K_M 1024.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96__default",
+   "pack": "city96",
+   "comfy_args": []
+  },
+  {
+   "id": "next__default",
+   "pack": "next",
+   "comfy_args": []
+  },
+  {
+   "id": "nif00__default",
+   "pack": "nif00",
+   "comfy_args": []
+  },
+  {
+   "id": "molbal__default",
+   "pack": "molbal",
+   "comfy_args": []
+  },
+  {
+   "id": "city96__nodyn",
+   "pack": "city96",
+   "comfy_args": [
+    "--disable-dynamic-vram"
+   ]
+  },
+  {
+   "id": "next__nodyn",
+   "pack": "next",
+   "comfy_args": [
+    "--disable-dynamic-vram"
+   ]
+  },
+  {
+   "id": "nif00__nodyn",
+   "pack": "nif00",
+   "comfy_args": [
+    "--disable-dynamic-vram"
+   ]
+  },
+  {
+   "id": "molbal__nodyn",
+   "pack": "molbal",
+   "comfy_args": [
+    "--disable-dynamic-vram"
+   ]
+  },
+  {
+   "id": "city96__lowvram",
+   "pack": "city96",
+   "comfy_args": [
+    "--disable-dynamic-vram",
+    "--lowvram"
+   ]
+  },
+  {
+   "id": "next__lowvram",
+   "pack": "next",
+   "comfy_args": [
+    "--disable-dynamic-vram",
+    "--lowvram"
+   ]
+  },
+  {
+   "id": "nif00__lowvram",
+   "pack": "nif00",
+   "comfy_args": [
+    "--disable-dynamic-vram",
+    "--lowvram"
+   ]
+  },
+  {
+   "id": "molbal__lowvram",
+   "pack": "molbal",
+   "comfy_args": [
+    "--disable-dynamic-vram",
+    "--lowvram"
+   ]
+  },
+  {
+   "id": "city96__novram",
+   "pack": "city96",
+   "comfy_args": [
+    "--novram"
+   ]
+  },
+  {
+   "id": "next__novram",
+   "pack": "next",
+   "comfy_args": [
+    "--novram"
+   ]
+  },
+  {
+   "id": "nif00__novram",
+   "pack": "nif00",
+   "comfy_args": [
+    "--novram"
+   ]
+  },
+  {
+   "id": "molbal__novram",
+   "pack": "molbal",
+   "comfy_args": [
+    "--novram"
+   ]
+  },
+  {
+   "id": "city96__userflags",
+   "pack": "city96",
+   "comfy_args": [
+    "--cuda-malloc",
+    "--fast",
+    "--dont-upcast-attention",
+    "--async-offload",
+    "6"
+   ]
+  },
+  {
+   "id": "next__userflags",
+   "pack": "next",
+   "comfy_args": [
+    "--cuda-malloc",
+    "--fast",
+    "--dont-upcast-attention",
+    "--async-offload",
+    "6"
+   ]
+  },
+  {
+   "id": "nif00__userflags",
+   "pack": "nif00",
+   "comfy_args": [
+    "--cuda-malloc",
+    "--fast",
+    "--dont-upcast-attention",
+    "--async-offload",
+    "6"
+   ]
+  },
+  {
+   "id": "molbal__userflags",
+   "pack": "molbal",
+   "comfy_args": [
+    "--cuda-malloc",
+    "--fast",
+    "--dont-upcast-attention",
+    "--async-offload",
+    "6"
+   ]
+  },
+  {
+   "id": "city96__fastdisk",
+   "pack": "city96",
+   "comfy_args": [
+    "--fast-disk"
+   ]
+  },
+  {
+   "id": "next__fastdisk",
+   "pack": "next",
+   "comfy_args": [
+    "--fast-disk"
+   ]
+  },
+  {
+   "id": "nif00__fastdisk",
+   "pack": "nif00",
+   "comfy_args": [
+    "--fast-disk"
+   ]
+  },
+  {
+   "id": "molbal__fastdisk",
+   "pack": "molbal",
+   "comfy_args": [
+    "--fast-disk"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "id": "speed_Q4_K_M_1024_s11",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 11,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   }
+  },
+  {
+   "id": "speed_Q4_K_M_1024_s12",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 12,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   }
+  },
+  {
+   "id": "speed_Q4_K_M_1024_s13",
+   "workflow": "anima_t2i",
+   "params": {
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "te": "qwen_3_06b_base.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "unet": "anima-turbo-v1.1-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "prompt": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "prompt_id": "A3",
+    "seed": 13,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   }
+  },
+  {
+   "id": "z_Q4_K_M_Z1_s11_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 11,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": null
+  },
+  {
+   "id": "z_Q4_K_M_Z1_s12_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 12,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": null
+  }
+ ],
+ "name": "09_flags"
+}

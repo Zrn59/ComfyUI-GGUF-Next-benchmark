@@ -1,0 +1,172 @@
+{
+  "suite": "18a_lora",
+  "group": "next__flux",
+  "job": "fluxdev_Q4_K_S_details_F2",
+  "index_in_group": 6,
+  "workflow": "gen",
+  "params": {
+    "unet": "flux1-dev-Q4_K_S.gguf",
+    "quant": "Q4_K_S",
+    "clip": {
+      "kind": "dual",
+      "names": [
+        "clip_l.safetensors",
+        "t5-v1_1-xxl-encoder-Q8_0.gguf"
+      ],
+      "type": "flux"
+    },
+    "vae": "ae.safetensors",
+    "latent": {
+      "class": "EmptySD3LatentImage",
+      "width": 1024,
+      "height": 1024
+    },
+    "sampling": {
+      "mode": "ksampler",
+      "steps": 20,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "seed": 42,
+    "loras": [
+      [
+        "FLUX-dev-lora-add_details.safetensors",
+        1.0
+      ]
+    ],
+    "template": "flux_schnell"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "flux1-dev-Q4_K_S.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "DualCLIPLoaderGGUF",
+      "inputs": {
+        "clip_name1": "clip_l.safetensors",
+        "clip_name2": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+        "type": "flux"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    "lora0": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "lora_name": "FLUX-dev-lora-add_details.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "lora0",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 42,
+        "steps": 20,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "fluxdev_Q4_K_S_details_F2/latent"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "fluxdev_Q4_K_S_details_F2/img"
+      }
+    }
+  },
+  "pack_id": "next",
+  "pack_sha": "29360ec14789022466fae4bfa8af261315d59c66",
+  "pack_repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

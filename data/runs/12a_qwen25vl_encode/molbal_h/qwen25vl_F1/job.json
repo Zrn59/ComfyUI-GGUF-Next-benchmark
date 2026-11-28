@@ -1,0 +1,50 @@
+{
+  "suite": "12a_qwen25vl_encode",
+  "group": "molbal_h",
+  "job": "qwen25vl_F1",
+  "index_in_group": 0,
+  "workflow": "qwenvl_encode",
+  "params": {
+    "te": "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "cond_name": "qwen25vl_F1__molbal"
+  },
+  "api_prompt": {
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "Qwen2.5-VL-7B-Instruct-abliterated/Qwen2.5-VL-7B-Instruct-abliterated.Q4_K_M.gguf",
+        "type": "qwen_image"
+      }
+    },
+    "enc": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "clip",
+          0
+        ],
+        "text": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it"
+      }
+    },
+    "save_cond": {
+      "class_type": "BenchSaveConditioning",
+      "inputs": {
+        "conditioning": [
+          "enc",
+          0
+        ],
+        "name": "qwen25vl_F1__molbal"
+      }
+    }
+  },
+  "pack_id": "molbal",
+  "pack_sha": "3ae2b682c5fdb77609171ceb66cc93f18b976ba1",
+  "pack_repo": "https://github.com/molbal/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": true
+}

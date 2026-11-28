@@ -1,0 +1,7 @@
+suite,group,pack,job,quant,te_quant,vs_city96_pixel_identical,vs_city96_psnr,vs_city96_ssim,vs_city96_max_abs,vs_city96_mean_abs,vs_city96_pct_pixels_diff,vs_city96_latent_identical,vs_city96_latent_max_abs,vs_city96_latent_rel_l2,vs_city96_lpips
+00_smoke,city96,city96,anima_q4km_A1_s42_1024,,,,,,,,,,,,
+00_smoke,city96,city96,anima_q4km_A3_s1234_832x1216,,,,,,,,,,,,
+00_smoke,next,next,anima_q4km_A1_s42_1024,,,True,inf,1.0,0.0,0.0,0.0,True,0.0,0.0,0.0
+00_smoke,next,next,anima_q4km_A3_s1234_832x1216,,,True,inf,1.0,0.0,0.0,0.0,True,0.0,0.0,0.0
+00_smoke,stock,stock,anima_bf16_A1_s42_1024,,,,,,,,,,,,
+00_smoke,stock,stock,anima_bf16_A3_s1234_832x1216,,,,,,,,,,,,

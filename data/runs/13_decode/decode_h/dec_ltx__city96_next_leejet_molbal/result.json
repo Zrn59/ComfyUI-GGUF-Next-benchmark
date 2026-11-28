@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "prompt_id": "bf57f40c-8f16-4f62-abfb-e0146f772e51",
+  "t_submit": 1795699215.251012,
+  "t_exec_start": 1795699215.2546892,
+  "t_end": 1795699237.9297414,
+  "wall_s": 22.67872929573059,
+  "cached_nodes": [],
+  "node_s": {
+    "avae": 0.3500189781188965,
+    "alat": 0.010486841201782227,
+    "adecode": 1.3421168327331543,
+    "vae": 2.4093215465545654,
+    "vlat": 0.011419534683227539,
+    "decode": 17.87188744544983,
+    "video": 0.0013675689697265625,
+    "save_video": 0.6777238845825195
+  },
+  "outputs": [
+    {
+      "node": "save_video",
+      "kind": "images",
+      "filename": "save_video_00001_.mp4",
+      "subfolder": "dec_ltx__city96_next_leejet_molbal",
+      "type": "output",
+      "metadata": {
+        "kind": "video",
+        "width": 640,
+        "height": 352,
+        "duration": 4.041666666666667,
+        "fps": 24.0,
+        "frame_count": 97
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "dec_ltx__city96_next_leejet_molbal/save_video_00001_.mp4",
+      "bytes": 914789,
+      "sha256": "b9477b22bfd6ca531026ffb11ee83d777d9746391070948e0b531e3424b23236"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3034.0,
+    "rss_anon_peak_mib": 3337.08203125,
+    "rss_file_peak_mib": 1599.18359375,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 7241.84375,
+    "sys_swap_used_max_mib": 7260.37890625,
+    "swap_in_pages": 1958,
+    "swap_out_pages": 0,
+    "major_faults": 2696,
+    "temp_max": 68.25,
+    "sm_clock_mean": 1888.3846153846155,
+    "samples": 91
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "prompt_id": "f056fafe-a04a-4f89-a46e-56881a0dd878",
+  "t_submit": 1795668019.9606676,
+  "t_exec_start": 1795668019.965351,
+  "t_end": 1795668059.6801703,
+  "wall_s": 39.719502687454224,
+  "cached_nodes": [
+    "unet",
+    "clip",
+    "vae",
+    "neg",
+    "latent"
+  ],
+  "node_s": {
+    "pos": 3.691324234008789,
+    "sampler": 33.28561544418335,
+    "save_latent": 0.020293474197387695,
+    "decode": 2.5769689083099365,
+    "save_image": 0.1384735107421875
+  },
+  "sampler": {
+    "n_progress": 4,
+    "max": 4,
+    "first_step_s": 10.451095342636108,
+    "steps_s": [
+      10.451095342636108,
+      7.607710838317871,
+      7.587409257888794,
+      7.578891038894653
+    ],
+    "steady_mean_s": 7.5913370450337725,
+    "steady_median_s": 7.587409257888794,
+    "sampling_s": 33.22510647773743
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "flux_Q4_K_S_F3_s42_1024",
+      "type": "output"
+    },
+    {
+      "node": "save_image",
+      "kind": "images",
+      "filename": "img_00001_.png",
+      "subfolder": "flux_Q4_K_S_F3_s42_1024",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "flux_Q4_K_S_F3_s42_1024/img_00001_.png",
+      "bytes": 1403603,
+      "sha256": "736468b8300bed76400a81c076fedb4c16e3dc82621f38cbd366faa1f7a87c27"
+    },
+    {
+      "path": "flux_Q4_K_S_F3_s42_1024/latent_00001_.latent",
+      "bytes": 1050328,
+      "sha256": "78c644809fc29a1bfc18e625b2416a0b13c3790c5bb67df2a797bca15a37a6ab"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3160.0,
+    "rss_anon_peak_mib": 4986.74609375,
+    "rss_file_peak_mib": 6901.19140625,
+    "vm_swap_peak_mib": 5437.60546875,
+    "sys_avail_min_mib": 5213.33203125,
+    "sys_swap_used_max_mib": 14744.0625,
+    "swap_in_pages": 11804,
+    "swap_out_pages": 344631,
+    "major_faults": 310622,
+    "temp_max": 78.47,
+    "sm_clock_mean": 1874.2675159235669,
+    "samples": 157
+  }
+}

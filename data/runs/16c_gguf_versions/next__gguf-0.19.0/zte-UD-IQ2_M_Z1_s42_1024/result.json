@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "prompt_id": "991f65cd-9c42-42f2-a927-83bf4401d732",
+  "t_submit": 1795751843.9568248,
+  "t_exec_start": 1795751843.9599009,
+  "t_end": 1795751903.254325,
+  "wall_s": 59.297500133514404,
+  "cached_nodes": [
+    "unet",
+    "vae",
+    "latent",
+    "msamp"
+  ],
+  "node_s": {
+    "clip": 9.31759262084961,
+    "pos": 3.1187996864318848,
+    "neg": 0.0001327991485595703,
+    "sampler": 44.43420672416687,
+    "save_latent": 0.007912158966064453,
+    "decode": 2.2567989826202393,
+    "save_image": 0.15882086753845215
+  },
+  "sampler": {
+    "n_progress": 8,
+    "max": 8,
+    "first_step_s": 6.538039684295654,
+    "steps_s": [
+      6.538039684295654,
+      5.378589153289795,
+      5.395314693450928,
+      5.401219606399536,
+      5.424421072006226,
+      5.414008855819702,
+      5.4193079471588135,
+      5.422198295593262
+    ],
+    "steady_mean_s": 5.40786566053118,
+    "steady_median_s": 5.414008855819702,
+    "sampling_s": 44.393099308013916
+  },
+  "outputs": [],
+  "files": [
+    {
+      "path": "zte-UD-IQ2_M_Z1_s42_1024/img_00001_.png",
+      "bytes": 1317280,
+      "sha256": "2286411676f023123328539fd5029c43fd72a665b68f275a5382c2faa09c71de"
+    },
+    {
+      "path": "zte-UD-IQ2_M_Z1_s42_1024/latent_00001_.latent",
+      "bytes": 1050376,
+      "sha256": "fd6996ae4d945ef6b41086e5a737eb22dfeaae6ad0485a11dc627cf83d337b73"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3420.0,
+    "rss_anon_peak_mib": 9958.15625,
+    "rss_file_peak_mib": 1255.90625,
+    "vm_swap_peak_mib": 85.5078125,
+    "sys_avail_min_mib": 586.82421875,
+    "sys_swap_used_max_mib": 9103.14453125,
+    "swap_in_pages": 56330,
+    "swap_out_pages": 5516,
+    "major_faults": 106673,
+    "temp_max": 80.41,
+    "sm_clock_mean": 1792.9915611814347,
+    "samples": 237
+  }
+}

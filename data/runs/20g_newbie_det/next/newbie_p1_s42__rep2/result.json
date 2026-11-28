@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "prompt_id": "546d5e32-e76f-4c92-8e10-689c1baf45fb",
+  "t_submit": 1795818307.0781338,
+  "t_exec_start": 1795818307.0929546,
+  "t_end": 1795818307.2736595,
+  "wall_s": 0.1955256462097168,
+  "cached_nodes": [
+    "unet",
+    "clip",
+    "vae",
+    "msamp",
+    "pos",
+    "neg",
+    "latent",
+    "sampler",
+    "decode"
+  ],
+  "node_s": {
+    "save_latent": 0.0028734207153320312,
+    "save_image": 0.17744183540344238
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "newbie_p1_s42__rep2",
+      "type": "output"
+    },
+    {
+      "node": "save_image",
+      "kind": "images",
+      "filename": "img_00001_.png",
+      "subfolder": "newbie_p1_s42__rep2",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1536
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "newbie_p1_s42__rep2/img_00001_.png",
+      "bytes": 1177518,
+      "sha256": "c239560f4a11343f300d5173a1379cf47783fa88ff374bf0ae32c9eb7cf8c313"
+    },
+    {
+      "path": "newbie_p1_s42__rep2/latent_00001_.latent",
+      "bytes": 1579512,
+      "sha256": "72b809c97872d74b4f072d91dea6778cafd1481fecb49a6af05bc4330163e1f4"
+    }
+  ],
+  "mem": {}
+}

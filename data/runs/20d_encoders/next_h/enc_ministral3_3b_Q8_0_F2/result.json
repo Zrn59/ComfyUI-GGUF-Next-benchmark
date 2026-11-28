@@ -1,0 +1,48 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "clip",
+    "node_type": "CLIPLoaderGGUF",
+    "exception_type": "KeyError",
+    "exception_message": "'default_num_special_tokens'\n"
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__next__h/custom_nodes/ComfyUI-GGUF-Next/nodes.py\", line 313, in load_clip\n    return (self.load_patcher([clip_path], clip_type, self.load_data([clip_path])),)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/instances/E1__next__h/custom_nodes/ComfyUI-GGUF-Next/nodes.py\", line 298, in load_patcher\n    clip = comfy.sd.load_text_encoder_state_dicts(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 2136, in load_text_encoder_state_dicts\n    clip = CLIP(clip_target, embedding_directory=embedding_directory, parameters=parameters, tokenizer_data=tokenizer_data, state_dict=clip_data, model_options=model_options, disable_dynamic=disable_dynamic)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 271, in __init__\n    self.tokenizer = tokenizer(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/ernie.py\", line 11, in __init__\n    super().__init__(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data, name=\"ministral3_3b\", tokenizer=Mistral3Tokenizer)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd1_clip.py\", line 696, in __init__\n    setattr(self, self.clip, tokenizer(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/flux.py\", line 89, in __init__\n    super().__init__(\"\", pad_with_end=False, embedding_directory=embedding_directory, embedding_size=embedding_size, embedding_key=embedding_key, tokenizer_class=MistralTokenizerClass, has_end_token=False, pad_to_max_length=False, pad_token=11, start_token=1, max_length=99999999, min_length=1, pad_left=True, disable_weights=True, tokenizer_args=load_mistral_tokenizer(self.tekken_data), tokenizer_data=tokenizer_data)\n                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/flux.py\", line 78, in load_mistral_tokenizer\n    return {\"tokenizer_object\": from_tekken_json(data)}\n                                ^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/text_encoders/bpe_tokenizer.py\", line 271, in from_tekken_json\n    special_token_offset = config[\"default_num_special_tokens\"]\n                           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  ],
+  "prompt_id": "8cc641cb-056a-4d46-a0c8-c25558873482",
+  "t_submit": 1795767536.4196045,
+  "t_exec_start": 1795767536.4642541,
+  "t_end": 1795767554.104653,
+  "wall_s": 17.6850483417511,
+  "cached_nodes": [],
+  "node_s": {
+    "clip": 17.63984966278076
+  },
+  "files": [],
+  "mem": {
+    "gpu_mem_peak_mib": 304.0,
+    "rss_anon_peak_mib": 5841.78125,
+    "rss_file_peak_mib": 577.6171875,
+    "vm_swap_peak_mib": 453.6875,
+    "sys_avail_min_mib": 6071.3203125,
+    "sys_swap_used_max_mib": 8697.15234375,
+    "swap_in_pages": 292,
+    "swap_out_pages": 0,
+    "major_faults": 595,
+    "temp_max": 57.59,
+    "sm_clock_mean": 210.0,
+    "samples": 71
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "suite": "16a_models",
+  "group": "molbal__sd35_large_turbo",
+  "job": "sd35_large_turbo_p2_s1234",
+  "index_in_group": 1,
+  "workflow": "gen",
+  "params": {
+    "unet": "sd3.5_large_turbo-Q4_0.gguf",
+    "quant": "Q4_0",
+    "clip": {
+      "kind": "triple",
+      "names": [
+        "clip_l.safetensors",
+        "clip_g.safetensors",
+        "t5-v1_1-xxl-encoder-Q8_0.gguf"
+      ],
+      "type": "sd3"
+    },
+    "vae": "sd35_vae.safetensors",
+    "latent": {
+      "class": "EmptySD3LatentImage",
+      "width": 1024,
+      "height": 1024
+    },
+    "sampling": {
+      "mode": "ksampler",
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform"
+    },
+    "negative": "",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "seed": 1234,
+    "template": "sd3.5_simple_example",
+    "model": "sd35_large_turbo"
+  },
+  "api_prompt": {
+    "unet": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "sd3.5_large_turbo-Q4_0.gguf"
+      }
+    },
+    "clip": {
+      "class_type": "TripleCLIPLoaderGGUF",
+      "inputs": {
+        "clip_name1": "clip_l.safetensors",
+        "clip_name2": "clip_g.safetensors",
+        "clip_name3": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+        "type": "sd3"
+      }
+    },
+    "vae": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "sd35_vae.safetensors"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "neg": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "latent": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "sampler": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "unet",
+          0
+        ],
+        "positive": [
+          "pos",
+          0
+        ],
+        "negative": [
+          "neg",
+          0
+        ],
+        "latent_image": [
+          "latent",
+          0
+        ],
+        "seed": 1234,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "sgm_uniform",
+        "denoise": 1.0
+      }
+    },
+    "save_latent": {
+      "class_type": "SaveLatent",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "filename_prefix": "sd35_large_turbo_p2_s1234/latent"
+      }
+    },
+    "decode": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "sampler",
+          0
+        ],
+        "vae": [
+          "vae",
+          0
+        ]
+      }
+    },
+    "save_image": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "decode",
+          0
+        ],
+        "filename_prefix": "sd35_large_turbo_p2_s1234/img"
+      }
+    }
+  },
+  "pack_id": "molbal",
+  "pack_sha": "3ae2b682c5fdb77609171ceb66cc93f18b976ba1",
+  "pack_repo": "https://github.com/molbal/ComfyUI-GGUF",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

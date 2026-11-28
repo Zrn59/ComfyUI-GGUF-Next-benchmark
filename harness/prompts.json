@@ -1,0 +1,26 @@
+{
+  "_comment": "All prompts used in the benchmark. A1/A2, Z1, F1 are verbatim from the official ComfyUI templates (comfyui_workflow_templates 0.11.89); the rest were written for this benchmark to cover characters, scenery, multi-subject scenes and text rendering.",
+  "anima": {
+    "A1": "Anime monochrome cyberpunk front portrait, male figure, sleek skin with delicate mechanical lines, piercing glowing eyes, partial exposed metallic mecha components and light cables, sharp domineering cool style, textured anime brushwork, faint circuit background, high contrast chiaroscuro lighting, immersive cinematic shadows, ultra fine details, 8K high-def render, futuristic dystopian mood",
+    "A2": "masterpiece, best quality, score_7, safe, anime, a close-up of a futuristic cyberpunk robotic eye, original close-up eye composition strictly preserved, encased in weathered metallic blue and chrome plating with exposed wiring, glowing orange indicator lights, hydraulic pistons, and panel seams wrapping around the eyelid, a chrome mechanical tear duct with fine circuit details, long dark anime-style eyelashes framing the eye, soft pink sclera. The dark pupil holds a complete, glowing Earth with blue atmosphere and white clouds as a reflection, while the surrounding iris reflects a vivid cosmic scene: a fiery red shooting star, wispy cyan nebula clouds, and tiny glowing star specks. No change to the original close-up eye framing, no additional elements outside the eye structure, neon accent lighting, high contrast cyberpunk color palette, intricate mechanical engineering, sharp line art, gritty futuristic sci-fi atmosphere.",
+    "A3": "masterpiece, best quality, score_7, safe, 1girl, fox ears, fox tail, long silver hair, red kimono with gold embroidery, standing on a wooden bridge in a japanese garden, autumn maple leaves falling, koi pond, soft afternoon sunlight, detailed background",
+    "A4": "masterpiece, best quality, newest, safe, scenery, no humans, a cozy mountain village at night, glowing paper lanterns, deep snow on roofs, starry sky with green aurora, smoke from chimneys, wide shot, highly detailed",
+    "A5": "best quality, score_7, safe, 2girls, cafe interior, a girl with short black hair reading a book, a girl with long blonde twintails drinking coffee, large window, rain outside, warm lighting, a neon sign with the text \"OPEN\""
+  },
+  "zimage": {
+    "Z1": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "Z2": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "Z3": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "Z4": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field"
+  },
+  "flux": {
+    "F1": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "F2": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "F3": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art"
+  },
+  "wan": {
+    "W1": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot.",
+    "W2": "Ocean waves crash against black volcanic rocks at sunset, slow motion spray, warm orange sky, wide shot."
+  },
+  "seeds": [42, 1234, 777777, 2026, 31337, 8675309, 555, 100000007]
+}

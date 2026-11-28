@@ -1,0 +1,143 @@
+{
+  "suite": "16a_models",
+  "group": "next__ernie_turbo",
+  "round": 0,
+  "pack_id": "next",
+  "pack": {
+    "src": "Zrn59-ComfyUI-GGUF-Next",
+    "sha": "29360ec14789022466fae4bfa8af261315d59c66",
+    "dirname": "ComfyUI-GGUF-Next",
+    "repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+    "ref": "main"
+  },
+  "env": {
+    "python": "3.12.8 (main, Aug 18 2026, 20:37:59) [GCC 15.3.0]",
+    "platform": "Linux-7.3.4+tux.1.1-txos-amd64-x86_64-with-glibc2.43",
+    "torch": "2.12.1+cu132",
+    "torchvision": "0.27.1+cu132",
+    "torchaudio": "2.11.1+cu132",
+    "numpy": "2.5.4",
+    "gguf": "0.19.0",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "triton": "3.7.1",
+    "comfy-kitchen": "0.2.39",
+    "comfy-aimdo": "0.5.6",
+    "sentencepiece": "0.2.3",
+    "protobuf": "7.36.2",
+    "einops": "0.8.2",
+    "Pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "av": "19.0.2",
+    "xformers": null,
+    "sageattention": null,
+    "flash_attn": null,
+    "cuda": "13.2",
+    "cudnn": 92000,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_mib": 3790,
+    "env_id": "E1",
+    "desc": "Python 3.12.8, torch 2.12.1+cu132, gguf 0.19.0 - same torch/gguf as the user's ai_venv",
+    "venv": "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132",
+    "driver": "620.70.06"
+  },
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cmd_prefix": null,
+  "evicted": {
+    "/home/zrn59/gguf-bench-models2/Comfy-Org__flux2-dev/split_files/vae/flux2-vae.safetensors": {
+      "resident_bytes_after_evict": 0
+    },
+    "/home/zrn59/gguf-bench-models2/mradermacher__Ministral-3-3B-Base-2512-GGUF/Ministral-3-3B-Base-2512.Q8_0.gguf": {
+      "resident_bytes_after_evict": 0
+    },
+    "/home/zrn59/gguf-bench-models2/unsloth__ERNIE-Image-Turbo-GGUF/ernie-image-turbo-Q4_K_M.gguf": {
+      "resident_bytes_after_evict": 0
+    }
+  },
+  "helpers": false,
+  "started": "2026-11-27 13:35:03",
+  "host_mem": [
+    "MemTotal:       15897296 kB",
+    "MemFree:         8443580 kB",
+    "MemAvailable:   12630556 kB"
+  ],
+  "server_ready_s": 17.02639937400818,
+  "system_stats": {
+    "system": {
+      "os": "linux",
+      "ram_total": 16278831104,
+      "ram_free": 12132483072,
+      "comfyui_version": "0.42.1",
+      "required_frontend_version": "1.55.18",
+      "installed_templates_version": "0.11.89",
+      "required_templates_version": "0.11.89",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": "1.55.18",
+          "required": "1.55.18"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": "0.11.89",
+          "required": "0.11.89"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": "0.5.14",
+          "required": "0.5.14"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.39",
+          "required": "0.2.39"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.5.6",
+          "required": "0.5.6"
+        }
+      ],
+      "python_version": "3.12.8 (main, Aug 18 2026, 20:37:59) [GCC 15.3.0]",
+      "pytorch_version": "2.12.1+cu132",
+      "embedded_python": false,
+      "deploy_environment": "local-git",
+      "argv": [
+        "main.py",
+        "--base-directory",
+        "/mnt/nvme-data/gguf-bench/instances/E1__next",
+        "--output-directory",
+        "/mnt/nvme-data/gguf-bench/runs/16a_models/next__ernie_turbo/outputs",
+        "--extra-model-paths-config",
+        "/mnt/nvme-data/gguf-bench/instances/E1__next/extra_model_paths.yaml",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "36065"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 NVIDIA GeForce RTX 3050 Laptop GPU : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 3974103040,
+        "vram_free": 3868065792,
+        "torch_vram_total": 0,
+        "torch_vram_free": 0
+      }
+    ]
+  },
+  "gguf_nodes": [
+    "CLIPLoaderGGUF",
+    "DualCLIPLoaderGGUF",
+    "QuadrupleCLIPLoaderGGUF",
+    "TripleCLIPLoaderGGUF",
+    "UnetLoaderGGUF",
+    "UnetLoaderGGUFAdvanced"
+  ],
+  "finished": "2026-11-27 13:35:59"
+}

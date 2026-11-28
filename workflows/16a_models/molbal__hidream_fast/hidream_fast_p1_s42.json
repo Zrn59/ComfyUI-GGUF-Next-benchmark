@@ -1,0 +1,121 @@
+{
+ "unet": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "hidream-i1-fast-Q3_K_M.gguf"
+  }
+ },
+ "clip": {
+  "class_type": "QuadrupleCLIPLoaderGGUF",
+  "inputs": {
+   "clip_name1": "clip_l_hidream.safetensors",
+   "clip_name2": "clip_g_hidream.safetensors",
+   "clip_name3": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+   "clip_name4": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ae.safetensors"
+  }
+ },
+ "msamp": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "unet",
+    0
+   ],
+   "shift": 3
+  }
+ },
+ "pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "A lo-fi, grungy wide shot of a ragged large red tree leaning slightly to one side Polaroid aesthetic. the tree is alone in a desolate landscape, the tree is illuminated by a red light, the background is pitch black",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "neg": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "bad ugly jpeg artifacts",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "latent": {
+  "class_type": "EmptySD3LatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "sampler": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "msamp",
+    0
+   ],
+   "positive": [
+    "pos",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "latent_image": [
+    "latent",
+    0
+   ],
+   "seed": 42,
+   "steps": 16,
+   "cfg": 1.0,
+   "sampler_name": "lcm",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "save_latent": {
+  "class_type": "SaveLatent",
+  "inputs": {
+   "samples": [
+    "sampler",
+    0
+   ],
+   "filename_prefix": "hidream_fast_p1_s42/latent"
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sampler",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save_image": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "filename_prefix": "hidream_fast_p1_s42/img"
+  }
+ }
+}

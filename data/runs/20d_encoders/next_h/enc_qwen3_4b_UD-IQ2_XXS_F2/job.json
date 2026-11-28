@@ -1,0 +1,57 @@
+{
+  "suite": "20d_encoders",
+  "group": "next_h",
+  "job": "enc_qwen3_4b_UD-IQ2_XXS_F2",
+  "index_in_group": 7,
+  "workflow": "encode_only",
+  "params": {
+    "clip": {
+      "kind": "single",
+      "names": [
+        "Qwen3-4B-UD-IQ2_XXS.gguf"
+      ],
+      "type": "lumina2"
+    },
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "F2",
+    "cond_name": "enc_qwen3_4b_UD-IQ2_XXS_F2__next",
+    "te": "Qwen3-4B-UD-IQ2_XXS.gguf"
+  },
+  "api_prompt": {
+    "clip": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "Qwen3-4B-UD-IQ2_XXS.gguf",
+        "type": "lumina2"
+      }
+    },
+    "pos": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+        "clip": [
+          "clip",
+          0
+        ]
+      }
+    },
+    "save_cond": {
+      "class_type": "BenchSaveConditioning",
+      "inputs": {
+        "conditioning": [
+          "pos",
+          0
+        ],
+        "name": "enc_qwen3_4b_UD-IQ2_XXS_F2__next"
+      }
+    }
+  },
+  "pack_id": "next",
+  "pack_sha": "29360ec14789022466fae4bfa8af261315d59c66",
+  "pack_repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+  "env_id": "E1",
+  "comfy_sha": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+  "comfy_args": [],
+  "env_vars": {},
+  "cold": false
+}

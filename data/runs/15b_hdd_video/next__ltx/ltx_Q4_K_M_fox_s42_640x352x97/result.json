@@ -1,0 +1,106 @@
+{
+  "status": "error",
+  "error": {
+    "node_id": "decode",
+    "node_type": "VAEDecodeTiled",
+    "exception_type": "torch.OutOfMemoryError",
+    "exception_message": "Allocation on device 0 would exceed allowed memory. (out of memory)\nCurrently allocated     : 3.12 GiB\nRequested               : 181.50 MiB\nDevice limit            : 3.70 GiB\nFree (according to CUDA): 44.88 MiB\nPyTorch limit (set by user-supplied memory fraction)\n                        : 17179869184.00 GiB\nThis error means you ran out of memory on your GPU.\n\nTIPS: If the workflow worked before you might have accidentally set the batch_size to a large number."
+  },
+  "traceback": [
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/nodes.py\", line 380, in decode\n    images = vae.decode_tiled(latent, tile_x=tile_size // compression, tile_y=tile_size // compression, overlap=overlap // compression, tile_t=temporal_size, overlap_t=temporal_overlap)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 1415, in decode_tiled\n    output = self.decode_tiled_3d(samples, **args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 1204, in decode_tiled_3d\n    return self.process_output(comfy.utils.tiled_scale_multidim(samples, decode_fn, tile=(tile_t, tile_x, tile_y), overlap=overlap, upscale_amount=self.upscale_ratio, out_channels=self.output_channels, index_formulas=self.upscale_index_formula, output_device=self.output_device))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/utils.py\", line 1230, in tiled_scale_multidim\n    ps = function(s_in).to(output_device)\n         ^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/sd.py\", line 1203, in <lambda>\n    decode_fn = lambda a: self.first_stage_model.decode(a.to(self.vae_dtype).to(self.device)).to(dtype=self.vae_output_dtype())\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/lightricks/vae/na_diffusion_decoder.py\", line 520, in decode\n    return self.decoder(self.per_channel_statistics.un_normalize(x), generator=generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/lightricks/vae/na_diffusion_decoder.py\", line 411, in forward\n    model_out = self.forward_diff_step(context, x_t, t_now)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/lightricks/vae/na_diffusion_decoder.py\", line 395, in forward_diff_step\n    x = block(x, context, modulation)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/lightricks/vae/na_diffusion_decoder.py\", line 254, in forward\n    x = self.attn(x, pre=lambda s: modulate(self.norm1(s), scale_msa, shift_msa), add_to=x)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/mnt/nvme-data/gguf-bench/src/ComfyUI-src/comfy/ldm/lightricks/vae/na_diffusion_decoder.py\", line 149, in forward\n    qc, kc, vc = self.qkv(sl).chunk(3, dim=-1)\n                 ^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132/lib/python3.12/site-packages/torch/nn/modules/linear.py\", line 134, in forward\n    return F.linear(input, self.weight, self.bias)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  ],
+  "prompt_id": "00bc30f8-be08-4805-bcf4-c252a4609554",
+  "t_submit": 1795716094.8903337,
+  "t_exec_start": 1795716094.8967211,
+  "t_end": 1795717813.7417,
+  "wall_s": 1718.8513662815094,
+  "cached_nodes": [],
+  "node_s": {
+    "avae": 0.36181020736694336,
+    "alat": 0.0009903907775878906,
+    "vlat": 0.0015330314636230469,
+    "av": 0.0012269020080566406,
+    "sigmas": 0.0012326240539550781,
+    "ksel": 0.0009543895721435547,
+    "cneg": 0.006030082702636719,
+    "cpos": 0.0032596588134765625,
+    "cond": 0.0009076595306396484,
+    "unet": 0.8842289447784424,
+    "guider": 0.0015034675598144531,
+    "noise": 0.0011088848114013672,
+    "sampler": 1693.3042016029358,
+    "sep": 0.006253719329833984,
+    "save_latent": 0.05655479431152344,
+    "save_alatent": 0.017857789993286133,
+    "adecode": 19.00775384902954,
+    "vae": 2.58585786819458,
+    "decode": 2.5962154865264893
+  },
+  "sampler": {
+    "n_progress": 8,
+    "max": 8,
+    "first_step_s": 258.73314571380615,
+    "steps_s": [
+      258.73314571380615,
+      202.76383113861084,
+      205.88118886947632,
+      205.59623193740845,
+      204.92393493652344,
+      205.65455675125122,
+      204.93169236183167,
+      204.55720901489258
+    ],
+    "steady_mean_s": 204.90123500142778,
+    "steady_median_s": 204.93169236183167,
+    "sampling_s": 1693.0417907238007
+  },
+  "files": [
+    {
+      "path": "ltx_Q4_K_M_fox_s42_640x352x97/latent_00001_.latent",
+      "bytes": 1467504,
+      "sha256": "c7f1d6c3093b94cdbf0a325528c40a04271d66da3b69ec9a5f3ca014541cc1b5"
+    },
+    {
+      "path": "ltx_Q4_K_M_fox_s42_640x352x97/save_alatent_00001_.latent",
+      "bytes": 54896,
+      "sha256": "15ef8a5b4d3f927f9d2fa6986ec19008854f621c6af145425e2771d756345732"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3676.0,
+    "rss_anon_peak_mib": 4893.30078125,
+    "rss_file_peak_mib": 2127.46484375,
+    "vm_swap_peak_mib": 1942.13671875,
+    "sys_avail_min_mib": 7072.109375,
+    "sys_swap_used_max_mib": 10167.12890625,
+    "swap_in_pages": 1415924,
+    "swap_out_pages": 936449,
+    "major_faults": 2199921,
+    "temp_max": 61.94,
+    "sm_clock_mean": 1507.4372357486513,
+    "samples": 6859
+  }
+}

@@ -1,0 +1,144 @@
+{
+ "description": "Speed with 3 alternating rounds (city96, next, city96, next ...) for the models that had a single run in suites 04-06: FLUX schnell Q8_0 and Q4_K_S, Z-Image Q8_0/Q4_K_M, Wan 5B Q4_K_M.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 3,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "city96__flux8",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux8",
+   "pack": "next"
+  },
+  {
+   "id": "city96__flux4",
+   "pack": "city96"
+  },
+  {
+   "id": "next__flux4",
+   "pack": "next"
+  },
+  {
+   "id": "city96__z",
+   "pack": "city96"
+  },
+  {
+   "id": "next__z",
+   "pack": "next"
+  },
+  {
+   "id": "city96__wan",
+   "pack": "city96"
+  },
+  {
+   "id": "next__wan",
+   "pack": "next"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "flux_Q8_0_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q8_0.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96__flux8",
+    "next__flux8"
+   ]
+  },
+  {
+   "id": "flux_Q4_K_S_F1_s42_1024",
+   "workflow": "flux_schnell_t2i",
+   "params": {
+    "unet": "flux1-schnell-Q4_K_S.gguf",
+    "te": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+    "prompt": "a bottle with a beautiful rainbow galaxy inside it on top of a wooden table in the middle of a modern kitchen beside a plate of vegetables and mushrooms and a wine glasse that contains a planet earth with a plate with a half eaten apple pie on it",
+    "prompt_id": "F1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_S"
+   },
+   "groups": [
+    "city96__flux4",
+    "next__flux4"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96__z",
+    "next__z"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96__z",
+    "next__z"
+   ]
+  },
+  {
+   "id": "wan_Q4_K_M_W1_s42_832x480x33",
+   "workflow": "wan5b_t2v",
+   "params": {
+    "unet": "Wan2.2-TI2V-5B-Q4_K_M.gguf",
+    "te": "umt5-xxl-encoder-Q8_0.gguf",
+    "te_loader": "gguf",
+    "prompt": "A red fox walks through a snowy pine forest at sunrise, golden light between the trees, snowflakes drifting in the air, cinematic tracking shot.",
+    "prompt_id": "W1",
+    "seed": 42,
+    "width": 832,
+    "height": 480,
+    "frames": 33,
+    "steps": 20,
+    "cfg": 5.0,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96__wan",
+    "next__wan"
+   ]
+  }
+ ],
+ "name": "20a_speed_rounds"
+}

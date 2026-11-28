@@ -1,0 +1,1383 @@
+{
+ "description": "Z-Image Turbo (template: 8 steps, res_multistep/simple, cfg 1, AuraFlow shift 3): Unsloth GGUF quants vs bf16 safetensors; Unsloth Qwen3-4B GGUF text encoders incl. UD IQ1/IQ2/IQ3.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 7200,
+ "groups": [
+  {
+   "id": "stock",
+   "pack": "stock"
+  },
+  {
+   "id": "city96",
+   "pack": "city96"
+  },
+  {
+   "id": "next",
+   "pack": "next"
+  },
+  {
+   "id": "leejet",
+   "pack": "leejet"
+  },
+  {
+   "id": "molbal",
+   "pack": "molbal"
+  },
+  {
+   "id": "nif00",
+   "pack": "nif00"
+  },
+  {
+   "id": "rebel",
+   "pack": "rebel"
+  },
+  {
+   "id": "blepping_opt",
+   "pack": "blepping_opt"
+  },
+  {
+   "id": "blepping_fix",
+   "pack": "blepping_fix"
+  },
+  {
+   "id": "blepping_tri",
+   "pack": "blepping_fix",
+   "unet_override": {
+    "unet_loader": "gguf_adv",
+    "optimize": "triton"
+   }
+  },
+  {
+   "id": "chriscole",
+   "pack": "chriscole"
+  },
+  {
+   "id": "calcuis",
+   "pack": "calcuis"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "z_bf16_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_bf16_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_bf16_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_bf16_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q8_0_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q8_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q5_K_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q5_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q5_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q5_K_M_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q5_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q5_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q5_K_M_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q5_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q5_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q5_K_M_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q5_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q5_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q4_0_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q4_0_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q4_0_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q4_0_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_0.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_0"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q3_K_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q3_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q3_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q3_K_M_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q3_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q3_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q3_K_M_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q3_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q3_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q3_K_M_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q3_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q3_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q2_K_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q2_K.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "z_Q2_K_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q2_K.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "z_Q2_K_Z3_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q2_K.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_Q2_K_Z4_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q2_K.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "A crowded night market in Taipei, steam rising from food stalls, neon signs with Chinese characters, people walking, wet ground reflecting the lights, shallow depth of field",
+    "prompt_id": "Z4",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q2_K"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_bf16_Z3_s42_512x512",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 512,
+    "height": 512,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z3_s42_512x512",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 512,
+    "height": 512,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_bf16_Z3_s42_768x1344",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 768,
+    "height": 1344,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z3_s42_768x1344",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 768,
+    "height": 1344,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "z_bf16_Z3_s42_1344x768",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z_image_turbo_bf16.safetensors",
+    "unet_loader": "stock",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1344,
+    "height": 768,
+    "quant": "bf16"
+   },
+   "groups": [
+    "stock"
+   ]
+  },
+  {
+   "id": "z_Q4_K_M_Z3_s42_1344x768",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "qwen_3_4b.safetensors",
+    "te_loader": "stock",
+    "vae": "ae.safetensors",
+    "prompt": "An astronaut cat floating inside a space station, the Earth visible through a round window, detailed reflections on the helmet visor, digital art",
+    "prompt_id": "Z3",
+    "seed": 42,
+    "width": 1344,
+    "height": 768,
+    "quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next"
+   ]
+  },
+  {
+   "id": "zte-Q8_0_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-Q8_0.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-Q8_0_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-Q8_0.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "Q8_0"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-Q4_K_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-Q4_K_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-Q4_K_M_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-Q4_K_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "Q4_K_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-Q4_K_XL_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-Q4_K_XL.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-Q4_K_XL"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-Q4_K_XL_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-Q4_K_XL.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-Q4_K_XL"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-IQ4_XS_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-IQ4_XS.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "IQ4_XS"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-IQ4_XS_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-IQ4_XS.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "IQ4_XS"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ3_XXS_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ3_XXS.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ3_XXS"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ3_XXS_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ3_XXS.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ3_XXS"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ2_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ2_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ2_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ2_M_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ2_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ2_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ2_XXS_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ2_XXS.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ2_XXS"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ2_XXS_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ2_XXS.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ2_XXS"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ1_M_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ1_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ1_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ1_M_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ1_M.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ1_M"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ1_S_Z1_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ1_S.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "Latina female with thick wavy hair, harbor boats and pastel houses behind. Breezy seaside light, warm tones, cinematic close-up. ",
+    "prompt_id": "Z1",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ1_S"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  },
+  {
+   "id": "zte-UD-IQ1_S_Z2_s42_1024",
+   "workflow": "zimage_t2i",
+   "params": {
+    "unet": "z-image-turbo-Q4_K_M.gguf",
+    "unet_loader": "gguf",
+    "te": "Qwen3-4B-UD-IQ1_S.gguf",
+    "te_loader": "gguf",
+    "vae": "ae.safetensors",
+    "prompt": "A vintage red bicycle leaning against an old stone wall covered in ivy, a hand-painted wooden sign above it reads \"BAKERY\", soft morning light, photorealistic, 35mm photo",
+    "prompt_id": "Z2",
+    "seed": 42,
+    "width": 1024,
+    "height": 1024,
+    "quant": "Q4_K_M",
+    "te_quant": "UD-IQ1_S"
+   },
+   "groups": [
+    "city96",
+    "next",
+    "leejet",
+    "molbal",
+    "nif00",
+    "rebel",
+    "blepping_opt",
+    "chriscole",
+    "calcuis",
+    "blepping_fix",
+    "blepping_tri"
+   ]
+  }
+ ],
+ "name": "04_zimage"
+}

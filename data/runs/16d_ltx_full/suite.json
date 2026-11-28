@@ -1,0 +1,54 @@
+{
+ "description": "Official video_ltx2_5_t2v end to end after the text encoder: stage 1 640x352, latent upsampler x2, stage 2 1280x704, 97 frames, VAEDecodeTiled + audio decode. Conditioning = Gemma 4 GGUF encoding by Next (07a, ltx_fox), so city96 can run the transformer too.",
+ "env": "E1",
+ "comfy_args": [],
+ "rounds": 1,
+ "timeout": 21600,
+ "groups": [
+  {
+   "id": "next_h",
+   "pack": "next",
+   "helpers": true
+  },
+  {
+   "id": "city96_h",
+   "pack": "city96",
+   "helpers": true
+  }
+ ],
+ "jobs": [
+  {
+   "id": "ltx_full_Q4_K_M_fox_s42_1280x704x97",
+   "workflow": "ltx25_full",
+   "timeout": 21600,
+   "params": {
+    "unet": "LTX-2.5-Distilled-Q4_K_M.gguf",
+    "cond_name": "ltx_fox",
+    "width": 640,
+    "height": 352,
+    "frames": 97,
+    "seed": 42,
+    "quant": "Q4_K_M"
+   }
+  },
+  {
+   "id": "ltx_full_Q4_K_M_fox_s42_1280x704x97_tile256",
+   "workflow": "ltx25_full",
+   "timeout": 21600,
+   "params": {
+    "unet": "LTX-2.5-Distilled-Q4_K_M.gguf",
+    "cond_name": "ltx_fox",
+    "width": 640,
+    "height": 352,
+    "frames": 97,
+    "seed": 42,
+    "quant": "Q4_K_M",
+    "tile": 256,
+    "overlap": 32,
+    "ttile": 32,
+    "toverlap": 8
+   }
+  }
+ ],
+ "name": "16d_ltx_full"
+}

@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "prompt_id": "e97feaa5-128d-4ff9-afdb-4489cee76dbc",
+  "t_submit": 1795804639.499888,
+  "t_exec_start": 1795804639.502192,
+  "t_end": 1795804702.7440698,
+  "wall_s": 63.244181871414185,
+  "cached_nodes": [],
+  "node_s": {
+    "vae": 0.05188107490539551,
+    "latent": 0.0012121200561523438,
+    "unet": 0.14583659172058105,
+    "clip": 7.4853620529174805,
+    "neg": 7.37415075302124,
+    "pos": 1.454993486404419,
+    "sampler": 44.361592531204224,
+    "save_latent": 0.004227638244628906,
+    "decode": 2.221526622772217,
+    "save_image": 0.1386258602142334
+  },
+  "sampler": {
+    "n_progress": 20,
+    "max": 20,
+    "first_step_s": 4.242418527603149,
+    "steps_s": [
+      4.242418527603149,
+      2.0908095836639404,
+      2.091500997543335,
+      2.095968723297119,
+      2.0944836139678955,
+      2.0974419116973877,
+      2.0997042655944824,
+      2.110776424407959,
+      2.113123893737793,
+      2.1136648654937744,
+      2.1136066913604736,
+      2.1173694133758545,
+      2.1170482635498047,
+      2.1178643703460693,
+      2.1179046630859375,
+      2.1192989349365234,
+      2.118748188018799,
+      2.119966983795166,
+      2.120203733444214,
+      2.12241792678833
+    ],
+    "steady_mean_s": 2.110100181479203,
+    "steady_median_s": 2.1136648654937744,
+    "sampling_s": 44.33432197570801
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "sd35_medium_p1_s42",
+      "type": "output"
+    },
+    {
+      "node": "save_image",
+      "kind": "images",
+      "filename": "img_00001_.png",
+      "subfolder": "sd35_medium_p1_s42",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "sd35_medium_p1_s42/img_00001_.png",
+      "bytes": 1213804,
+      "sha256": "40c5a1b68975392d1afaebc1c8f8879e76fd4d9ee21de773704f410e4817a8bb"
+    },
+    {
+      "path": "sd35_medium_p1_s42/latent_00001_.latent",
+      "bytes": 1050408,
+      "sha256": "adf9585ae203d0250cda68cf801b471aaa60f762ce0a7556dcae81275e5e8df8"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3072.0,
+    "rss_anon_peak_mib": 10075.9609375,
+    "rss_file_peak_mib": 5187.24609375,
+    "vm_swap_peak_mib": 0.0,
+    "sys_avail_min_mib": 2080.44140625,
+    "sys_swap_used_max_mib": 8339.421875,
+    "swap_in_pages": 2005,
+    "swap_out_pages": 0,
+    "major_faults": 4019,
+    "temp_max": 76.41,
+    "sm_clock_mean": 1784.1581027667985,
+    "samples": 253
+  }
+}

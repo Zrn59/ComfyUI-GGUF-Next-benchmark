@@ -1,0 +1,72 @@
+{
+ "lat": {
+  "class_type": "BenchLoadLatentFile",
+  "inputs": {
+   "path": "/mnt/nvme-data/gguf-bench/condcache/mm_out__next.latent.pt"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "avae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "lat",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "adecode": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "lat",
+    0
+   ],
+   "vae": [
+    "avae",
+    0
+   ]
+  }
+ },
+ "video": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "audio": [
+    "adecode",
+    0
+   ],
+   "fps": 24
+  }
+ },
+ "save_video": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "video",
+    0
+   ],
+   "filename_prefix": "dec_minimax__next_leejet_molbal_chriscole_calcuis/save_video",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
+}

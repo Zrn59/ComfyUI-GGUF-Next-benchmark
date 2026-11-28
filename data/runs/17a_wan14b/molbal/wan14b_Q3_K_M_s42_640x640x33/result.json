@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "prompt_id": "d4fda268-0d85-4d72-8332-ee68d54606ad",
+  "t_submit": 1795814152.225917,
+  "t_exec_start": 1795814152.2319677,
+  "t_end": 1795814459.3118398,
+  "wall_s": 307.0859227180481,
+  "cached_nodes": [],
+  "node_s": {
+    "vae": 0.05984663963317871,
+    "latent": 0.0011870861053466797,
+    "clip": 30.167075395584106,
+    "neg": 9.295963525772095,
+    "pos": 2.837214231491089,
+    "unet": 0.26696062088012695,
+    "lora_hi0": 0.06969785690307617,
+    "ms_hi": 0.0012042522430419922,
+    "sampler_hi": 127.27663373947144,
+    "unet_lo": 0.33597373962402344,
+    "lora_lo0": 0.07146239280700684,
+    "ms_lo": 0.004593610763549805,
+    "sampler": 107.4635181427002,
+    "save_latent": 0.060628652572631836,
+    "decode": 28.68086576461792,
+    "video": 0.03052687644958496,
+    "save_video": 0.45206332206726074
+  },
+  "sampler": {
+    "n_progress": 2,
+    "max": 2,
+    "first_step_s": 63.147456645965576,
+    "steps_s": [
+      63.147456645965576,
+      43.69605469703674
+    ],
+    "steady_mean_s": 43.69605469703674,
+    "steady_median_s": 43.69605469703674,
+    "sampling_s": 106.84351134300232
+  },
+  "outputs": [
+    {
+      "node": "save_latent",
+      "kind": "latents",
+      "filename": "latent_00001_.latent",
+      "subfolder": "wan14b_Q3_K_M_s42_640x640x33",
+      "type": "output"
+    },
+    {
+      "node": "save_video",
+      "kind": "images",
+      "filename": "save_video_00001_.mp4",
+      "subfolder": "wan14b_Q3_K_M_s42_640x640x33",
+      "type": "output",
+      "metadata": {
+        "kind": "video",
+        "width": 640,
+        "height": 640,
+        "duration": 2.0625,
+        "fps": 16.0,
+        "frame_count": 33
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "wan14b_Q3_K_M_s42_640x640x33/latent_00001_.latent",
+      "bytes": 3690656,
+      "sha256": "e5d2158888dc8837da47679973e7183d577c45c48db035aee002a746e97fadc2"
+    },
+    {
+      "path": "wan14b_Q3_K_M_s42_640x640x33/save_video_00001_.mp4",
+      "bytes": 616375,
+      "sha256": "5931a5d6d552058b131803fb68c376a4170bce0fbf3040038f7c27696929e413"
+    }
+  ],
+  "mem": {
+    "gpu_mem_peak_mib": 3742.0,
+    "rss_anon_peak_mib": 10623.97265625,
+    "rss_file_peak_mib": 4468.77734375,
+    "vm_swap_peak_mib": 13537.93359375,
+    "sys_avail_min_mib": 697.203125,
+    "sys_swap_used_max_mib": 23719.53125,
+    "swap_in_pages": 222104,
+    "swap_out_pages": 2007369,
+    "major_faults": 2985595,
+    "temp_max": 80.28,
+    "sm_clock_mean": 1648.174449339207,
+    "samples": 1135
+  }
+}

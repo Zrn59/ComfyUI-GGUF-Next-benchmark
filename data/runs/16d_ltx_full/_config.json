@@ -1,0 +1,158 @@
+{
+ "bench_root": "/mnt/nvme-data/gguf-bench",
+ "models_root": "/mnt/nvme-data/gguf-bench/models",
+ "comfy_src": "/mnt/nvme-data/gguf-bench/src/ComfyUI-src",
+ "envs": {
+  "E1": {
+   "desc": "Python 3.12.8, torch 2.12.1+cu132, gguf 0.19.0 - same torch/gguf as the user's ai_venv",
+   "venv": "/home/zrn59/gguf-bench-venvs/E1-torch2.12.1-cu132",
+   "comfy_ref": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18"
+  },
+  "E1chris": {
+   "desc": "E1 + ChrisColeTech requirements (separate so they cannot change E1)",
+   "venv": "/home/zrn59/gguf-bench-venvs/E1chris-torch2.12.1-cu132",
+   "comfy_ref": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18"
+  },
+  "E2": {
+   "desc": "Python 3.12.8, torch 2.9.1+cu128, gguf 0.13.0, older numpy/transformers",
+   "venv": "/home/zrn59/gguf-bench-venvs/E2-torch2.9.1-cu128",
+   "comfy_ref": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18"
+  },
+  "E3": {
+   "desc": "ComfyUI v0.46.0 (latest release, 2026-11-18), Python 3.12.8, torch 2.12.1+cu132, gguf 0.19.0, comfy-aimdo 0.6.0, comfy-kitchen 0.2.41",
+   "venv": "/home/zrn59/gguf-bench-venvs/E3-comfy0.46-torch2.12.1",
+   "comfy_ref": "a277b5bf213e8a44fa34817b7770b54f86ef4cea",
+   "comfy_src": "/mnt/nvme-data/gguf-bench/src/ComfyUI-v0.46.0"
+  }
+ },
+ "packs": {
+  "city96": {
+   "src": "city96-ComfyUI-GGUF",
+   "sha": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+   "dirname": "ComfyUI-GGUF",
+   "repo": "https://github.com/city96/ComfyUI-GGUF",
+   "ref": "main"
+  },
+  "next": {
+   "src": "Zrn59-ComfyUI-GGUF-Next",
+   "sha": "29360ec14789022466fae4bfa8af261315d59c66",
+   "dirname": "ComfyUI-GGUF-Next",
+   "repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+   "ref": "main"
+  },
+  "leejet": {
+   "src": "leejet-ComfyUI-GGUF",
+   "sha": "ff8d48666758866bcc9e93b22e1e07cb636e084f",
+   "dirname": "ComfyUI-GGUF",
+   "repo": "https://github.com/leejet/ComfyUI-GGUF",
+   "ref": "main"
+  },
+  "molbal": {
+   "src": "molbal-ComfyUI-GGUF",
+   "sha": "3ae2b682c5fdb77609171ceb66cc93f18b976ba1",
+   "dirname": "ComfyUI-GGUF",
+   "repo": "https://github.com/molbal/ComfyUI-GGUF",
+   "ref": "main"
+  },
+  "nif00": {
+   "src": "Nif00-ComfyUI-GGUF",
+   "sha": "b6a9358c40e0f36febd6b1b06ec3d1cd0fa82ce7",
+   "dirname": "ComfyUI-GGUF",
+   "repo": "https://github.com/Nif00/ComfyUI-GGUF",
+   "ref": "main"
+  },
+  "rebel": {
+   "src": "RealRebelAI-ComfyUI-GGUF-Rebel",
+   "sha": "3b4c20dcfed26d2bdce3cef62c09e92221c47973",
+   "dirname": "ComfyUI-GGUF-Rebel",
+   "repo": "https://github.com/RealRebelAI/ComfyUI-GGUF-Rebel",
+   "ref": "main"
+  },
+  "vantage": {
+   "src": "vantagewithai-Vantage-GGUF",
+   "sha": "e9963a6f72d373d64679ed3a331f1feef69cb643",
+   "dirname": "Vantage-GGUF",
+   "repo": "https://github.com/vantagewithai/Vantage-GGUF",
+   "ref": "main"
+  },
+  "blepping_opt": {
+   "src": "blepping-ComfyUI-GGUF",
+   "sha": "33b2cd708695fc70f77b1be80393df2141d2f0fc",
+   "dirname": "ComfyUI-GGUF",
+   "repo": "https://github.com/blepping/ComfyUI-GGUF",
+   "ref": "feat_optimized_dequant"
+  },
+  "blepping_fix": {
+   "src": "blepping-ComfyUI-GGUF",
+   "sha": "8b5182df43eb7ab29a4e4007f53f14abb33f599c",
+   "dirname": "ComfyUI-GGUF",
+   "repo": "https://github.com/blepping/ComfyUI-GGUF",
+   "ref": "bench-fix-bias (local: feat_optimized_dequant@33b2cd7 + 1-line bias=None fix)"
+  },
+  "laksjdjf_triton": {
+   "src": "laksjdjf-ComfyUI-GGUF-triton",
+   "sha": "d955d643bb0dfa07cc0f44b19db8ce868c31c8f5",
+   "dirname": "ComfyUI-GGUF-triton",
+   "repo": "https://github.com/laksjdjf/ComfyUI-GGUF-triton",
+   "ref": "dev"
+  },
+  "chriscole": {
+   "src": "ChrisColeTech-ComfyUI-GGUF-Loader",
+   "sha": "109a281b1a49570cb708f8543efea6383baba40a",
+   "dirname": "ComfyUI-GGUF-Loader",
+   "repo": "https://github.com/ChrisColeTech/ComfyUI-GGUF-Loader",
+   "ref": "main",
+   "env_override": "E1chris"
+  },
+  "calcuis": {
+   "src": "calcuis-gguf",
+   "sha": "98e433ad74cf96aa3aa8539a9c27f8f99cadd4cd",
+   "dirname": "gguf",
+   "repo": "https://github.com/calcuis/gguf",
+   "ref": "main",
+   "node_map": {
+    "UnetLoaderGGUF": [
+     "LoaderGGUF",
+     {
+      "unet_name": "gguf_name"
+     }
+    ],
+    "UnetLoaderGGUFAdvanced": [
+     "LoaderGGUFAdvanced",
+     {
+      "unet_name": "gguf_name"
+     }
+    ],
+    "CLIPLoaderGGUF": [
+     "ClipLoaderGGUF",
+     {}
+    ],
+    "DualCLIPLoaderGGUF": [
+     "DualClipLoaderGGUF",
+     {}
+    ]
+   }
+  },
+  "stock": {
+   "src": null,
+   "sha": null,
+   "dirname": null,
+   "repo": "(no GGUF pack: stock ComfyUI loaders, safetensors reference)",
+   "ref": null
+  },
+  "next_fs": {
+   "src": "Zrn59-ComfyUI-GGUF-Next",
+   "sha": "46811d687d89f222c3ed76456ad622ea711554a6",
+   "dirname": "ComfyUI-GGUF-Next",
+   "repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+   "ref": "bench-fast-storage (local: main@29360ec + copy to RAM when comfy.storage.fast_storage(path) is False)"
+  },
+  "next_tk": {
+   "src": "Zrn59-ComfyUI-GGUF-Next",
+   "sha": "c654aa5d58d7e200ab488ff53ffc0289449decc5",
+   "dirname": "ComfyUI-GGUF-Next",
+   "repo": "https://github.com/Zrn59/ComfyUI-GGUF-Next",
+   "ref": "bench-tekken-fix (local: main@29360ec + default_num_special_tokens in reconstructed tekken tokenizer)"
+  }
+ }
+}
