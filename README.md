@@ -2,6 +2,8 @@
 
 **English** · [Русский](ru/README.md)
 
+> **Note:** This repository contains benchmark results for **v0.1.0** (Nov 2026). The `bench/` folder was added from the v0.2 development branch (`next-0.2`); full v0.2 benchmarking is in progress.
+
 A test of [ComfyUI-GGUF-Next](https://github.com/Zrn59/ComfyUI-GGUF-Next) against [city96/ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) and nine forks and alternative packs. Models were run the way a user runs them: official ComfyUI templates, a clean ComfyUI per pack, the regular nodes, the HTTP API.
 
 | | |
